@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { readLocation } from '@/lib/data/location';
@@ -11,7 +10,7 @@ import { SectionTitle } from '@/components/ui/card';
 import { ClockIcon, StarIcon } from '@/components/shell/icons';
 import { deliveryMinutes, discountPercent, formatRupees } from '@/lib/utils';
 import { describeDelivery } from '@/lib/shop-terms';
-import { NoPhoto } from '@/components/marketplace/no-photo';
+import { PhotoGallery } from '@/components/marketplace/photo-gallery';
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -57,18 +56,7 @@ async function ProductDetail({ id }: { id: string }) {
 
       <div className="grid gap-7 md:grid-cols-2">
         <div className="tile animate-rise relative aspect-[4/3] overflow-hidden rounded-[30px] bg-[var(--tile)] shadow-sm ring-1 ring-[var(--line)] md:aspect-square">
-          {product.images?.[0] ? (
-            <Image
-              src={product.images[0]}
-              alt={product.name}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 480px"
-              className="object-cover"
-            />
-          ) : (
-            <NoPhoto name={product.name} />
-          )}
+          <PhotoGallery images={product.images ?? []} name={product.name} />
           {off && (
             <span className="absolute top-4 left-4">
               <Badge tone="brand">{off}% off</Badge>
@@ -141,7 +129,7 @@ async function ProductDetail({ id }: { id: string }) {
 
           {!product.business_open && (
             <p className="rounded-lg border-l-[3px] border-warning bg-warning-soft px-3.5 py-2.5 text-sm font-medium text-warning">
-              {product.seller_name} is closed right now. You can still add this and order when they reopen.
+              {product.seller_name} is closed right now. Please choose another restaurant.
             </p>
           )}
 

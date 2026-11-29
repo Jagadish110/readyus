@@ -62,12 +62,23 @@ async function BrowseContent({ mode, category, diet }: { mode: ListingMode; cate
     mode
   };
 
-  const [shops, allProducts, categories] = await Promise.all([
+  const [shops, allProducts, categories, unfiltered] = await Promise.all([
     getNearbySellers(query),
     // Every dish from every kitchen in range, listed one after another under the kitchens.
     getNearbyProducts({ ...query, category, limit: 200 }),
-    getNearbyCategories(query)
+    getNearbyCategories(query),
+    // Grocery chips show a photo of something listed in each category; a filtered list only has one category.
+    mode === 'items' && category ? getNearbyProducts({ ...query, limit: 200 }) : null
   ]);
+
+  // A grocery category has no picture of its own: use the first product photo listed in it.
+  const thumbs: Record<string, string> = {};
+  if (mode === 'items') {
+    for (const product of unfiltered ?? allProducts) {
+      const photo = product.images?.[0];
+      if (photo && !thumbs[product.category_key]) thumbs[product.category_key] = photo;
+    }
+  }
 
   // Veg / non-veg is a property of each dish, so it narrows the menu, not the shops.
   const products = diet ? allProducts.filter((product) => product.veg_type === diet) : allProducts;
@@ -130,6 +141,7 @@ async function BrowseContent({ mode, category, diet }: { mode: ListingMode; cate
         <CategoryRail
           categories={rail}
           active={category}
+          thumbs={food ? undefined : thumbs}
           leading={
             food ? (
               <>

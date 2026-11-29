@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api/client';
 import { friendlyError } from '@/lib/orders/errors';
@@ -28,10 +29,42 @@ type Active = {
     order_code: string;
     delivery_address: { recipient?: string; phone?: string; line1?: string; line2?: string; landmark?: string; city?: string };
     seller: { shop_name: string; address: string | null; phone: string | null } | null;
+    items?: OrderItem[];
   } | null;
 };
 
+type OrderItem = { name: string; variant: string | null; quantity: number; image: string | null };
+
 const REPORT_EVERY_MS = 10_000;
+
+/** What is in the bag, so the rider can check it at the shop and hand over the right order at the door. */
+function ItemList({ items }: { items: OrderItem[] }) {
+  if (!items.length) return null;
+  return (
+    <div className="grid gap-2">
+      <p className="text-xs font-bold tracking-[0.12em] text-[var(--text-muted)] uppercase">
+        {items.reduce((sum, item) => sum + item.quantity, 0)} {items.length === 1 && items[0]!.quantity === 1 ? 'item' : 'items'} in this order
+      </p>
+      <ul className="grid gap-2">
+        {items.map((item, i) => (
+          <li key={`${item.name}-${i}`} className="flex items-center gap-3">
+            <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[var(--tile)] ring-1 ring-[var(--line)]">
+              {item.image ? (
+                <Image src={item.image} alt="" fill sizes="44px" className="object-cover" />
+              ) : (
+                <span aria-hidden className="text-sm font-extrabold text-[var(--text-muted)]">{item.name.charAt(0).toUpperCase()}</span>
+              )}
+            </span>
+            <span className="text-sm font-semibold">
+              <span className="font-extrabold tabular-nums">{item.quantity} ×</span> {item.name}
+              {item.variant ? <span className="text-[var(--text-muted)]"> · {item.variant}</span> : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: string[] }) {
   const router = useRouter();
@@ -245,6 +278,8 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
                 </a>
               )}
             </div>
+
+            <ItemList items={order?.items ?? []} />
 
             {assignment.cash_due_paise > 0 ? (
               <p className="text-sm">

@@ -77,6 +77,9 @@ export function CartView() {
   const delivery = perShop.reduce((total, shop) => total + shop.fee, 0);
   const total = subtotal + delivery;
   const belowMinimum = perShop.filter((shop) => shop.short !== null);
+  // A shop that closed after things were added cannot take the order: say so and hold checkout until it is removed.
+  const closed = groups.filter((group) => terms[group.sellerId]?.business_open === false);
+  const blocked = belowMinimum.length > 0 || closed.length > 0;
 
   // The saved address the order goes to; the default comes first. With none, checkout asks for one.
   const address = addresses?.[0] ?? null;
@@ -121,6 +124,9 @@ export function CartView() {
                   {group.sellerName}
                 </h2>
               </Link>
+              {terms[group.sellerId]?.business_open === false && (
+                <span className="shrink-0 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-extrabold text-white">Closed</span>
+              )}
               <button
                 type="button"
                 onClick={() => removeSeller(group.sellerId)}
@@ -325,7 +331,12 @@ export function CartView() {
           </ul>
         )}
 
-        {belowMinimum.length > 0 ? (
+        {closed.length > 0 ? (
+          <p role="alert" className="rounded-[16px] bg-danger/10 px-4 py-3 text-sm font-semibold ring-1 ring-danger/30">
+            {closed.map((group) => group.sellerName).join(', ')} {closed.length === 1 ? 'is' : 'are'} closed right now. Remove{' '}
+            {closed.length === 1 ? 'it' : 'them'} from your cart or choose another restaurant.
+          </p>
+        ) : belowMinimum.length > 0 ? (
           <p className="text-sm font-semibold text-[var(--text-muted)]">
             Reach {belowMinimum.length === 1 ? 'the shop' : 'each shop'}&rsquo;s minimum order to check out.
           </p>
@@ -343,7 +354,7 @@ export function CartView() {
       </aside>
 
       {/* On a phone the order button stays pinned above the bottom bar, however long the cart is. */}
-      {belowMinimum.length === 0 && !noWayToPay && (
+      {!blocked && !noWayToPay && (
         <div
           // Named so it holds still while pages slide (see the page transition rules in globals.css).
           style={{ viewTransitionName: 'action-bar' }}

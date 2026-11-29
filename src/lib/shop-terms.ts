@@ -5,7 +5,8 @@ import { formatRupees } from '@/lib/utils';
  * What a shop charges and requires, as customers see it. place_order (migration 0036) applies the
  * same rules when the order is placed, so these are previews of what the database will charge.
  */
-export type ShopTerms = Pick<NearbySeller, 'min_order_amount' | 'delivery_fee' | 'free_delivery_above' | 'cod_available'>;
+export type ShopTerms = Pick<NearbySeller, 'min_order_amount' | 'delivery_fee' | 'free_delivery_above' | 'cod_available'> &
+  Partial<Pick<NearbySeller, 'business_open'>>;
 
 const num = (value: number | string | null | undefined) => Number(value ?? 0) || 0;
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useOptimistic, useTransition } from 'react';
+import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { NearbyCategory } from '@/lib/database.types';
 import { cn } from '@/lib/utils';
@@ -8,10 +9,13 @@ import { cn } from '@/lib/utils';
 export function CategoryRail({
   categories,
   active,
-  leading
+  leading,
+  thumbs
 }: {
   categories: NearbyCategory[];
   active?: string;
+  /** A small photo per category key (groceries); a chip without one shows its first letter. Omitted for food. */
+  thumbs?: Record<string, string>;
   /** Other filters that scroll along at the start of the strip. */
   leading?: React.ReactNode;
 }) {
@@ -48,6 +52,7 @@ export function CategoryRail({
         <Chip
           key={category.category_key}
           label={category.name}
+          thumb={thumbs ? (thumbs[category.category_key] ?? '') : undefined}
           active={shown === category.category_key}
           loading={pending && shown === category.category_key}
           onClick={() => select(category.category_key)}
@@ -59,11 +64,14 @@ export function CategoryRail({
 
 function Chip({
   label,
+  thumb,
   active,
   loading,
   onClick
 }: {
   label: string;
+  /** undefined: no picture at all (food). '': no photo yet, so the first letter stands in. */
+  thumb?: string;
   active: boolean;
   loading: boolean;
   onClick: () => void;
@@ -75,6 +83,7 @@ function Chip({
       aria-pressed={active}
       className={cn(
         'inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-5 text-[0.92rem] font-bold whitespace-nowrap',
+        thumb !== undefined && 'gap-2 pl-1.5',
         'transition-[transform,background-color,border-color,color,box-shadow] duration-200 active:scale-[0.96]',
         active
           ? 'animate-pop border-leaf-600 bg-leaf-600 text-white'
@@ -82,6 +91,11 @@ function Chip({
         loading && 'animate-pulse'
       )}
     >
+      {thumb !== undefined && (
+        <span className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--leaf-soft)] text-xs font-extrabold text-[var(--leaf-ink)]">
+          {thumb ? <Image src={thumb} alt="" fill sizes="32px" className="object-cover" /> : label.charAt(0).toUpperCase()}
+        </span>
+      )}
       {label}
     </button>
   );
