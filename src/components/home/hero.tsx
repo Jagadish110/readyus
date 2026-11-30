@@ -10,6 +10,13 @@ const SPECIALITIES: Array<{ art: DishKey; title: string; body: string }> = [
   { art: 'kirana', title: 'Kirana', body: 'Rice, dal and oil from the shop down the road.' }
 ];
 
+// Only claims that hold for every shop: some shops charge their own delivery fee, so delivery is not promised free.
+const MODEL = [
+  { mark: '0%', title: 'Zero commission' },
+  { mark: '₹0', title: 'No platform fee' },
+  { mark: '=', title: 'Counter prices, no mark-up' }
+];
+
 const primaryCta =
   'inline-flex h-14 items-center justify-center rounded-full bg-brand-500 px-8 text-base font-bold text-white shadow-ember transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgb(255_77_28/0.42)] active:scale-[0.97]';
 const secondaryCta =
@@ -26,14 +33,26 @@ export function Hero() {
             Local marketplace
           </p>
 
-          <h1 className="animate-rise mt-5 max-w-[14ch] text-balance font-display text-[clamp(2.5rem,8.5vw,5.2rem)] leading-[0.98] font-extrabold tracking-[-0.055em] [animation-delay:90ms]">
+          <h1 className="animate-rise mt-5 max-w-[14ch] text-balance font-display text-[clamp(2.5rem,8.5vw,5.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em] [animation-delay:90ms]">
             Real food from the shops on your <span className="text-brand-500">own street</span>
           </h1>
 
-          <p className="animate-rise mt-4 max-w-[40ch] text-base leading-relaxed text-[var(--text-muted)] [animation-delay:130ms] sm:text-lg">
-            Order from kitchens and kiranas within a few km of your door, packed fresh and brought by a rider from
-            your area.
+          <p className="animate-rise mt-4 max-w-[42ch] text-base leading-relaxed text-[var(--text-muted)] [animation-delay:130ms] sm:text-lg">
+            Order from kitchens and kiranas a few km from your door and pay exactly what you would pay at their counter.
           </p>
+
+          {/* The business model in one glance: shops pay a flat monthly plan, so nothing is added to the bill. */}
+          <ul className="animate-rise mt-5 flex flex-wrap gap-2 [animation-delay:150ms]" aria-label="Why Localty costs less">
+            {MODEL.map((item) => (
+              <li
+                key={item.title}
+                className="inline-flex items-center gap-2 rounded-full border border-leaf-200 bg-[var(--leaf-soft)] py-1.5 pr-3.5 pl-1.5 text-sm font-bold text-[var(--leaf-ink)]"
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-leaf-600 text-[11px] font-extrabold text-white">{item.mark}</span>
+                {item.title}
+              </li>
+            ))}
+          </ul>
 
           <div className="animate-rise mt-7 flex flex-col gap-3 [animation-delay:170ms] sm:flex-row">
             <Link href="/browse" className={primaryCta}>
@@ -73,7 +92,7 @@ export function Hero() {
               </div>
               <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-leaf-600 px-3 py-2 text-xs font-bold text-white shadow-lg">
                 <ClockIcon className="size-3.5" />
-                32 min · ₹0 delivery
+                32 min · 0% commission
               </div>
             </div>
             {(['kebab', 'dosa'] as const).map((name) => (
@@ -110,7 +129,7 @@ export function Hero() {
             </div>
             <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-leaf-600 px-4 py-2.5 text-sm font-bold text-white shadow-[0_12px_28px_rgb(36_101_64/0.35)]">
               <ClockIcon className="size-4" />
-              32 min · ₹0 delivery
+              32 min · 0% commission
             </div>
           </div>
         </div>

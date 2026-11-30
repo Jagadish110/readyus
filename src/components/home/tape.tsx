@@ -1,5 +1,5 @@
 const CLAIMS = [
-  'No delivery fee',
+  'Zero commission',
   'No platform fee',
   'No price mark-up',
   'Shops within your radius',
