@@ -12,6 +12,10 @@ const storageHost = (() => {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Lets `next upgrade` keep this app on security releases.
+    agentUpgrade: "security",
+  },
   async headers() {
     return [
       {
