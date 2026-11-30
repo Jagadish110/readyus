@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#fdfcf8; --ink:#1c1614; --muted:#6b625c; --leaf:#246540; --leafSoft:#e7f2ea; --orange:#ff6a13; --line:#ece6dc; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { width:1600px; height:1200px; overflow:hidden; }
+  body { background:var(--paper); font-family:Inter, sans-serif; color:var(--ink); position:relative; }
+  .glow { position:absolute; right:-220px; top:-160px; width:1100px; height:1100px; border-radius:50%;
+          background:radial-gradient(circle, #ffe2cc 0%, #fff1e4 40%, rgba(253,252,248,0) 70%); }
+  .glow2 { position:absolute; left:-260px; bottom:-320px; width:800px; height:800px; border-radius:50%;
+          background:radial-gradient(circle, #dcefe2 0%, rgba(253,252,248,0) 65%); }
+
+  .left { position:absolute; left:110px; top:130px; width:640px; }
+  .logo { height:62px; }
+  h1 { font-family:'Bricolage Grotesque'; font-weight:800; font-size:92px; line-height:.98; letter-spacing:-3.5px; margin-top:70px; }
+  h1 em { font-style:normal; color:var(--orange); }
+  .sub { font-size:27px; line-height:1.45; color:var(--muted); margin-top:30px; width:560px; }
+  .roles { display:flex; gap:14px; margin-top:44px; }
+  .role { display:flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; background:#fff; border:2px solid var(--line);
+          font-weight:700; font-size:21px; }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .stack { position:absolute; left:110px; bottom:96px; font-size:19px; font-weight:600; color:var(--muted); letter-spacing:.2px; }
+  .stack b { color:var(--ink); }
+
+  /* phones */
+  .phone { position:absolute; width:400px; height:820px; border-radius:58px; background:#151110; padding:14px;
+           box-shadow:0 50px 90px -30px rgba(60,30,10,.45), 0 0 0 1px rgba(0,0,0,.05); }
+  .screen { width:100%; height:100%; border-radius:45px; background:var(--paper); overflow:hidden; position:relative; }
+  .p1 { left:860px; top:150px; transform:rotate(-5deg); }
+  .p2 { left:1150px; top:250px; transform:rotate(5deg); }
+  .bar { height:46px; display:flex; justify-content:space-between; align-items:center; padding:0 28px; font-size:15px; font-weight:700; }
+  .hd { padding:6px 22px 0; }
+  .loc { font-size:13px; color:var(--muted); font-weight:600; }
+  .loc b { display:block; color:var(--ink); font-size:18px; margin-top:2px; }
+  .tabs { display:flex; gap:8px; margin:16px 0 14px; }
+  .tab { flex:1; text-align:center; padding:9px 0; border-radius:999px; border:1.5px solid var(--line); font-weight:700; font-size:14px; background:#fff; }
+  .tab.on { background:var(--leaf); color:#fff; border-color:var(--leaf); }
+  .hero { margin:0 22px; height:150px; border-radius:22px; overflow:hidden; position:relative; }
+  .hero img { width:100%; height:100%; object-fit:cover; }
+  .hero span { position:absolute; left:16px; bottom:14px; color:#fff; font-family:'Bricolage Grotesque'; font-weight:800; font-size:23px; line-height:1.05; text-shadow:0 2px 12px rgba(0,0,0,.5); }
+  .sec { font-family:'Bricolage Grotesque'; font-weight:800; font-size:19px; padding:18px 22px 8px; }
+  .item { display:flex; gap:12px; align-items:center; padding:10px 22px; }
+  .item img { width:60px; height:60px; border-radius:14px; object-fit:cover; }
+  .item .t { flex:1; }
+  .item .n { font-weight:700; font-size:15px; }
+  .item .s { font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .item .pr { font-weight:700; font-size:14px; color:var(--orange); margin-top:3px; }
+  .add { padding:7px 14px; border-radius:10px; border:1.5px solid var(--leaf); color:var(--leaf); font-weight:800; font-size:13px; background:#fff; }
+
+  .rhead { background:var(--leaf); color:#fff; padding:6px 22px 22px; }
+  .rhead .k { font-size:13px; opacity:.85; font-weight:600; }
+  .rhead .v { font-family:'Bricolage Grotesque'; font-weight:800; font-size:26px; margin-top:4px; }
+  .card { margin:16px 18px 0; background:#fff; border:1.5px solid var(--line); border-radius:20px; padding:16px; }
+  .badge { display:inline-block; background:#fff1e6; color:var(--orange); font-weight:800; font-size:12px; padding:5px 10px; border-radius:999px; }
+  .who { font-weight:800; font-size:17px; margin-top:10px; }
+  .addr { font-size:13px; color:var(--muted); margin-top:4px; line-height:1.4; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:10px; font-size:13.5px; font-weight:600; }
+  .row img { width:40px; height:40px; border-radius:10px; object-fit:cover; }
+  .cash { margin-top:14px; padding:10px 12px; border-radius:12px; background:var(--leafSoft); color:var(--leaf); font-weight:800; font-size:14px; }
+  .btn { margin-top:14px; text-align:center; padding:14px; border-radius:14px; background:var(--orange); color:#fff; font-weight:800; font-size:16px; }
+</style>
+</head>
+<body>
+  <div class="glow"></div><div class="glow2"></div>
+
+  <div class="left">
+    <img class="logo" src="img/localty-logo.png" alt="Localty">
+    <h1>Food &amp; groceries from the <em>shops next door.</em></h1>
+    <p class="sub">A hyperlocal marketplace where customers order, shops sell and riders deliver, on the web and Android.</p>
+    <div class="roles">
+      <div class="role"><span class="dot" style="background:var(--orange)"></span>Customers</div>
+      <div class="role"><span class="dot" style="background:var(--leaf)"></span>Sellers</div>
+      <div class="role"><span class="dot" style="background:#2b6cb0"></span>Riders</div>
+    </div>
+  </div>
+  <div class="stack"><b>Web + Android</b> &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; React Native &nbsp;·&nbsp; Fastify &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; Firebase</div>
+
+  <div class="phone p1"><div class="screen">
+    <div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="hd">
+      <div class="loc">Delivering to<b>Madhapur, Hyderabad ▾</b></div>
+      <div class="tabs"><div class="tab on">Food</div><div class="tab">Items</div></div>
+    </div>
+    <div class="hero"><img src="img/biryani.jpg"><span>Hungry? Lunch from<br>kitchens near you</span></div>
+    <div class="sec">Popular near you</div>
+    <div class="item"><img src="img/biryani.jpg"><div class="t"><div class="n">Chicken dum biryani</div><div class="s">Spice Route Kitchen · 1.2 km</div><div class="pr">₹249</div></div><div class="add">ADD</div></div>
+    <div class="item"><img src="img/dosa.jpg"><div class="t"><div class="n">Masala dosa</div><div class="s">Sri Udupi Tiffins · 0.8 km</div><div class="pr">₹70</div></div><div class="add">ADD</div></div>
+    <div class="item"><img src="img/tomatoes.jpg"><div class="t"><div class="n">Fresh tomatoes · 1 kg</div><div class="s">Green Leaf Veggies · 0.5 km</div><div class="pr">₹30</div></div><div class="add">ADD</div></div>
+    <div class="item"><img src="img/milk.jpg"><div class="t"><div class="n">Toned milk · 1 litre</div><div class="s">Morning Dairy · 0.6 km</div><div class="pr">₹58</div></div><div class="add">ADD</div></div>
+  </div></div>
+
+  <div class="phone p2"><div class="screen">
+    <div class="rhead">
+      <div class="bar" style="padding:0 6px"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="k">Rider · Online</div>
+      <div class="v">New delivery</div>
+    </div>
+    <div class="card">
+      <span class="badge">PICKUP · 1.1 km</span>
+      <div class="who">For Priya S.</div>
+      <div class="addr">Flat 304, Lake View Apartments,<br>Madhapur, Hyderabad</div>
+      <div class="row"><img src="img/biryani.jpg">1 × Chicken dum biryani</div>
+      <div class="row"><img src="img/burger.jpg">2 × Classic veg burger</div>
+      <div class="cash">Collect ₹487 cash</div>
+      <div class="btn">Accept order</div>
+    </div>
+    <div class="card" style="display:flex;gap:12px;align-items:center">
+      <img src="img/kirana.jpg" style="width:52px;height:52px;border-radius:12px;object-fit:cover">
+      <div><div style="font-weight:800;font-size:15px">Daily Basket</div><div class="addr" style="margin-top:2px">Seller · 6 orders today</div></div>
+    </div>
+    <div class="card" style="display:flex;justify-content:space-between">
+      <div><div class="addr" style="margin:0">Today</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;margin-top:2px">8 deliveries</div></div>
+      <div style="text-align:right"><div class="addr" style="margin:0">Cash collected</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;margin-top:2px;color:var(--leaf)">₹2,140</div></div>
+    </div>
+  </div></div>
+</body>
+</html>
