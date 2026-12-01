@@ -1,9 +1,9 @@
 import { useEffect, useState, type ComponentProps } from 'react';
-import { Keyboard, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { color } from '@/lib/theme';
+import { color, font } from '@/lib/theme';
 
 const BAR_HEIGHT = 66;
 const SIDE_GAP = 16;
@@ -44,7 +44,7 @@ function FloatingBar({ state, descriptors, emitter, navigateToTab, tabs }: BarPr
           const focused = state.index === index;
           const spec = tabs.find((t) => t.name === route.name);
           const title = descriptors[route.key]?.options.title ?? spec?.title ?? route.name;
-          const tone = focused ? color.text : color.muted;
+          const tone = focused ? color.brand : color.muted;
           return (
             <Pressable
               key={route.key}
@@ -58,14 +58,10 @@ function FloatingBar({ state, descriptors, emitter, navigateToTab, tabs }: BarPr
               onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
               style={styles.item}
             >
-              {/*
-                The active tab sits in a round, colourless shadow around its icon. The circle is always there and
-                only fades in: Android drew it as a rectangle when its background was added after the first render.
-              */}
-              <View style={styles.circle}>
-                <View collapsable={false} style={[styles.shade, { opacity: focused ? 1 : 0 }]} />
-                <Ionicons name={spec ? (focused ? spec.iconOn : spec.icon) : 'ellipse-outline'} size={24} color={tone} />
-              </View>
+              {/* The active tab is orange, with a short arc above its icon. The arc is always there and only fades in. */}
+              <View collapsable={false} style={[styles.arc, { opacity: focused ? 1 : 0 }]} />
+              <Ionicons name={spec ? (focused ? spec.iconOn : spec.icon) : 'ellipse-outline'} size={23} color={tone} />
+              <Text style={[styles.label, { color: tone }, focused && { fontFamily: font.bold }]} numberOfLines={1}>{spec?.title ?? title}</Text>
             </Pressable>
           );
         })}
@@ -101,7 +97,7 @@ const styles = StyleSheet.create({
     // boxShadow follows the rounded shape; Android's elevation shadow did not and looked detached.
     boxShadow: '0px 4px 18px rgba(28, 22, 20, 0.10)',
   },
-  item: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  circle: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center' },
-  shade: { position: 'absolute', width: 52, height: 52, borderRadius: 26, backgroundColor: 'rgba(28, 22, 20, 0.09)' },
+  item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, paddingTop: 4 },
+  arc: { position: 'absolute', top: 5, width: 30, height: 4, borderRadius: 2, backgroundColor: color.brand },
+  label: { fontFamily: font.semibold, fontSize: 11.5 },
 });
