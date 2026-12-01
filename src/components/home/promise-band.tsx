@@ -21,10 +21,10 @@ export function PromiseBand() {
             What makes a Localty order different
           </h2>
           <p className="text-[1.02rem] leading-relaxed text-white/85">
-            We take no cut of what you order, so the price on the listing is the price you pay — no
-            delivery charge, no platform fee, no quietly inflated menu. Every shop you see is
-            verified, open right now, and close enough to actually reach your door while the food is
-            still hot.
+            We take no cut of what you order, so menu prices are the shop&rsquo;s own counter prices —
+            no commission, no platform fee, no quietly inflated menu. If a shop charges for delivery,
+            you see it before you order. Every shop you see is verified, open right now, and close
+            enough to actually reach your door while the food is still hot.
           </p>
         </div>
       </Reveal>

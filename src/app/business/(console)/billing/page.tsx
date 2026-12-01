@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { requireShop } from '@/lib/business/shop';
 import {
@@ -8,6 +9,7 @@ import {
   type Billing,
   type BillingState
 } from '@/lib/business/billing';
+import { PayPlanButton } from '@/components/business/pay-plan-button';
 import { SubscribeButton } from '@/components/business/subscribe-button';
 import { AutoRefresh } from '@/components/orders/auto-refresh';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +18,10 @@ import { formatPaise } from '@/lib/utils';
 
 export const metadata: Metadata = { title: 'Plan' };
 export const dynamic = 'force-dynamic';
+
+const RENEW_WINDOW_DAYS = 7;
+// GST is charged on top of the plan price; keep in step with GST_PERCENT in backend/src/lib/billing.ts.
+const GST_PERCENT = 18;
 
 const BADGE: Record<BillingState, { tone: 'success' | 'warning' | 'danger' | 'leaf-soft'; label: string }> = {
   trialing: { tone: 'leaf-soft', label: 'Free trial' },
@@ -57,9 +63,13 @@ export default async function BillingPage() {
 
 function PlanCard({ billing }: { billing: Billing }) {
   const badge = BADGE[billing.state];
+  // Older shops may still have an automatic payment from before; everyone else pays each month themselves.
   const waiting = (billing.mandate_status ?? '').toUpperCase() === 'BANK_APPROVAL_PENDING';
   const set = mandateInPlace(billing);
-  const price = `${formatPaise(billing.price_paise)} / month + GST`;
+  const paidAhead = billing.paid_through ? new Date(billing.paid_through).getTime() - Date.now() > RENEW_WINDOW_DAYS * 86_400_000 : false;
+  const gst = Math.round((billing.price_paise * GST_PERCENT) / 100);
+  const total = billing.price_paise + gst;
+  const price = `${formatPaise(billing.price_paise)} / month + ${GST_PERCENT}% GST`;
   const through = formatDay(billing.paid_through ?? billing.access_until);
 
   const headline: Record<BillingState, string> = {
@@ -70,19 +80,22 @@ function PlanCard({ billing }: { billing: Billing }) {
   };
 
   const body: Record<BillingState, string> = {
-    trialing: set
-      ? `Automatic payment is set up. Your first charge of ${price} is on ${formatDay(billing.trial_ends_at)}.`
-      : `Set up automatic payment now and you will not be charged until ${formatDay(billing.trial_ends_at)}.`,
-    active: billing.cancelled
-      ? 'Automatic payment is off. Set it up again before that date to stay visible.'
-      : 'Your shop is visible and taking orders. The next payment is taken automatically.',
+    trialing: billing.paid_through
+      ? `Thank you, your first month is paid. It starts when your trial ends on ${formatDay(billing.trial_ends_at)}.`
+      : `Your shop is fully live during the trial. Pay ${formatPaise(total)} (${price}) before ${formatDay(billing.trial_ends_at)} to stay visible after it. The month you pay for starts when the trial ends.`,
+    active: set
+      ? 'Your shop is visible and taking orders. The next payment is taken automatically.'
+      : paidAhead
+        ? `Your shop is visible and taking orders. You can pay for the next month from ${formatDay(new Date(new Date(billing.paid_through!).getTime() - RENEW_WINDOW_DAYS * 86_400_000).toISOString())}.`
+        : `Your month ends on ${through}. Pay now for the next one; it starts the day this one ends.`,
     past_due:
-      'Your last payment did not go through. Your shop is still visible for now, but it will be hidden when the days run out.',
+      'Your paid month has ended. Your shop is still visible for a few days, then it is hidden until you pay.',
     suspended:
-      'Your subscription is unpaid, so your shop is hidden and cannot take new orders. Orders you already have can still be completed. Set up payment and your shop returns at once.'
+      'Your plan is unpaid, so your shop is hidden and cannot take new orders. Orders you already have can still be completed. Pay and your shop returns at once.'
   };
 
-  const needsSetup = !waiting && (billing.state === 'active' ? billing.cancelled : !set);
+  // Pay for one month at a time: any time in the trial or after it lapses, and in the last week of a paid month.
+  const canPay = !set && !waiting && !paidAhead;
 
   return (
     <Card className="grid gap-4 p-5 sm:p-6">
@@ -96,15 +109,27 @@ function PlanCard({ billing }: { billing: Billing }) {
 
       <dl className="grid gap-1 rounded-[18px] bg-[var(--tile)] p-3.5 text-sm">
         <div className="flex justify-between gap-3">
-          <dt className="text-[var(--text-muted)]">Price</dt>
-          <dd className="font-bold">{price}</dd>
+          <dt className="text-[var(--text-muted)]">Plan</dt>
+          <dd className="font-bold">{formatPaise(billing.price_paise)} / month</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-[var(--text-muted)]">Automatic payment</dt>
-          <dd className="font-bold">
-            {waiting ? 'Waiting for your bank' : set ? 'On' : billing.cancelled ? 'Cancelled' : 'Not set up'}
-          </dd>
+          <dt className="text-[var(--text-muted)]">GST ({GST_PERCENT}%)</dt>
+          <dd className="font-bold">{formatPaise(gst)}</dd>
         </div>
+        <div className="flex justify-between gap-3 border-t border-[var(--line)] pt-1">
+          <dt className="text-[var(--text-muted)]">You pay each month</dt>
+          <dd className="font-bold">{formatPaise(total)}</dd>
+        </div>
+        <div className="flex justify-between gap-3">
+          <dt className="text-[var(--text-muted)]">Paid until</dt>
+          <dd className="font-bold">{billing.paid_through ? formatDay(billing.paid_through) : 'Not paid yet'}</dd>
+        </div>
+        {(set || waiting) && (
+          <div className="flex justify-between gap-3">
+            <dt className="text-[var(--text-muted)]">Automatic payment</dt>
+            <dd className="font-bold">{waiting ? 'Waiting for your bank' : 'On'}</dd>
+          </div>
+        )}
       </dl>
 
       {waiting && (
@@ -113,11 +138,20 @@ function PlanCard({ billing }: { billing: Billing }) {
         </p>
       )}
 
-      {needsSetup && (
-        <SubscribeButton
-          label={billing.state === 'suspended' ? 'Pay and bring my shop back' : 'Set up automatic payment'}
-        />
+      {canPay && (
+        <Suspense>
+          <PayPlanButton
+            label={
+              billing.state === 'suspended'
+                ? `Pay ${formatPaise(total)} and bring my shop back`
+                : `Pay ${formatPaise(total)} for 1 month`
+            }
+          />
+        </Suspense>
       )}
+      <p className="text-xs text-[var(--text-muted)]">
+        One payment covers 30 days. Nothing is taken automatically; we remind you before your month ends.
+      </p>
       {set && !waiting && (
         <div className="border-t border-[var(--line)] pt-3">
           <SubscribeButton cancel label="Stop automatic payment" />

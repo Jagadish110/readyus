@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { daysUntil, loadBilling, mandateInPlace } from '@/lib/business/billing';
 
 /**
- * A strip across the console when the owner needs to act: trial ending without automatic
- * payment, an overdue payment, or a hidden shop. Silent otherwise, and silent if the server is down.
+ * A strip across the console when the owner needs to act: trial ending with nothing paid yet,
+ * an overdue payment, or a hidden shop. Silent otherwise, and silent if the server is down.
  */
 export async function BillingBanner() {
   const billing = await loadBilling();
@@ -13,13 +13,13 @@ export async function BillingBanner() {
   let tone: 'warn' | 'danger' = 'warn';
 
   if (billing.state === 'suspended') {
-    message = 'Your shop is hidden from customers because the subscription is unpaid.';
+    message = 'Your shop is hidden from customers because your plan is unpaid. Pay to bring it back.';
     tone = 'danger';
   } else if (billing.state === 'past_due') {
-    message = `Your subscription payment is overdue. Pay within ${daysUntil(billing.access_until)} days to stay visible.`;
+    message = `Your plan payment is due. Pay within ${daysUntil(billing.access_until)} days to stay visible.`;
     tone = 'danger';
-  } else if (billing.state === 'trialing' && !mandateInPlace(billing) && daysUntil(billing.trial_ends_at) <= 7) {
-    message = `Your free trial ends in ${daysUntil(billing.trial_ends_at)} days. Set up automatic payment to stay visible.`;
+  } else if (billing.state === 'trialing' && !billing.paid_through && !mandateInPlace(billing) && daysUntil(billing.trial_ends_at) <= 7) {
+    message = `Your free trial ends in ${daysUntil(billing.trial_ends_at)} days. Pay for your first month to stay visible.`;
   }
   if (!message) return null;
 

@@ -108,6 +108,12 @@ export const getOrder = (cashfreeOrderId: string) =>
  * claims is trusted: the status and amount come from Cashfree, server to server.
  */
 export async function confirmPaid(cashfreeOrderId: string): Promise<{ paid: boolean; status: string }> {
+  // A shop's monthly plan payment, not a customer order (the webhook sends both here).
+  if (cashfreeOrderId.startsWith('plan_')) {
+    const { confirmPlanPaid } = await import('./billing.js');
+    const result = await confirmPlanPaid(cashfreeOrderId);
+    return { paid: result.paid, status: result.status };
+  }
   const order = await getOrder(cashfreeOrderId);
   if (order.order_status !== 'PAID') return { paid: false, status: order.order_status };
 

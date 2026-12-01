@@ -53,7 +53,7 @@ export default async function ApplyPage() {
             List your shop
           </h1>
           <p className="mt-1.5 mb-5 text-sm text-[var(--text-muted)]">
-            Zero commission. A free trial, then one flat monthly fee.
+            Zero commission. Free for 30 days, then a flat ₹500 a month + GST.
           </p>
 
           {existing && (
