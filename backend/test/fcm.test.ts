@@ -41,3 +41,14 @@ describe('phone alerts (FCM)', () => {
     expect(buildFcmMessage('tok', parsed, true).message.data.href).toBe('/business/orders');
   });
 });
+
+describe('plan payment reminders stay off the app', () => {
+  it('sends billing reminders to browsers only, everything else to every device', async () => {
+    const { devicesFor } = await import('../src/lib/push.js');
+    const phone = { endpoint: `${FCM_PREFIX}token123` };
+    const browser = { endpoint: 'https://fcm.googleapis.com/fcm/send/abc' };
+    expect(devicesFor({ href: '/business/billing' }, [phone, browser])).toEqual([browser]);
+    expect(devicesFor({ href: '/business/orders' }, [phone, browser])).toEqual([phone, browser]);
+    expect(devicesFor({ href: null }, [phone])).toEqual([phone]);
+  });
+});

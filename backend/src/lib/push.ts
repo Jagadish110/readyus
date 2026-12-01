@@ -108,6 +108,16 @@ export const sendToDevice: Sender = async (target, payload, options) => {
   await sendFcm(fcmTokenOf(target.endpoint), JSON.parse(payload) as PhoneAlert, options.urgency === 'high');
 };
 
+/**
+ * Plan payment reminders ("Pay Rs 590 ...") open the website's Plan page. Google Play does not allow an app to
+ * point people to paying outside Play, so these go to browsers only, never to the Android app (FCM devices).
+ */
+export const isWebOnly = (n: Pick<QueuedNotification, 'href'>) => (n.href ?? '').startsWith('/business/billing');
+
+/** The devices one notification may go to. */
+export const devicesFor = <D extends { endpoint: string }>(n: Pick<QueuedNotification, 'href'>, devices: D[]) =>
+  isWebOnly(n) ? devices.filter((device) => !isFcmEndpoint(device.endpoint)) : devices;
+
 type Subscription = { id: string; endpoint: string; p256dh: string; auth: string; failures: number };
 const statusOf = (error: unknown) => (error as { statusCode?: number } | null)?.statusCode;
 
@@ -127,8 +137,11 @@ export async function drainPushQueue(
   result.claimed = due.length;
 
   for (const notification of due) {
-    const devices = await asService((q) =>
-      q.rows<Subscription>('select id, endpoint, p256dh, auth, failures from push_subscriptions where user_id = $1', [notification.user_id])
+    const devices = devicesFor(
+      notification,
+      await asService((q) =>
+        q.rows<Subscription>('select id, endpoint, p256dh, auth, failures from push_subscriptions where user_id = $1', [notification.user_id])
+      )
     );
 
     if (devices.length === 0) {

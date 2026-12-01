@@ -36,26 +36,26 @@ function look(plan: Plan) {
         icon: 'star' as const,
         tint: color.brandDark,
         soft: color.brandSoft,
-        title: 'Localty Pro',
-        line: plan.cancelled ? `Ends on ${day(plan.access_until)}` : `Active until ${day(plan.access_until)}`,
+        title: 'Base plan',
+        line: `Active until ${day(plan.paid_through ?? plan.access_until)}`,
         body: 'Your shop is live for customers nearby.',
       };
     case 'past_due':
       return {
-        icon: 'alert-circle' as const,
+        icon: 'time' as const,
         tint: color.warning,
         soft: color.warningSoft,
-        title: 'Plan needs attention',
-        line: `Your shop stays visible until ${day(plan.access_until)}`,
-        body: 'After that it is hidden from customers.',
+        title: plan.paid_through ? 'Base plan ended' : 'Free trial ended',
+        line: `Ended on ${day(plan.paid_through ?? plan.trial_ends_at)}`,
+        body: `Your shop stays visible until ${day(plan.access_until)}.`,
       };
     case 'suspended':
       return {
         icon: 'pause-circle' as const,
         tint: color.danger,
         soft: '#fdecef',
-        title: 'Plan inactive',
-        line: 'Your shop is hidden and new orders are paused',
+        title: 'No active plan',
+        line: 'Your shop is hidden from customers',
         body: 'Orders already placed are not affected.',
       };
   }
@@ -77,12 +77,12 @@ export function PlanCard({ plan }: { plan: Plan }) {
   );
 }
 
-/** Small "PRO" mark for a shop on a paid plan. */
+/** Small "BASE PLAN" mark for a shop on the paid plan. */
 export function ProBadge() {
   return (
-    <View style={styles.pro} accessibilityLabel="Localty Pro">
+    <View style={styles.pro} accessibilityLabel="Base plan">
       <Ionicons name="star" size={11} color={color.white} />
-      <Text style={styles.proText}>PRO</Text>
+      <Text style={styles.proText}>BASE PLAN</Text>
     </View>
   );
 }
