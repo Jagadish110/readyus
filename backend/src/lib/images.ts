@@ -7,8 +7,9 @@ import { supabase } from './supabase.js';
  * Shrinks the photos shops upload. Sellers send phone photos of 1 to 5 MB straight to storage (the app and the
  * website both use a one-time upload link), but a dish tile or shop banner needs a fraction of that. A worker in
  * this process looks for big photos every couple of minutes and writes a smaller copy back at the same path, so
- * every saved link keeps working and nothing in the database changes. Already-small photos are left alone, so a
- * photo is only ever processed once, and the first run shrinks everything uploaded before this existed.
+ * every saved link keeps working and nothing in the database changes. Each processed photo is marked
+ * `shrunk` in its storage metadata, so it is never processed twice (re-shrinking would keep lowering quality), and
+ * the first runs shrink everything uploaded before this existed.
  */
 
 export const IMAGE_BUCKET = 'product-images';
@@ -21,7 +22,8 @@ export type Shrunk = { buffer: Buffer; contentType: string };
 
 /**
  * A smaller copy of one photo, or null when it would not be smaller. Turns the photo upright from the phone's
- * rotation flag, drops camera data, and keeps transparency for PNGs that use it.
+ * rotation flag and drops camera data. Transparent PNGs (cut-out dish photos) become WebP, which keeps the
+ * transparency at a fraction of the size; the file keeps its name, and its content type says WebP.
  */
 export async function shrinkImage(input: Buffer, mimetype: string): Promise<Shrunk | null> {
   const image = sharp(input, { failOn: 'none' }).rotate();
@@ -29,10 +31,8 @@ export async function shrinkImage(input: Buffer, mimetype: string): Promise<Shru
   const resized = image.resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true });
 
   let out: Shrunk;
-  if (mimetype === 'image/webp') {
-    out = { buffer: await resized.webp({ quality: 78 }).toBuffer(), contentType: 'image/webp' };
-  } else if (mimetype === 'image/png' && meta.hasAlpha) {
-    out = { buffer: await resized.png({ compressionLevel: 9, palette: true }).toBuffer(), contentType: 'image/png' };
+  if (mimetype === 'image/webp' || (mimetype === 'image/png' && meta.hasAlpha)) {
+    out = { buffer: await resized.webp({ quality: 80, alphaQuality: 90 }).toBuffer(), contentType: 'image/webp' };
   } else {
     out = { buffer: await resized.jpeg({ quality: 78, mozjpeg: true }).toBuffer(), contentType: 'image/jpeg' };
   }
@@ -51,6 +51,7 @@ export async function shrinkStoredImages(limit = 8, log?: { warn: (obj: object, 
          from storage.objects
         where bucket_id = $1
           and (metadata ->> 'size')::bigint > $2
+          and coalesce(user_metadata ->> 'shrunk', '') = ''
           and created_at < now() - interval '1 minute'
         order by created_at desc
         limit $3`,
@@ -64,16 +65,17 @@ export async function shrinkStoredImages(limit = 8, log?: { warn: (obj: object, 
       const download = await supabase.storage.from(IMAGE_BUCKET).download(row.name);
       if (download.error || !download.data) throw download.error ?? new Error('download failed');
       const input = Buffer.from(await download.data.arrayBuffer());
-      const shrunk = await shrinkImage(input, row.mimetype ?? 'image/jpeg');
-      if (!shrunk) {
-        failed.add(row.name); // already as small as it gets; do not look at it again
-        continue;
-      }
-      const upload = await supabase.storage
-        .from(IMAGE_BUCKET)
-        .upload(row.name, shrunk.buffer, { upsert: true, contentType: shrunk.contentType, cacheControl: '31536000' });
+      const mimetype = row.mimetype ?? 'image/jpeg';
+      // A photo that cannot get smaller is written back unchanged, only to mark it, so it is never looked at again.
+      const shrunk = (await shrinkImage(input, mimetype)) ?? { buffer: input, contentType: mimetype };
+      const upload = await supabase.storage.from(IMAGE_BUCKET).upload(row.name, shrunk.buffer, {
+        upsert: true,
+        contentType: shrunk.contentType,
+        cacheControl: '31536000',
+        metadata: { shrunk: '1' }
+      });
       if (upload.error) throw upload.error;
-      replaced += 1;
+      if (shrunk.buffer !== input) replaced += 1;
     } catch (error) {
       failed.add(row.name);
       log?.warn({ object: row.name, cause: (error as Error).message }, 'could not shrink photo');

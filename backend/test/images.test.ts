@@ -20,13 +20,19 @@ describe('shrinking uploaded photos', () => {
     expect(Math.max(meta.width!, meta.height!)).toBeLessThanOrEqual(MAX_SIDE);
   });
 
-  it('keeps transparency for a PNG logo', async () => {
-    const logo = await sharp({ create: { width: 3000, height: 3000, channels: 4, background: { r: 255, g: 80, b: 20, alpha: 0.5 } } }).png().toBuffer();
-    const out = await shrinkImage(logo, 'image/png');
-    if (out) {
-      expect(out.contentType).toBe('image/png');
-      expect((await sharp(out.buffer).metadata()).hasAlpha).toBe(true);
-    }
+  it('turns a transparent PNG into a smaller WebP that keeps the transparency', async () => {
+    // A shaded round "dish" on a transparent background, like a cut-out menu photo.
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2400">
+      <defs><radialGradient id="g"><stop offset="0" stop-color="#f6c06b"/><stop offset="0.7" stop-color="#d9772b"/><stop offset="1" stop-color="#7a3410"/></radialGradient></defs>
+      <circle cx="1200" cy="1200" r="1100" fill="url(#g)"/>
+      ${Array.from({ length: 60 }, (_, i) => `<circle cx="${300 + ((i * 397) % 1800)}" cy="${300 + ((i * 631) % 1800)}" r="${40 + (i % 5) * 18}" fill="#b3261e" opacity="0.85"/>`).join('')}
+    </svg>`;
+    const cutout = await sharp(Buffer.from(svg)).png().toBuffer();
+    const out = await shrinkImage(cutout, 'image/png');
+    expect(out).not.toBeNull();
+    expect(out!.contentType).toBe('image/webp');
+    expect(out!.buffer.length).toBeLessThan(cutout.length);
+    expect((await sharp(out!.buffer).metadata()).hasAlpha).toBe(true);
   });
 
   it('does not shrink a photo that was already shrunk', async () => {
