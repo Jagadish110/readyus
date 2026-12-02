@@ -3,14 +3,15 @@ import { cn } from '@/lib/utils';
 
 /**
  * The Localty brand: the symbol and the lowercase "localty" word are separate
- * images so a narrow header can show the symbol alone. `light` is the white
- * version for dark or coloured backgrounds.
+ * images so a narrow header can show the symbol alone. The logo is always the
+ * orange brand version, on every background; `light` is kept only so older calls
+ * still work, and shows the same orange logo.
  */
 type Tone = 'brand' | 'light';
 
 const FILES: Record<Tone, { mark: string; word: string }> = {
   brand: { mark: '/brand/localty-mark.png', word: '/brand/localty-word.png' },
-  light: { mark: '/brand/localty-mark-white.png', word: '/brand/localty-word-white.png' }
+  light: { mark: '/brand/localty-mark.png', word: '/brand/localty-word.png' }
 };
 
 export function LogoMark({ className, size, tone = 'brand' }: { className?: string; size?: number; tone?: Tone }) {
