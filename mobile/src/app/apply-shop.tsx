@@ -10,9 +10,47 @@ import { useDevicePin } from '@/lib/use-device-pin';
 import { useSession } from '@/lib/session';
 import { color, font, radius } from '@/lib/theme';
 
+/** Tap-to-fill suggestions; the owner can still type any category. Keep in step with the website's apply form (src/components/business/apply-form.tsx). */
 const HINTS = {
-  food: ['Biryani & Kebabs', 'South Indian', 'North Indian', 'Andhra & Telangana', 'Tiffins & Breakfast', 'Chinese', 'Multi-cuisine', 'Bakery & Sweets', 'Chai & Snacks'],
-  items: ['Kirana & Grocery', 'Fruits & Vegetables', 'Dairy & Eggs', 'Meat & Fish', 'Pharmacy', 'Stationery'],
+  food: [
+    'Biryani & Kebabs',
+    'South Indian',
+    'North Indian',
+    'Andhra & Telangana',
+    'Tiffins & Breakfast',
+    'Chinese',
+    'Multi-cuisine',
+    'Pizza & Burgers',
+    'Fast Food',
+    'Street Food & Chaat',
+    'Seafood',
+    'Pure Veg',
+    'Healthy & Salads',
+    'Bakery & Beverages',
+    'Cakes & Desserts',
+    'Ice Cream',
+    'Juices & Shakes',
+    'Tea & Coffee',
+    'Sweets',
+    'Home kitchen',
+  ],
+  items: [
+    'Grocery',
+    'Fruits & Vegetables',
+    'Dairy',
+    'Meat & Fish',
+    'Snacks & Beverages',
+    'Household',
+    'Personal Care',
+    'Baby Care',
+    'Pet Supplies',
+    'Stationery',
+    'Pooja Items',
+    'Flowers & Gifts',
+    'Mobile & Electronics',
+    'Hardware',
+    'Clothing',
+  ],
 } as const;
 
 /** "Apply as a shop": the same details the website's /business/apply asks for. A shop is checked before customers can see it. */
@@ -126,7 +164,7 @@ export default function ApplyShop() {
         <Field label="Mobile number" value={phone} onChangeText={setPhone} placeholder="98765 43210" keyboardType="phone-pad" autoComplete="tel" hint="Customers and riders may call this number." />
 
         <View style={{ gap: 8 }}>
-          <Field label="Category" value={category} onChangeText={setCategory} placeholder={HINTS[mode][0]} />
+          <Field label="Category" value={category} onChangeText={setCategory} placeholder={HINTS[mode][0]} hint="Tap one below, or type your own." />
           <View style={styles.chips}>
             {HINTS[mode].map((hint) => (
               <Pressable key={hint} accessibilityRole="button" onPress={() => setCategory(hint)} style={[styles.chip, category === hint && styles.chipOn]}>
