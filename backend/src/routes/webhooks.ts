@@ -5,24 +5,28 @@ import { confirmPaid, verifyWebhookSignature } from '../lib/cashfree.js';
 import { asService } from '../lib/db.js';
 import { databaseMessage } from '../lib/db.js';
 import { AppError } from '../lib/errors.js';
+import { isUnknownVendor, syncPayoutAccount } from '../lib/payouts.js';
 
 const eventSchema = z.object({
   type: z.string().optional(),
   data: z.object({ order: z.object({ order_id: z.string() }).optional() }).optional()
 });
 
-/** Cashfree nests the subscription id differently per event; find it wherever it sits. */
-export function findSubscriptionId(value: unknown, depth = 0): string | null {
+/** Cashfree nests ids differently per event; find this one wherever it sits. */
+function findId(value: unknown, field: string, depth = 0): string | null {
   if (!value || typeof value !== 'object' || depth > 5) return null;
   const record = value as Record<string, unknown>;
-  const direct = record.subscription_id;
+  const direct = record[field];
   if (typeof direct === 'string' && /^[A-Za-z0-9_-]{3,250}$/.test(direct)) return direct;
   for (const child of Object.values(record)) {
-    const found = findSubscriptionId(child, depth + 1);
+    const found = findId(child, field, depth + 1);
     if (found) return found;
   }
   return null;
 }
+
+export const findSubscriptionId = (value: unknown) => findId(value, 'subscription_id');
+export const findVendorId = (value: unknown) => findId(value, 'vendor_id');
 
 export const webhookRoutes: FastifyPluginAsync = async (app) => {
   /**
@@ -57,6 +61,20 @@ export const webhookRoutes: FastifyPluginAsync = async (app) => {
           q.rows('insert into subscription_events (cashfree_subscription_id, event_type) values ($1, $2)', [subscriptionId, event.data.type])
         );
         await syncSubscription(subscriptionId, request.log);
+      }
+      return { ok: true };
+    }
+
+    // A vendor's status changed (VENDOR_STATUS_UPDATE). Only a signal, like the events above: the status
+    // itself is fetched from Cashfree.
+    if (event.success && event.data.type?.toUpperCase().includes('VENDOR')) {
+      const vendorId = findVendorId(request.body);
+      if (vendorId) {
+        try {
+          await syncPayoutAccount(vendorId);
+        } catch (error) {
+          if (!isUnknownVendor(error)) throw error;
+        }
       }
       return { ok: true };
     }

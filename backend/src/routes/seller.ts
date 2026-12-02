@@ -13,6 +13,7 @@ import {
 import { asService } from '../lib/db.js';
 import { AppError } from '../lib/errors.js';
 import { kycFields, kycSchema } from '../lib/kyc.js';
+import { syncPayoutAccount } from '../lib/payouts.js';
 import { maskUpi, upiSchema } from '../lib/upi.js';
 
 /** Only needed the first time, when the shop becomes a Cashfree vendor. */
@@ -87,15 +88,8 @@ export const sellerRoutes: FastifyPluginAsync = async (app) => {
     // While Cashfree is still checking, ask it for the latest so the page is never stale.
     if (stored.status !== 'activated') {
       try {
-        const live = await cashfree<CashfreeVendor>('GET', `/easy-split/vendors/${encodeURIComponent(stored.cashfree_vendor_id)}`);
-        const status = toPayoutStatus(live.status);
-        const detail = payoutDetail(status, live);
-        if (status !== stored.status || detail !== stored.status_detail) {
-          await asService((q) =>
-            q.rows('update seller_payout_accounts set status = $2, status_detail = $3 where seller_id = $1', [shop.id, status, detail])
-          );
-          stored = { ...stored, status, status_detail: detail };
-        }
+        const live = await syncPayoutAccount(stored.cashfree_vendor_id);
+        if (live) stored = { ...stored, status: live.status, status_detail: live.detail };
       } catch (cause) {
         request.log.warn({ cause }, 'could not refresh payout status');
       }

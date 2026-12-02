@@ -18,8 +18,45 @@ type Mode = 'food' | 'items';
 type Pin = { lat: number; lng: number } | null;
 
 const CATEGORY_HINTS: Record<Mode, string[]> = {
-  food: ['Biryani & Kebabs', 'South Indian', 'Bakery & Beverages', 'Sweets', 'Home kitchen'],
-  items: ['Grocery', 'Fruits & Vegetables', 'Household', 'Dairy', 'Stationery']
+  food: [
+    'Biryani & Kebabs',
+    'South Indian',
+    'North Indian',
+    'Andhra & Telangana',
+    'Tiffins & Breakfast',
+    'Chinese',
+    'Multi-cuisine',
+    'Pizza & Burgers',
+    'Fast Food',
+    'Street Food & Chaat',
+    'Seafood',
+    'Pure Veg',
+    'Healthy & Salads',
+    'Bakery & Beverages',
+    'Cakes & Desserts',
+    'Ice Cream',
+    'Juices & Shakes',
+    'Tea & Coffee',
+    'Sweets',
+    'Home kitchen'
+  ],
+  items: [
+    'Grocery',
+    'Fruits & Vegetables',
+    'Dairy',
+    'Meat & Fish',
+    'Snacks & Beverages',
+    'Household',
+    'Personal Care',
+    'Baby Care',
+    'Pet Supplies',
+    'Stationery',
+    'Pooja Items',
+    'Flowers & Gifts',
+    'Mobile & Electronics',
+    'Hardware',
+    'Clothing'
+  ]
 };
 
 const fieldClass =

@@ -33,7 +33,9 @@ In the GitHub repo: Settings > Secrets > Actions, add `API_URL` (the Render addr
 (the same value as on Render). `.github/workflows/scheduled-jobs.yml` then runs refunds, order expiry and billing.
 
 ## 3. Cashfree
-In the Cashfree dashboard, set the webhook address to `https://<your-api>/v1/webhooks/cashfree`.
+In the Cashfree dashboard, set the webhook address to `https://<your-api>/v1/webhooks/cashfree`, and turn on the
+vendor status event (`VENDOR_STATUS_UPDATE`) so a shop goes live as soon as it is verified. Without it the API still
+notices within about 2 minutes, by asking Cashfree itself.
 For real money: production keys in `CASHFREE_APP_ID` / `CASHFREE_SECRET_KEY` and `CASHFREE_ENV=production`
 together (the server refuses to start on a mix), and set the webhook again in the production dashboard.
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { asService } from '../src/lib/db.js';
 import { runDueJobs, SCHEDULE } from '../src/lib/jobs.js';
+import { applyPayoutStatus } from '../src/lib/payouts.js';
 import { HAS_DB, makeCustomer, makeShop, orderRow, placeOrder, stockOf } from './db/helpers.js';
 
 const quiet = { info: () => undefined, warn: () => undefined, error: () => undefined };
@@ -38,6 +39,24 @@ describe.skipIf(!HAS_DB)('background jobs inside the API (database)', () => {
     expect(minute).not.toContain('reminders');
     // An hour later the reminders run too.
     expect(await runDueJobs(lastRun, start + SCHEDULE.reminders, quiet)).toContain('reminders');
+  });
+
+  it('makes a verified shop able to take online payments, and tells the owner once', async () => {
+    const shop = await makeShop();
+    const vendor = `shop_${shop.sellerId.slice(0, 8)}`;
+    await asService((q) =>
+      q.rows(`insert into seller_payout_accounts (seller_id, cashfree_vendor_id, status) values ($1, $2, 'under_review')`, [shop.sellerId, vendor])
+    );
+
+    expect((await asService((q) => applyPayoutStatus(q, vendor, 'activated', '')))?.changed).toBe(true);
+    expect((await asService((q) => applyPayoutStatus(q, vendor, 'activated', '')))?.changed).toBe(false);
+
+    const told = await asService((q) =>
+      q.rows<{ title: string; href: string }>(`select title, href from notifications where user_id = $1 and dedupe_key like 'payout:%'`, [shop.userId])
+    );
+    expect(told).toEqual([{ title: 'You can now take online payments', href: '/business/payouts' }]);
+    const stored = await asService((q) => q.one<{ status: string }>('select status from seller_payout_accounts where seller_id = $1', [shop.sellerId]));
+    expect(stored?.status).toBe('activated');
   });
 
   it('keeps going when one job fails', async () => {

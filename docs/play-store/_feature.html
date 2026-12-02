@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fdfcf8; position: relative; color: #1c1614; }
+  .glow { position: absolute; right: -160px; top: -200px; width: 760px; height: 760px; border-radius: 50%;
+          background: radial-gradient(circle, #ffd9bf 0%, #ffeedf 45%, rgba(253,252,248,0) 70%); }
+  .glow2 { position: absolute; left: -200px; bottom: -260px; width: 560px; height: 560px; border-radius: 50%;
+           background: radial-gradient(circle, #dcefe2 0%, rgba(253,252,248,0) 65%); }
+  .left { position: absolute; left: 60px; top: 58px; width: 520px; }
+  .logo { height: 44px; }
+  h1 { font-weight: 800; font-size: 54px; line-height: 1.02; letter-spacing: -2px; margin-top: 30px; }
+  h1 em { font-style: normal; color: #ff4d1c; }
+  .tiles { display: flex; margin-top: 30px; background: #fff; border: 1.5px solid #ffd9c4; border-radius: 18px; width: 470px; padding: 12px 0; }
+  .tile { flex: 1; text-align: center; }
+  .tile + .tile { border-left: 1.5px solid #ffe3d4; }
+  .tile b { display: block; font-size: 26px; font-weight: 800; color: #ff4d1c; letter-spacing: -.5px; }
+  .tile span { font-size: 14px; font-weight: 600; color: #7a6e68; }
+  .plate { position: absolute; right: 150px; top: 70px; width: 330px; height: 330px; border-radius: 50%; overflow: hidden;
+           border: 8px solid #fff; box-shadow: 0 30px 60px -20px rgba(122,52,16,.45); }
+  .plate img, .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card { position: absolute; border-radius: 22px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 24px 44px -18px rgba(122,52,16,.45); }
+  .c1 { right: 40px; top: 40px; width: 170px; height: 170px; transform: rotate(7deg); }
+  .c2 { right: 64px; bottom: 34px; width: 150px; height: 150px; transform: rotate(-6deg); }
+  .script { position: absolute; left: 470px; top: 40px; font-family: 'Dancing Script'; font-size: 30px; transform: rotate(-7deg); color: #1c1614; }
+</style></head>
+<body>
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="left">
+    <img class="logo" src="../contra-cover/img/localty-logo.png" alt="Localty">
+    <h1>Your street’s shops,<br><em>at your door.</em></h1>
+    <div class="tiles">
+      <div class="tile"><b>0%</b><span>commission</span></div>
+      <div class="tile"><b>₹0</b><span>platform fee</span></div>
+      <div class="tile"><b>Same</b><span>as the counter</span></div>
+    </div>
+  </div>
+  <div class="plate"><img src="../contra-cover/img/biryani.jpg"></div>
+  <div class="card c1"><img src="../contra-cover/img/dosa.jpg"></div>
+  <div class="card c2"><img src="../../mobile/assets/food/chai.jpg"></div>
+</body></html>

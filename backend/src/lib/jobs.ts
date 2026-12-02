@@ -2,6 +2,7 @@ import { config } from '../config.js';
 import { syncSubscription } from './billing.js';
 import { cashfree, cashfreeConfigured, CashfreeError, toRupees } from './cashfree.js';
 import { asService } from './db.js';
+import { syncPayoutAccounts } from './payouts.js';
 
 /**
  * The background jobs that keep orders and money tidy. The API runs them itself on a timer (startJobWorker),
@@ -125,8 +126,10 @@ const MINUTE = 60_000;
 export const SCHEDULE = {
   expire: MINUTE,
   refunds: MINUTE,
+  payouts: 2 * MINUTE,
   reminders: 60 * MINUTE,
-  resync: 4 * 60 * MINUTE
+  resync: 4 * 60 * MINUTE,
+  payoutsAll: 4 * 60 * MINUTE
 } as const;
 
 type Job = keyof typeof SCHEDULE;
@@ -153,8 +156,10 @@ export async function runDueJobs(lastRun: Partial<Record<Job, number>>, now: num
 
   await run('expire', expireOrders);
   if (cashfreeConfigured()) await run('refunds', () => sweepRefunds(log));
+  if (cashfreeConfigured()) await run('payouts', () => syncPayoutAccounts(log));
   await run('reminders', billingReminders);
   if (cashfreeConfigured()) await run('resync', () => resyncBilling(log));
+  if (cashfreeConfigured()) await run('payoutsAll', () => syncPayoutAccounts(log, { everyone: true }));
   return ran;
 }
 

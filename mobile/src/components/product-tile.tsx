@@ -5,7 +5,7 @@ import { MenuTile, PlusButton } from '@/components/home-design';
 import { useProductInCart } from '@/components/product-bits';
 import { useCart } from '@/lib/cart';
 import { showClosed } from '@/lib/closed';
-import { formatRupees } from '@/lib/format';
+import { deliveryMinutes, formatRupees } from '@/lib/format';
 import type { NearbyProduct } from '@/lib/types';
 
 /**
@@ -20,6 +20,7 @@ export function ProductTile({ product }: { product: NearbyProduct }) {
   const { quantityOf } = useCart();
   const single = useProductInCart(product);
   const inCart = needsSheet ? quantityOf(product.id) : single.quantity;
+  const minutes = deliveryMinutes(product.distance_km, product.eta_minutes);
 
   const open = () => (closed ? showClosed(product.seller_name) : router.push({ pathname: '/product/[id]', params: { id: product.id } }));
   const add = () => {
@@ -39,6 +40,10 @@ export function ProductTile({ product }: { product: NearbyProduct }) {
         onOpen={open}
         dimmed={soldOut || closed}
         note={soldOut ? 'Sold out' : closed ? 'Closed' : undefined}
+        time={`${Math.max(5, minutes - 5)}–${minutes + 5} min`}
+        rating={Number(product.rating) || null}
+        ratingCount={Number(product.rating_count) || 0}
+        meta={product.seller_name}
         action={<PlusButton label={`Add ${product.name}`} count={inCart} onPress={add} disabled={soldOut || (!needsSheet && single.atMax)} />}
       />
       {needsSheet && !closed ? <AddSheet product={product} visible={sheet} onClose={() => setSheet(false)} /> : null}
