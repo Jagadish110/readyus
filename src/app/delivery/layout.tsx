@@ -22,6 +22,9 @@ export default async function DeliveryLayout({ children }: { children: React.Rea
           {user ? (
             <div className="flex items-center gap-3">
             <NotificationCenter />
+            <Link href="/delivery/account" className="text-sm font-bold text-[var(--text-muted)] hover:text-[var(--leaf-ink)]">
+              Account
+            </Link>
             <form action={signOutRider}>
               <button type="submit" className="text-sm font-bold text-[var(--text-muted)] hover:text-[var(--leaf-ink)]">
                 Log out

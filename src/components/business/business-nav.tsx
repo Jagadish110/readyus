@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { BoxIcon, GridIcon, OrdersIcon, StarIcon, WalletIcon } from '@/components/shell/icons';
+import { BoxIcon, GridIcon, OrdersIcon, StarIcon, UserIcon, WalletIcon } from '@/components/shell/icons';
 
 const LINKS = [
   { href: '/business', label: 'Dashboard', Icon: GridIcon },
   { href: '/business/orders', label: 'Orders', Icon: OrdersIcon },
   { href: '/business/products', label: 'Products', Icon: BoxIcon },
   { href: '/business/payouts', label: 'Payouts', Icon: WalletIcon },
-  { href: '/business/billing', label: 'Plan', Icon: StarIcon }
+  { href: '/business/billing', label: 'Plan', Icon: StarIcon },
+  { href: '/business/account', label: 'Account', Icon: UserIcon }
 ];
 
 const isActive = (pathname: string, href: string) => (href === '/business' ? pathname === href : pathname.startsWith(href));
@@ -43,7 +44,7 @@ export function BusinessNav() {
   );
 }
 
-/** On phones and tablets the same five places sit in a bottom bar, where a thumb reaches them while serving customers. */
+/** On phones and tablets the same six places sit in a bottom bar, where a thumb reaches them while serving customers. */
 export function BusinessTabBar() {
   const pathname = usePathname();
   return (
