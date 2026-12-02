@@ -1,7 +1,7 @@
 import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { requireUser } from '../lib/auth.js';
-import { asUser, databaseMessage, type Q } from '../lib/db.js';
+import { asService, asUser, databaseMessage, type Q } from '../lib/db.js';
 import { AppError } from '../lib/errors.js';
 import { supabase } from '../lib/supabase.js';
 import { DOCUMENT_BUCKET } from './documents.js';
@@ -176,6 +176,66 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
     const { id } = idParams.parse(request.params);
     await run(request, (q) => q.rows('select admin_revoke_admin($1)', [id]));
     return { ok: true };
+  });
+
+  // ---------- Account closures (shop owners and delivery partners) ----------
+
+  /** Open closure requests, oldest first, with whatever still has to be settled before closing. */
+  app.get('/closures', async (request) =>
+    requireAdmin(request, async () => ({
+      closures: await asService((q) =>
+        q.rows(
+          `select r.user_id, r.kinds, r.reason, r.requested_at,
+                  p.full_name, p.email, p.phone, s.shop_name,
+                  (select count(*) from orders o
+                    where o.seller_id = s.id
+                      and o.status not in ('delivered', 'rejected', 'cancelled_by_customer', 'cancelled', 'timed_out', 'delivery_failed'))::int
+                    as open_orders,
+                  (select coalesce(sum(da.cash_due_paise), 0) from delivery_assignments da
+                    where da.seller_id = s.id and da.status = 'delivered' and da.cash_due_paise > 0
+                      and da.cash_handed_over_at is null)::int as shop_cash_paise,
+                  (select count(*) from delivery_assignments da join delivery_agents a on a.id = da.agent_id
+                    where a.user_id = r.user_id and da.status in ('claimed', 'picked_up'))::int as rider_active,
+                  (select coalesce(sum(da.cash_due_paise), 0) from delivery_assignments da join delivery_agents a on a.id = da.agent_id
+                    where a.user_id = r.user_id and da.status = 'delivered' and da.cash_due_paise > 0
+                      and da.cash_handed_over_at is null)::int as rider_cash_paise
+             from account_closure_requests r
+             left join profiles p on p.id = r.user_id
+             left join sellers s on s.user_id = r.user_id
+            where r.completed_at is null
+            order by r.requested_at`
+        )
+      )
+    }))
+  );
+
+  /**
+   * Finishes a closure once nothing is open: the database refuses while the shop has an open order or unsettled
+   * rider cash, or the rider has a delivery or cash in hand. Then the person's details, payout account and shop
+   * documents are erased, the document files removed, and the login closed.
+   */
+  app.post('/closures/:id/complete', { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } }, async (request) => {
+    const { id } = idParams.parse(request.params);
+    return requireAdmin(request, async (_q, adminId) => {
+      const files = await asService((q) =>
+        q.rows<{ file_path: string }>(
+          'select d.file_path from seller_documents d join sellers s on s.id = d.seller_id where s.user_id = $1',
+          [id]
+        )
+      );
+      try {
+        await asService((q) => q.rows('select complete_account_closure($1, $2)', [id, adminId]));
+      } catch (error) {
+        ruleError(error);
+      }
+      if (files.length > 0) {
+        const removed = await supabase.storage.from(DOCUMENT_BUCKET).remove(files.map((f) => f.file_path));
+        if (removed.error) request.log.warn({ cause: removed.error.message }, 'could not remove closed shop documents');
+      }
+      const closed = await supabase.auth.admin.deleteUser(id, true);
+      if (closed.error) request.log.error({ cause: closed.error.message }, 'closure done but closing the login failed');
+      return { ok: true, loginClosed: !closed.error };
+    });
   });
 };
 

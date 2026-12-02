@@ -96,10 +96,21 @@ export default function DeleteAccountPage() {
       <section>
         <h2>Shop owners and delivery partners</h2>
         <p>
-          A shop or delivery partner account is closed by us on request, because open orders, cash and payouts must be settled
-          first. Write to {contact} from the email address you signed up with and say you want your account closed. We close it
-          and delete the same personal details listed above.
+          A shop or delivery account is closed on request, because open orders, cash and payouts must be settled first.
         </p>
+        <ul className="mt-2">
+          <li>
+            In the app, open <strong>Profile</strong> (or Account) and tap <strong>Close my account</strong>, then{' '}
+            <strong>Request closure</strong>. On the website, choose <strong>Delete my account</strong> in Your account and
+            then <strong>Request closure</strong>.
+          </li>
+          <li>Your shop is hidden from customers straight away, and a delivery partner stops getting new deliveries.</li>
+          <li>
+            Within 7 days we settle anything still open and close the account, deleting the personal details listed above
+            plus your payout account and shop documents. The shop and its past orders stay, without your details.
+          </li>
+          <li>Questions? Write to {contact}.</li>
+        </ul>
       </section>
 
       <section>

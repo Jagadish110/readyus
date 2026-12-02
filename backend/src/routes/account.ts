@@ -56,9 +56,42 @@ export const accountRoutes: FastifyPluginAsync = async (app) => {
     });
   });
 
+  /** Where a shop owner's or delivery partner's request to close their account stands; null when there is none. */
+  app.get('/account/closure', async (request) => {
+    const user = await requireUser(request);
+    const row = await asService((q) =>
+      q.one<{ requested_at: string; completed_at: string | null; kinds: string[] }>(
+        'select requested_at, completed_at, kinds from account_closure_requests where user_id = $1',
+        [user.id]
+      )
+    );
+    return { closure: row && !row.completed_at ? { requested_at: row.requested_at, kinds: row.kinds } : null };
+  });
+
+  /**
+   * A shop owner or delivery partner asks to close their account; it cannot be deleted at once while orders, cash
+   * or payouts may still be open. Their shop is hidden (or they stop getting deliveries) straight away, admins are
+   * alerted, and an admin finishes the closure. Asking again only refreshes the reason.
+   */
+  app.post('/account/closure', { config: { rateLimit: { max: 5, timeWindow: '1 hour' } } }, async (request) => {
+    const user = await requireUser(request);
+    const { reason } = z.object({ reason: z.string().trim().max(500).default('') }).parse(request.body ?? {});
+    try {
+      const row = await asService((q) =>
+        q.one<{ r: { requested_at: string; kinds: string[] } }>('select request_account_closure($1, $2) as r', [user.id, reason])
+      );
+      return { closure: row?.r ?? null };
+    } catch (error) {
+      if (databaseMessage(error).includes('NOTHING_TO_CLOSE')) {
+        throw new AppError(409, 'This account has no shop or delivery profile to close. Use Delete my account instead.', 'NOTHING_TO_CLOSE');
+      }
+      throw error;
+    }
+  });
+
   /**
    * Erases the caller's personal details. Orders are kept without anything that says who or where.
-   * Not possible while an order is open, or for a shop or delivery account (those are closed with us directly).
+   * Not possible while an order is open; a shop or delivery account asks for closure instead (above).
    */
   app.post('/account/delete', { config: { rateLimit: { max: 3, timeWindow: '1 hour' } } }, async (request) => {
     const user = await requireUser(request);
@@ -69,8 +102,9 @@ export const accountRoutes: FastifyPluginAsync = async (app) => {
     } catch (error) {
       const message = databaseMessage(error);
       const reasons: Record<string, string> = {
-        HAS_SHOP: 'This account runs a shop. Contact us to close the shop first.',
-        HAS_DELIVERY_PROFILE: 'This account is a delivery partner. Contact us to close it first.',
+        // The app and website answer these two by offering a closure request (POST /account/closure).
+        HAS_SHOP: 'This account runs a shop, so it is closed on request: your shop is hidden at once and we close the account within 7 days.',
+        HAS_DELIVERY_PROFILE: 'This account is a delivery partner, so it is closed on request: you stop getting deliveries at once and we close the account within 7 days.',
         ACTIVE_ORDERS: 'You have an order in progress. You can delete your account once it is finished.',
         REFUND_PENDING: 'A refund to you is still being processed. Try again once it has gone through.'
       };

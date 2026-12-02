@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTabBarSpace } from '@/components/mode-tabs';
 import { Button, Eyebrow } from '@/components/ui';
-import { api } from '@/lib/api';
+import { api, ApiError } from '@/lib/api';
 import { MODE_ORDER, MODES } from '@/lib/modes';
 import { homeFor, useSession, type Mode } from '@/lib/session';
 import { color, font, radius } from '@/lib/theme';
@@ -55,8 +56,42 @@ export function AccountScreen({ mode }: { mode: Mode }) {
     ]);
   }
 
+  // Shop owners and delivery partners cannot be deleted at once (open orders, cash, payouts): they ask for closure.
+  const closable = Boolean(me?.roles.includes('seller') || me?.roles.includes('delivery'));
+  const [closure, setClosure] = useState<{ requested_at: string } | null>(null);
+  useEffect(() => {
+    if (!session || !closable) return setClosure(null);
+    api<{ closure: { requested_at: string } | null }>('/v1/account/closure')
+      .then((result) => setClosure(result.closure))
+      .catch(() => {});
+  }, [session, closable]);
+
+  function requestClosure(lead?: string) {
+    Alert.alert(
+      'Close your account?',
+      `${lead ? `${lead}\n\n` : ''}Your shop is hidden from customers straight away, and a delivery partner stops getting new deliveries. Orders already placed carry on. We settle any open orders, cash and payouts, then delete your account and details within 7 days.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Request closure',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              const result = await api<{ closure: { requested_at: string } | null }>('/v1/account/closure', { method: 'POST', body: {} });
+              setClosure(result.closure);
+              Alert.alert('Request sent', 'We will close your account within 7 days and let you know when it is done.');
+            } catch (error) {
+              Alert.alert('Request not sent', error instanceof Error ? error.message : 'Please try again.');
+            }
+          },
+        },
+      ]
+    );
+  }
+
   // Google Play needs accounts to be deletable from inside the app. Same erase as the website's "Delete my account".
   function confirmDelete() {
+    if (closable) return requestClosure();
     Alert.alert(
       'Delete your account?',
       'This erases your name, phone, email, addresses and saved items. Past orders stay, without anything that says who you are. This cannot be undone.',
@@ -69,6 +104,10 @@ export function AccountScreen({ mode }: { mode: Mode }) {
             try {
               await api('/v1/account/delete', { method: 'POST', body: { confirm: 'DELETE' } });
             } catch (error) {
+              // The roles on this phone were out of date: this account runs a shop or delivers, so offer closure.
+              if (error instanceof ApiError && (error.code === 'HAS_SHOP' || error.code === 'HAS_DELIVERY_PROFILE')) {
+                return requestClosure(error.message);
+              }
               Alert.alert('Account not deleted', error instanceof Error ? error.message : 'Please try again.');
               return;
             }
@@ -156,9 +195,16 @@ export function AccountScreen({ mode }: { mode: Mode }) {
 
       {session ? <Button label="Log out" tone="outline" onPress={confirmSignOut} /> : null}
       {session ? (
-        <Pressable accessibilityRole="button" onPress={confirmDelete} style={{ alignSelf: 'center', padding: 10 }}>
-          <Text style={{ fontFamily: font.semibold, fontSize: 14, color: color.danger }}>Delete my account</Text>
-        </Pressable>
+        closure ? (
+          <Text style={{ alignSelf: 'center', padding: 10, textAlign: 'center', fontFamily: font.semibold, fontSize: 13.5, color: color.muted }}>
+            Account closure requested on {new Date(closure.requested_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.{'\n'}
+            We will close it within 7 days.
+          </Text>
+        ) : (
+          <Pressable accessibilityRole="button" onPress={confirmDelete} style={{ alignSelf: 'center', padding: 10 }}>
+            <Text style={{ fontFamily: font.semibold, fontSize: 14, color: color.danger }}>{closable ? 'Close my account' : 'Delete my account'}</Text>
+          </Pressable>
+        )
       ) : null}
     </ScrollView>
   );

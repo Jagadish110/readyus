@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/admin/shops', label: 'Shops' },
   { href: '/admin/riders', label: 'Riders' },
   { href: '/admin/orders', label: 'Orders' },
+  { href: '/admin/closures', label: 'Closures' },
   { href: '/admin/admins', label: 'Admins' }
 ];
 
