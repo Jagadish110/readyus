@@ -98,12 +98,32 @@ export default function DeleteAccountPage() {
         <p>
           A shop or delivery account is closed on request, because open orders, cash and payouts must be settled first.
         </p>
-        <ul className="mt-2">
+        <p className="mt-3 font-bold">Shop owners</p>
+        <ul className="mt-1">
           <li>
-            In the app, open <strong>Profile</strong> (or Account) and tap <strong>Close my account</strong>, then{' '}
-            <strong>Request closure</strong>. On the website, choose <strong>Delete my account</strong> in Your account and
-            then <strong>Request closure</strong>.
+            <strong>In the app:</strong> switch to Seller mode, open the <strong>Account</strong> tab, tap{' '}
+            <strong>Close my account</strong>, then <strong>Request closure</strong>.
           </li>
+          <li>
+            <strong>On the website:</strong> log in to your{' '}
+            <Link className="font-bold text-[var(--leaf-ink)] underline" href="/business/account">seller dashboard</Link>, open the{' '}
+            <strong>Account</strong> tab, choose <strong>Delete my account</strong>, then <strong>Request closure</strong>.
+          </li>
+        </ul>
+        <p className="mt-3 font-bold">Delivery partners</p>
+        <ul className="mt-1">
+          <li>
+            <strong>In the app:</strong> switch to Rider mode, open the <strong>Account</strong> tab, tap{' '}
+            <strong>Close my account</strong>, then <strong>Request closure</strong>.
+          </li>
+          <li>
+            <strong>On the website:</strong> log in to the{' '}
+            <Link className="font-bold text-[var(--leaf-ink)] underline" href="/delivery/account">delivery area</Link>, tap{' '}
+            <strong>Account</strong> at the top, choose <strong>Delete my account</strong>, then <strong>Request closure</strong>.
+          </li>
+        </ul>
+        <p className="mt-3 font-bold">What happens next</p>
+        <ul className="mt-1">
           <li>Your shop is hidden from customers straight away, and a delivery partner stops getting new deliveries.</li>
           <li>
             Within 7 days we settle anything still open and close the account, deleting the personal details listed above
