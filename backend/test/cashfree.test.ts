@@ -1,8 +1,9 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { newSubscriptionId, readPayment, mandateInPlace } from '../src/lib/billing.js';
-import { toPayoutStatus, toPaise, toRupees, verifyWebhookSignature } from '../src/lib/cashfree.js';
-import { findSubscriptionId } from '../src/routes/webhooks.js';
+import { CashfreeError, toPayoutStatus, toPaise, toRupees, verifyWebhookSignature } from '../src/lib/cashfree.js';
+import { isUnknownVendor, payoutAlert } from '../src/lib/payouts.js';
+import { findSubscriptionId, findVendorId } from '../src/routes/webhooks.js';
 
 const KEY = 'cfsk_ma_test_0123456789abcdef';
 const sign = (timestamp: string, body: string) => createHmac('sha256', KEY).update(timestamp + body).digest('base64');
@@ -44,6 +45,35 @@ describe('vendor status mapping', () => {
     expect(toPayoutStatus('ON_HOLD')).toBe('needs_clarification');
     expect(toPayoutStatus('BLOCKED')).toBe('rejected');
     expect(toPayoutStatus(undefined)).toBe('created');
+  });
+});
+
+describe('payout status changes', () => {
+  it('tells the owner when they are verified, or when something needs fixing', () => {
+    expect(payoutAlert('under_review', 'activated')?.title).toMatch(/online payments/);
+    expect(payoutAlert('under_review', 'needs_clarification')?.title).toMatch(/correction/);
+    expect(payoutAlert('activated', 'rejected')?.title).toMatch(/off/);
+  });
+
+  it('stays quiet when nothing changed, or when details are simply being checked again', () => {
+    expect(payoutAlert('activated', 'activated')).toBeNull();
+    expect(payoutAlert('needs_clarification', 'under_review')).toBeNull();
+    expect(payoutAlert('created', 'under_review')).toBeNull();
+  });
+
+  it('recognises a vendor Cashfree does not know, and no other failure', () => {
+    expect(isUnknownVendor(new CashfreeError('vendor does not exist', 400))).toBe(true);
+    expect(isUnknownVendor(new CashfreeError('Not found', 404))).toBe(true);
+    expect(isUnknownVendor(new CashfreeError('Something went wrong', 500))).toBe(false);
+    expect(isUnknownVendor(new CashfreeError('bad request', 400))).toBe(false);
+    expect(isUnknownVendor(new Error('vendor does not exist'))).toBe(false);
+  });
+
+  it('finds the vendor id wherever Cashfree nests it', () => {
+    expect(findVendorId({ data: { vendor_id: 'shop_abc123' } })).toBe('shop_abc123');
+    expect(findVendorId({ data: { vendor: { vendor_id: 'shop_x12' } }, type: 'VENDOR_STATUS_UPDATE' })).toBe('shop_x12');
+    expect(findVendorId({ data: {} })).toBeNull();
+    expect(findVendorId({ vendor_id: 'has space' })).toBeNull();
   });
 });
 

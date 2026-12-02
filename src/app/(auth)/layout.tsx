@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
       <div className="mx-auto flex w-full max-w-md flex-col px-5 pt-8 pb-14 sm:px-6">
         <Link href="/" className="animate-rise self-center">
-          <Wordmark tone="light" size={48} />
+          <Wordmark size={48} />
         </Link>
 
         <div className="animate-rise mt-10 rounded-[34px] bg-[var(--surface)] p-6 shadow-xl ring-1 ring-[var(--line)] [animation-delay:60ms] sm:p-8">

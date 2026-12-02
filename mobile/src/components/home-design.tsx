@@ -282,23 +282,28 @@ export function RestaurantCard({
 const GRID_GAP = 10;
 const TileWidth = createContext<number | null>(null);
 
-/** How wide a tile is when three sit in a row: measured from the grid itself, so it fits any screen exactly. */
+/** How wide a card is when two sit in a row: measured from the grid itself, so it fits any screen exactly. */
 export function useTileWidth() {
   const measured = useContext(TileWidth);
   const { width } = useWindowDimensions();
-  return measured ?? Math.floor((width - 32 - GRID_GAP * 2) / 3) - 2;
+  return measured ?? Math.floor((width - 32 - GRID_GAP) / 2) - 2;
 }
 
 export function MenuGrid({ children }: { children: ReactNode }) {
   const [inner, setInner] = useState<number | null>(null);
   return (
     <View style={styles.grid} onLayout={(e) => setInner(e.nativeEvent.layout.width - 32)}>
-      {/* 1px of slack: measured widths can round up by a fraction, which would push the third tile to a new row. */}
-      <TileWidth.Provider value={inner ? Math.floor((inner - GRID_GAP * 2) / 3) - 1 : null}>{children}</TileWidth.Provider>
+      {/* 1px of slack: measured widths can round up by a fraction, which would push a card to a new row. */}
+      <TileWidth.Provider value={inner ? Math.floor((inner - GRID_GAP) / 2) - 1 : null}>{children}</TileWidth.Provider>
     </View>
   );
 }
 
+/**
+ * A dish or item card, two to a row: photo, then delivery time and rating (with how many rated), name, price, and
+ * a full-width ADD TO CART button. Without a rating (sample dishes, or nobody has rated yet) the right side shows
+ * `meta` instead, such as the shop's name.
+ */
 export function MenuTile({
   name,
   price,
@@ -308,6 +313,10 @@ export function MenuTile({
   action,
   dimmed,
   note,
+  time,
+  rating,
+  ratingCount,
+  meta,
 }: {
   name: string;
   price: string;
@@ -318,8 +327,13 @@ export function MenuTile({
   action: ReactNode;
   dimmed?: boolean;
   note?: string;
+  time?: string;
+  rating?: number | null;
+  ratingCount?: number;
+  meta?: string;
 }) {
   const width = useTileWidth();
+  const rated = Boolean(rating && rating > 0 && (ratingCount ?? 0) > 0);
   return (
     <View style={[styles.menu, { width }, dimmed && { opacity: 0.55 }]}>
       <Pressable accessibilityRole="imagebutton" accessibilityLabel={`${name}. Open`} onPress={onOpen} style={styles.menuArt}>
@@ -337,8 +351,32 @@ export function MenuTile({
         ) : null}
       </Pressable>
       <View style={styles.menuBody}>
-        <Pressable onPress={onOpen} style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.menuName} numberOfLines={2}>{name}</Text>
+        <View style={styles.menuInfo}>
+          {time ? (
+            <View style={styles.infoLeft}>
+              <Ionicons name="time" size={14} color={color.success} />
+              <Text style={styles.infoText} numberOfLines={1}>{time}</Text>
+            </View>
+          ) : null}
+          {rated ? (
+            <View style={[styles.infoRight, !time && { marginLeft: 'auto' }]}>
+              <Ionicons name="star" size={13} color={color.saffron} />
+              <Text style={styles.infoText} numberOfLines={1}>
+                {Number(rating).toFixed(1).replace(/\.0$/, '')} ({ratingCount})
+              </Text>
+            </View>
+          ) : time ? (
+            // A real dish nobody has rated yet.
+            <View style={styles.infoRight}>
+              <Ionicons name="star-outline" size={13} color={color.saffron} />
+              <Text style={styles.infoText}>New</Text>
+            </View>
+          ) : meta ? (
+            <Text style={[styles.infoText, { flexShrink: 1 }]} numberOfLines={1}>{meta}</Text>
+          ) : null}
+        </View>
+        <Pressable onPress={onOpen} style={{ gap: 2 }}>
+          <Text style={styles.menuName} numberOfLines={1}>{name}</Text>
           <Text style={styles.menuPrice} numberOfLines={1}>
             {pricePrefix ? <Text style={styles.menuFrom}>{pricePrefix} </Text> : null}
             {price}
@@ -350,7 +388,7 @@ export function MenuTile({
   );
 }
 
-/** The round orange + on a dish tile. Shows how many are in the cart once added. */
+/** The full-width orange ADD TO CART button on a dish card. Shows how many are in the cart once added. */
 export function PlusButton({ onPress, count = 0, label, disabled }: { onPress: () => void; count?: number; label: string; disabled?: boolean }) {
   return (
     <Pressable
@@ -358,10 +396,9 @@ export function PlusButton({ onPress, count = 0, label, disabled }: { onPress: (
       accessibilityLabel={count > 0 ? `${label}, ${count} in cart. Add one more` : label}
       onPress={onPress}
       disabled={disabled}
-      hitSlop={6}
-      style={({ pressed }) => [styles.plus, disabled && { backgroundColor: color.faint }, pressed && { transform: [{ scale: 0.92 }] }]}
+      style={({ pressed }) => [styles.addCart, disabled && { backgroundColor: color.faint }, pressed && { opacity: 0.85 }]}
     >
-      {count > 0 ? <Text style={styles.plusCount}>{count}</Text> : <Ionicons name="add" size={20} color={color.white} />}
+      <Text style={styles.addCartText}>{count > 0 ? `IN CART · ${count}  +` : 'ADD TO CART'}</Text>
     </Pressable>
   );
 }
@@ -427,14 +464,18 @@ const styles = StyleSheet.create({
   freePill: { backgroundColor: '#e6f7ee' },
   deliveryText: { fontFamily: font.bold, fontSize: 11.5, color: color.muted },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP, paddingHorizontal: 16 },
-  menu: { borderRadius: 16, overflow: 'hidden', backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, boxShadow: '0px 2px 10px rgba(28, 22, 20, 0.05)' },
-  menuArt: { height: 96, backgroundColor: color.tile },
+  menu: { borderRadius: 18, overflow: 'hidden', backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, boxShadow: '0px 3px 12px rgba(28, 22, 20, 0.06)' },
+  menuArt: { height: 140, backgroundColor: '#f4f1ec' },
   menuNote: { position: 'absolute', left: 6, top: 6, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, backgroundColor: 'rgba(28,22,20,0.8)' },
   menuNoteText: { fontFamily: font.bold, fontSize: 10, color: color.white },
-  menuBody: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, padding: 8 },
-  menuName: { fontFamily: font.semibold, fontSize: 12, lineHeight: 15, minHeight: 30, color: color.text },
-  menuPrice: { fontFamily: font.bold, fontSize: 13, color: color.text },
-  menuFrom: { fontFamily: font.medium, fontSize: 10.5, color: color.muted },
-  plus: { width: 30, height: 30, borderRadius: 15, backgroundColor: ORANGE, alignItems: 'center', justifyContent: 'center' },
-  plusCount: { fontFamily: font.heavy, fontSize: 13, color: color.white },
+  menuBody: { padding: 10, gap: 8 },
+  menuInfo: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: color.line },
+  infoLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  infoRight: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+  infoText: { fontFamily: font.medium, fontSize: 11.5, color: color.muted },
+  menuName: { fontFamily: font.semibold, fontSize: 15, color: color.text },
+  menuPrice: { fontFamily: font.display, fontSize: 18, letterSpacing: -0.3, color: color.text },
+  menuFrom: { fontFamily: font.medium, fontSize: 12, color: color.muted },
+  addCart: { height: 40, borderRadius: radius.pill, backgroundColor: ORANGE, alignItems: 'center', justifyContent: 'center' },
+  addCartText: { fontFamily: font.bold, fontSize: 12.5, letterSpacing: 0.3, color: color.white },
 });

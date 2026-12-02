@@ -14,6 +14,9 @@ import { color, font, radius } from '@/lib/theme';
 /** Where email links (confirm, reset password) open. The website handles them. */
 const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://localty.in').replace(/\/$/, '');
 
+/** The website page a confirm-email link opens, so a new shop or rider lands on their own setup, not the shop list. */
+const CONFIRMED_PAGE: Record<Mode, string> = { customer: '/browse', seller: '/business', rider: '/delivery' };
+
 type Step = 'sign-in' | 'sign-up' | 'forgot';
 
 /** Log in or create an account, with a tab for each mode so the words match what the person came to do. */
@@ -70,7 +73,10 @@ export default function SignIn() {
         ? await supabase.auth.signUp({
             email: address,
             password,
-            options: { data: { full_name: fullName.trim() }, emailRedirectTo: `${SITE_URL}/auth/callback` },
+            options: {
+              data: { full_name: fullName.trim() },
+              emailRedirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(CONFIRMED_PAGE[mode])}`,
+            },
           })
         : await supabase.auth.signInWithPassword({ email: address, password });
     setBusy(false);

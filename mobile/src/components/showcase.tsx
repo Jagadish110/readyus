@@ -120,8 +120,8 @@ export function Showcase() {
   const shops = food ? KITCHENS : STORES;
   const tiles = (food ? CATEGORIES : ITEM_CATEGORIES).map((c) => ({ key: c.key, name: c.name, photo: c.photo }));
   const menu = food
-    ? (category ? DISHES.filter((d) => d.category === category) : DISHES).map((d) => ({ name: d.name, price: d.price, photo: d.photo }))
-    : (category ? ITEMS.filter((d) => d.category === category) : ITEMS).map((d) => ({ name: d.name, price: d.price, photo: d.photo }));
+    ? (category ? DISHES.filter((d) => d.category === category) : DISHES).map((d) => ({ name: d.name, price: d.price, photo: d.photo, from: d.from }))
+    : (category ? ITEMS.filter((d) => d.category === category) : ITEMS).map((d) => ({ name: d.name, price: d.price, photo: d.photo, from: d.from }));
   const categoryName = (food ? CATEGORIES : ITEM_CATEGORIES).find((c) => c.key === category)?.name;
 
   return (
@@ -162,7 +162,7 @@ export function Showcase() {
           />
           <MenuGrid>
             {menu.map((m) => (
-              <MenuTile key={m.name} name={m.name} price={formatRupees(m.price)} image={m.photo} onOpen={open} action={<PlusButton label={`Add ${m.name}`} onPress={open} />} />
+              <MenuTile key={m.name} name={m.name} price={formatRupees(m.price)} image={m.photo} meta={m.from} onOpen={open} action={<PlusButton label={`Add ${m.name}`} onPress={open} />} />
             ))}
           </MenuGrid>
         </View>
