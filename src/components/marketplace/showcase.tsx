@@ -10,8 +10,9 @@ import { CardRow, CategoryTiles, HeroCarousel, SearchAndMode, SectionHead, seeAl
 
 /**
  * What a visitor sees before location is on: the same page as the real marketplace, filled with a sample menu
- * (the same one the Android app shows). No ratings and no delivery promises, and nothing can be ordered: choosing
- * anything asks for location, and the real shops in range replace this.
+ * (the same one the Android app shows). Dishes can be put in a cart; placing the order asks to turn location on,
+ * since only a real shop in range can take it. These sample picks stay on this page: they are never sent anywhere
+ * and never mix with the real cart.
  */
 
 const photo = (name: string) => `/food/sample/${name}.jpg`;
@@ -81,21 +82,69 @@ const DISHES: Record<Mode, Dish[]> = {
   ]
 };
 
+const ALL_DISHES = [...DISHES.food, ...DISHES.items];
+const BASKET_KEY = 'localty.sampleCart';
+
+/** The sample picks, kept for this tab so switching Food / Items or reloading does not lose them. */
+function useSampleCart() {
+  const [basket, setBasket] = useState<Record<string, number>>({});
+  useEffect(() => {
+    try {
+      setBasket(JSON.parse(sessionStorage.getItem(BASKET_KEY) ?? '{}') as Record<string, number>);
+    } catch {
+      // No storage (private window): the cart simply starts empty.
+    }
+  }, []);
+  const change = (name: string, by: number) =>
+    setBasket((current) => {
+      const next = { ...current, [name]: Math.max(0, Math.min(20, (current[name] ?? 0) + by)) };
+      if (!next[name]) delete next[name];
+      try {
+        sessionStorage.setItem(BASKET_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  const lines = ALL_DISHES.filter((d) => basket[d.name]).map((d) => ({ ...d, quantity: basket[d.name]! }));
+  return {
+    basket,
+    change,
+    lines,
+    count: lines.reduce((n, line) => n + line.quantity, 0),
+    total: lines.reduce((n, line) => n + line.quantity * line.price, 0)
+  };
+}
+
+function Stepper({ name, quantity, change }: { name: string; quantity: number; change: (name: string, by: number) => void }) {
+  return (
+    <div className="flex h-11 w-full items-center justify-between rounded-full bg-brand-500 text-white">
+      <button type="button" aria-label={`Remove one ${name}`} onClick={() => change(name, -1)} className="grid size-11 place-items-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
+        −
+      </button>
+      <span className="text-sm font-extrabold tabular-nums" aria-live="polite">{quantity}</span>
+      <button type="button" aria-label={`Add one ${name}`} onClick={() => change(name, 1)} className="grid size-11 place-items-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
+        +
+      </button>
+    </div>
+  );
+}
+
 export function Showcase({ mode }: { mode: Mode }) {
   const { location, locating, error, useCurrentLocation: requestLocation } = useLocation();
   const [category, setCategory] = useState<string | undefined>();
-  const [asking, setAsking] = useState(false);
+  // Which sheet is open: the cart, the question after tapping a shop or photo, or the one after "Place order".
+  const [sheet, setSheet] = useState<'cart' | 'location' | 'order' | null>(null);
+  const cart = useSampleCart();
   const food = mode === 'food';
-  const ask = () => setAsking(true);
+  const ask = () => setSheet('location');
   const dishes = category ? DISHES[mode].filter((d) => d.category === category) : DISHES[mode];
 
   useEffect(() => setCategory(undefined), [mode]);
   useEffect(() => {
-    if (!asking) return;
-    const close = (e: KeyboardEvent) => e.key === 'Escape' && setAsking(false);
+    if (!sheet) return;
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setSheet(null);
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
-  }, [asking]);
+  }, [sheet]);
 
   return (
     <div className="flex min-w-0 flex-col gap-5 sm:gap-7">
@@ -140,30 +189,93 @@ export function Showcase({ mode }: { mode: Mode }) {
                 <p className="truncate border-b border-[var(--line)] pb-2 text-xs font-medium text-[var(--text-muted)]">{d.from}</p>
                 <h3 className="line-clamp-2 text-[0.95rem] leading-snug font-semibold">{d.name}</h3>
                 <p className="mt-auto font-display text-lg font-extrabold tracking-[-0.02em]">{formatRupees(d.price)}</p>
-                <button type="button" onClick={ask} className="h-11 rounded-full bg-brand-500 text-[0.8rem] font-bold tracking-wide text-white transition-transform hover:bg-brand-600 active:scale-95">
-                  ADD TO CART
-                </button>
+                {cart.basket[d.name] ? (
+                  <Stepper name={d.name} quantity={cart.basket[d.name]!} change={cart.change} />
+                ) : (
+                  <button type="button" onClick={() => cart.change(d.name, 1)} className="h-11 rounded-full bg-brand-500 text-[0.8rem] font-bold tracking-wide text-white transition-transform hover:bg-brand-600 active:scale-95">
+                    ADD TO CART
+                  </button>
+                )}
               </div>
             </li>
           ))}
         </ul>
       </section>
 
-      {asking && !location && (
-        <div className="fixed inset-0 z-50 grid place-items-end bg-ink-900/50 sm:place-items-center" onClick={() => setAsking(false)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="ask-location" className="animate-rise grid w-full max-w-md gap-3 rounded-t-[28px] bg-[var(--surface)] p-6 text-center sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
-            <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand-500/10 text-brand-600">
-              <PinIcon className="size-7" />
+      {/* Room so the cart bar never covers the last row. */}
+      {cart.count > 0 && <div aria-hidden className="h-16" />}
+
+      {cart.count > 0 && !sheet && !location && (
+        <div className="fixed inset-x-0 bottom-[5.5rem] z-40 px-4 md:bottom-6">
+          <button
+            type="button"
+            onClick={() => setSheet('cart')}
+            className="animate-rise mx-auto flex h-14 w-full max-w-md items-center justify-between gap-3 rounded-full bg-ink-900 px-6 text-sm font-bold text-white shadow-[0_16px_38px_rgb(28_22_20/0.35)]"
+          >
+            <span>
+              {cart.count} {cart.count === 1 ? 'item' : 'items'} · {formatRupees(cart.total)}
             </span>
-            <h2 id="ask-location" className="font-display text-xl font-extrabold tracking-[-0.03em]">Turn on location to order</h2>
-            <p className="text-sm text-[var(--text-muted)]">We show the shops that deliver to you, so you only see food that can reach you.</p>
-            {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
-            <Button size="lg" variant="primary" fullWidth loading={locating} onClick={() => void requestLocation()}>
-              Use my current location
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setAsking(false)}>
-              Not now
-            </Button>
+            <span className="text-[#ff8a3d]">View cart →</span>
+          </button>
+        </div>
+      )}
+
+      {sheet && !location && (
+        <div className="fixed inset-0 z-50 grid grid-cols-1 place-items-end bg-ink-900/50 sm:place-items-center" onClick={() => setSheet(null)}>
+          <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" className="animate-rise grid max-h-[85dvh] w-full max-w-md grid-cols-1 gap-3 overflow-y-auto rounded-t-[28px] bg-[var(--surface)] p-6 sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
+            {sheet === 'cart' ? (
+              <>
+                <h2 id="sheet-title" className="font-display text-xl font-extrabold tracking-[-0.03em]">Your cart</h2>
+                {cart.lines.length === 0 && <p className="text-sm text-[var(--text-muted)]">Your cart is empty.</p>}
+                <ul className="grid grid-cols-1 gap-3">
+                  {cart.lines.map((line) => (
+                    <li key={line.name} className="flex items-center gap-3">
+                      <span className="relative size-12 shrink-0 overflow-hidden rounded-[14px] bg-[var(--tile)]">
+                        <Image src={line.photo} alt="" fill sizes="48px" className="object-cover" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{line.name}</span>
+                        <span className="block text-sm font-extrabold">{formatRupees(line.price * line.quantity)}</span>
+                      </span>
+                      <span className="w-32 shrink-0">
+                        <Stepper name={line.name} quantity={line.quantity} change={cart.change} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="flex justify-between border-t border-[var(--line)] pt-3 text-base font-bold">
+                  <span>Total</span>
+                  <span>{formatRupees(cart.total)}</span>
+                </p>
+                <Button size="lg" variant="primary" fullWidth disabled={cart.count === 0} onClick={() => setSheet('order')}>
+                  Place order
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setSheet(null)}>
+                  Add more
+                </Button>
+              </>
+            ) : (
+              <div className="grid gap-3 text-center">
+                <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand-500/10 text-brand-600">
+                  <PinIcon className="size-7" />
+                </span>
+                <h2 id="sheet-title" className="font-display text-xl font-extrabold tracking-[-0.03em]">
+                  {sheet === 'order' ? 'Turn on location to place your order' : 'Turn on location to order'}
+                </h2>
+                <p className="text-sm text-[var(--text-muted)]">
+                  {sheet === 'order'
+                    ? 'We need your location to find shops that deliver to you. We then show the real shops near you, and you pick your order from their menus.'
+                    : 'We show the shops that deliver to you, so you only see food that can reach you.'}
+                </p>
+                {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
+                <Button size="lg" variant="primary" fullWidth loading={locating} onClick={() => void requestLocation()}>
+                  Turn on location
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setSheet(sheet === 'order' ? 'cart' : null)}>
+                  Not now
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}
