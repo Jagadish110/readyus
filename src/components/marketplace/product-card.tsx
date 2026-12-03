@@ -8,7 +8,7 @@ import { useCart } from '@/lib/state/cart';
 import { VegMark } from '@/components/ui/badge';
 import { cn, deliveryMinutes, discountPercent, formatDistance, formatRupees } from '@/lib/utils';
 import { comboSummary, variantCount } from '@/lib/menu';
-import { MinusIcon, PlusIcon, StarIcon } from '@/components/shell/icons';
+import { ClockIcon, MinusIcon, PlusIcon, StarIcon } from '@/components/shell/icons';
 import { useChangePulse } from '@/components/motion/use-change-pulse';
 import { RollingNumber } from '@/components/motion/rolling-number';
 import { VariantSheet } from './variant-sheet';
@@ -25,7 +25,7 @@ type Props = {
    * `card` is the photo-first tile for browsing. `row` is the menu line used on a shop's page and in
    * search: name and price on the left, photo and Add on the right, so a phone shows many dishes at once.
    */
-  layout?: 'card' | 'row';
+  layout?: 'card' | 'row' | 'tile';
 };
 
 export function ProductCard({ product, showShop = true, layout = 'card' }: Props) {
@@ -70,6 +70,47 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
       {product.seller_name} · {formatDistance(product.distance_km)} · ~{deliveryMinutes(product.distance_km, product.eta_minutes)} min
     </Link>
   );
+
+  if (layout === 'tile') {
+    // The app's card: photo, delivery time and rating, name, price, and a full-width ADD TO CART button.
+    const minutes = deliveryMinutes(product.distance_km, product.eta_minutes);
+    return (
+      <article className={cn('group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)] transition-[transform,box-shadow] hover:-translate-y-1 hover:ring-brand-500', (soldOut || product.business_open === false) && 'opacity-65')}>
+        <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="tile relative block aspect-[4/3] w-full bg-[var(--tile)]">
+          {photo('(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 270px')}
+          {off !== null && <span className="absolute top-2.5 left-2.5 rounded-full bg-brand-500 px-2.5 py-1 text-[0.68rem] font-extrabold text-white">{off}% OFF</span>}
+          {(soldOut || product.business_open === false) && (
+            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-bold text-white">{soldOut ? 'Sold out' : 'Closed'}</span>
+          )}
+        </Link>
+        <div className="flex flex-1 flex-col gap-2 p-3">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] pb-2 text-xs font-medium text-[var(--text-muted)]">
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <ClockIcon className="size-3.5 shrink-0 text-success" />
+              <span className="truncate">{Math.max(5, minutes - 5)}–{minutes + 5} min</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1">
+              <StarIcon className="size-3.5 text-saffron-500" />
+              {product.rating > 0 && product.rating_count > 0 ? `${Number(product.rating).toFixed(1).replace(/\.0$/, '')} (${product.rating_count})` : 'New'}
+            </span>
+          </div>
+          <div className="flex items-start gap-1.5">
+            <VegMark type={product.veg_type} />
+            <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="min-w-0 flex-1">
+              <h3 className="line-clamp-2 text-[0.95rem] leading-snug font-semibold">{product.name}</h3>
+            </Link>
+          </div>
+          {combo && <p className="truncate text-xs font-semibold">{comboTag} {combo}</p>}
+          {unit && <p className="truncate text-[0.7rem] text-[var(--text-muted)]">{unit}</p>}
+          {shopLine}
+          <div className="mt-auto flex flex-col gap-2 pt-1">
+            {price}
+            <CartControl product={product} full />
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   if (layout === 'row') {
     return (
@@ -198,11 +239,11 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
 }
 
 /** A product with sizes or extras is chosen in a sheet; any other is added straight from the menu. */
-function CartControl({ product }: { product: NearbyProduct }) {
+function CartControl({ product, full }: { product: NearbyProduct; /** Stretches across the card and reads ADD TO CART. */ full?: boolean }) {
   return product.variants?.length || product.extras?.length ? (
-    <SizedCartControl product={product} />
+    <SizedCartControl product={product} full={full} />
   ) : (
-    <SingleCartControl product={product} />
+    <SingleCartControl product={product} full={full} />
   );
 }
 
@@ -210,7 +251,7 @@ function CartControl({ product }: { product: NearbyProduct }) {
  * ADD opens the sheet: sizes, or sizes and extras. Once some are in the cart the button says how many
  * (across sizes and extras) and opens the sheet again.
  */
-function SizedCartControl({ product }: { product: NearbyProduct }) {
+function SizedCartControl({ product, full }: { product: NearbyProduct; full?: boolean }) {
   const { quantityOf, ready } = useCart();
   const quantity = quantityOf(product.id);
   const swapped = useChangePulse(quantity > 0 ? 1 : 0, ready);
@@ -231,10 +272,11 @@ function SizedCartControl({ product }: { product: NearbyProduct }) {
           quantity > 0
             ? 'bg-[var(--surface)] text-brand-600 ring-2 ring-brand-500'
             : 'bg-brand-500 text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] hover:-translate-y-0.5 hover:bg-brand-600',
-          swapped.count > 0 && 'animate-pop'
+          swapped.count > 0 && 'animate-pop',
+          full && 'w-full shadow-none'
         )}
       >
-        {closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : quantity > 0 ? `${quantity} added` : 'ADD'}
+        {closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : quantity > 0 ? `${quantity} added` : full ? 'ADD TO CART' : 'ADD'}
       </button>
       {open && <VariantSheet product={product} onClose={close} />}
     </>
@@ -242,7 +284,7 @@ function SizedCartControl({ product }: { product: NearbyProduct }) {
 }
 
 /** Add, or the − count + stepper once the dish is in the cart. Every target is at least 44px. */
-function SingleCartControl({ product }: { product: NearbyProduct }) {
+function SingleCartControl({ product, full }: { product: NearbyProduct; full?: boolean }) {
   const { add, setQuantity, quantityOf, ready } = useCart();
   const quantity = quantityOf(product.id);
   // ADD pops into the stepper (and back) only when the person just did it, never on page load.
@@ -271,10 +313,11 @@ function SingleCartControl({ product }: { product: NearbyProduct }) {
         }
         className={cn(
           'h-11 min-w-[5.5rem] shrink-0 rounded-full bg-brand-500 px-5 text-sm font-extrabold tracking-wide text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:bg-brand-600 active:scale-95 disabled:pointer-events-none disabled:bg-ink-400 disabled:shadow-none',
-          swapped.count > 0 && 'animate-pop'
+          swapped.count > 0 && 'animate-pop',
+          full && 'w-full shadow-none'
         )}
       >
-        {closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : 'ADD'}
+        {closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : full ? 'ADD TO CART' : 'ADD'}
       </button>
     );
   }
@@ -283,6 +326,7 @@ function SingleCartControl({ product }: { product: NearbyProduct }) {
     <div
       className={cn(
         'flex h-11 shrink-0 items-center rounded-full bg-brand-500 text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)]',
+        full && 'w-full justify-between shadow-none',
         swapped.count > 0 && 'animate-pop'
       )}
     >

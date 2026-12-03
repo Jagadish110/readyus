@@ -8,7 +8,7 @@ import { PinIcon } from './icons';
  * Localty cannot show a catalogue without a location, because the radius rule
  * is the catalogue. This asks once, then gets out of the way.
  */
-export function LocationGate({ children }: { children: React.ReactNode }) {
+export function LocationGate({ children, showcase }: { children: React.ReactNode; /** Shown instead of the plain location question until a place is known. */ showcase?: React.ReactNode }) {
   const {
     location,
     ready,
@@ -72,6 +72,8 @@ export function LocationGate({ children }: { children: React.ReactNode }) {
   }
 
   if (location) return <>{children}</>;
+
+  if (showcase) return <>{showcase}</>;
 
   return (
     <section className="animate-rise mx-auto mt-6 max-w-md text-center">

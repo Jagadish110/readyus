@@ -10,7 +10,7 @@ const MODES = [
 ] as const;
 
 /** Food vs everyday items. The two halves of the marketplace. A white thumb slides to the chosen side. */
-export function ModeSwitch({ active, onDark }: { active: 'food' | 'items'; onDark?: boolean }) {
+export function ModeSwitch({ active, onDark, tone }: { active: 'food' | 'items'; onDark?: boolean; tone?: 'brand' }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -43,7 +43,7 @@ export function ModeSwitch({ active, onDark }: { active: 'food' | 'items'; onDar
         aria-hidden
         className={cn(
           'absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full shadow-sm transition-transform duration-300 ease-[var(--ease-smooth)]',
-          onDark ? 'bg-white' : 'bg-[var(--surface)]',
+          onDark ? 'bg-white' : tone === 'brand' ? 'bg-brand-500' : 'bg-[var(--surface)]',
           shown === 'items' && 'translate-x-full'
         )}
       />
@@ -54,11 +54,14 @@ export function ModeSwitch({ active, onDark }: { active: 'food' | 'items'; onDar
           onClick={() => select(mode.id)}
           aria-pressed={shown === mode.id}
           className={cn(
-            'relative h-11 rounded-full px-5 text-sm font-bold transition-[color,transform] duration-200 active:scale-[0.96] sm:px-6',
+            'relative h-11 rounded-full text-sm font-bold transition-[color,transform] duration-200 active:scale-[0.96] sm:px-6',
+            tone === 'brand' ? 'px-3.5' : 'px-5',
             shown === mode.id
               ? onDark
                 ? 'text-leaf-700'
-                : 'text-[var(--leaf-ink)]'
+                : tone === 'brand'
+                  ? 'text-white'
+                  : 'text-[var(--leaf-ink)]'
               : onDark
                 ? 'text-white/85 hover:text-white'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]',
