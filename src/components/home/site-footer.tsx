@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Wordmark } from '@/components/brand/logo';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { PlaySoon } from '@/components/home/play-soon';
 
 const COLUMNS = [
   {
@@ -39,6 +40,8 @@ export function SiteFooter() {
           <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-[var(--text-muted)]">
             A hyperlocal marketplace for food and everyday essentials. Zero commission to the shop, zero fees to you.
           </p>
+
+          <PlaySoon className="mt-5" />
 
           <div className="mt-6">
             <span className="block text-[0.74rem] font-extrabold tracking-[0.16em] text-ink-500 uppercase">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Dish, type DishKey } from '@/components/art/dish-photo';
 import { StarIcon, ClockIcon, PinIcon } from '@/components/shell/icons';
+import { PlaySoon } from '@/components/home/play-soon';
 
 const SPECIALITIES: Array<{ art: DishKey; title: string; body: string }> = [
   { art: 'biryani', title: 'Biryani', body: 'Dum-cooked handis, sealed and opened at your door.' },
@@ -62,6 +63,8 @@ export function Hero() {
               List your shop
             </Link>
           </div>
+
+          <PlaySoon className="animate-rise mt-5 [animation-delay:190ms]" />
 
           <ul className="animate-rise mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--text-muted)] [animation-delay:210ms]">
             <li className="inline-flex items-center gap-1.5">
