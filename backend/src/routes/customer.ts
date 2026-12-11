@@ -209,7 +209,7 @@ export const customerRoutes: FastifyPluginAsync = async (app) => {
     });
   });
 
-  // ---------- Favourite shops ----------
+  // ---------- Favourite shops and dishes ----------
 
   app.get('/favourites', async (request) => {
     const user = await requireUser(request);
@@ -221,8 +221,36 @@ export const customerRoutes: FastifyPluginAsync = async (app) => {
          where f.user_id = $1 and s.status = 'approved' and s.public_visible
          order by f.created_at desc limit 100`,
         [user.id]
+      ),
+      // Liked dishes and items, newest first. Hidden or unapproved ones drop out of the list.
+      products: await q.rows(
+        `select p.id, p.name, p.price, p.images, p.seller_id, s.shop_name as seller_name,
+                p.available and p.stock > 0 as available
+         from favourite_products f
+         join products p on p.id = f.product_id
+         join sellers s on s.id = p.seller_id
+         where f.user_id = $1 and p.public_visible and p.approval_status = 'approved'
+           and s.status = 'approved' and s.public_visible
+         order by f.created_at desc limit 200`,
+        [user.id]
       )
     }));
+  });
+
+  app.post('/favourites/products/:id', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (request) => {
+    const user = await requireUser(request);
+    const { id } = idParams.parse(request.params);
+    const { on } = z.object({ on: z.boolean() }).parse(request.body);
+    return asUser(user.id, async (q) => {
+      if (on) {
+        const exists = await q.one(`select id from products where id = $1 and public_visible and approval_status = 'approved'`, [id]);
+        if (!exists) throw new AppError(404, 'Dish not found.');
+        await q.rows('insert into favourite_products (user_id, product_id) values ($1, $2) on conflict do nothing', [user.id, id]);
+      } else {
+        await q.rows('delete from favourite_products where user_id = $1 and product_id = $2', [user.id, id]);
+      }
+      return { ok: true };
+    });
   });
 
   app.post('/favourites/shops/:id', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (request) => {
