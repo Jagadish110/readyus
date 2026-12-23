@@ -141,12 +141,15 @@ export type Tile = { key: string; name: string; photo?: string | null };
 /** A photo for a food category, matched by its name; categories with no match show their first letter. */
 export function foodCategoryPhoto(name: string): string | null {
   const n = name.toLowerCase();
+  // Most specific first: "Chicken noodles" is Chinese, "Chicken roll" is a roll, "Combo meal" is a combo.
   const match: Array<[RegExp, string]> = [
-    [/biryani|pulao|rice/, 'biryani'], [/mutton|goat/, 'biryani-mutton'], [/chicken|fried|wings/, 'fried-chicken'],
-    [/burger|sandwich|roll|wrap/, 'burger'], [/pizza/, 'pizza'], [/dosa|tiffin|idli|breakfast|south/, 'dosa'],
-    [/kebab|tandoor|grill|bbq/, 'kebab'], [/ice ?cream|dessert|shake/, 'ice-cream'], [/sweet|mithai|bakery|cake/, 'sweet'],
-    [/chai|tea|coffee|beverage|drink|juice/, 'chai'], [/cola|cold|soft/, 'cola'], [/fries|snack|chaat|starter/, 'fries'],
-    [/meal|thali|curry|north|veg/, 'pesarattu'], [/puff|pastry/, 'puff']
+    [/fish|prawn|shrimp|seafood|crab/, 'seafood'], [/chinese|noodle|manchurian|hakka|fried rice/, 'noodles'],
+    [/roll|wrap|shawarma|frankie/, 'wrap'], [/combo|thali/, 'thali'], [/curr|masala|gravy|paneer/, 'curry'],
+    [/bakery|bread|puff|pastry/, 'puff'], [/biryani|pulao|rice/, 'biryani'], [/mutton|goat/, 'biryani-mutton'],
+    [/chicken|fried|wings/, 'fried-chicken'], [/burger|sandwich/, 'burger'], [/pizza/, 'pizza'],
+    [/dosa|tiffin|idli|breakfast|south/, 'dosa'], [/kebab|tandoor|grill|bbq/, 'kebab'], [/ice ?cream|dessert|shake/, 'ice-cream'],
+    [/sweet|mithai|cake/, 'sweet'], [/chai|tea|coffee|beverage|drink|juice/, 'chai'], [/cola|cold|soft/, 'cola'],
+    [/fries|snack|chaat|starter/, 'fries'], [/meal|north|veg/, 'pesarattu']
   ];
   const found = match.find(([pattern]) => pattern.test(n));
   return found ? sample(found[1]) : null;
