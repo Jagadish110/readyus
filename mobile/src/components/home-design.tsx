@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Bell } from '@/components/bell';
+import { useSession } from '@/lib/session';
 import { color, font, radius } from '@/lib/theme';
 
 /**
@@ -21,38 +22,85 @@ const ORANGE = color.brand;
 
 // ---------------------------------------------------------------- header
 
-export function HomeHeader({ label, onPress }: { label: string; onPress: () => void }) {
+/**
+ * The home's top bar (location, search, Food / Items), pinned over the page with a see-through paper background,
+ * so the dishes stay visible as they scroll underneath. Reports its height so the page can start below it.
+ */
+export function FloatingTop({ children, onHeight }: { children: ReactNode; onHeight: (height: number) => void }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Deliver to ${label}. Change`} onPress={onPress} style={styles.loc}>
-        <View style={styles.pin}>
-          <Ionicons name="location" size={22} color={ORANGE} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.locSmall}>Deliver to</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <Text style={styles.locText} numberOfLines={1}>{label}</Text>
-            <Ionicons name="chevron-down" size={16} color={color.text} />
-          </View>
-        </View>
-      </Pressable>
-      <Bell />
+    <View pointerEvents="box-none" onLayout={(e) => onHeight(e.nativeEvent.layout.height)} style={[styles.floatingTop, { paddingTop: insets.top }]}>
+      {children}
     </View>
   );
 }
 
-// ---------------------------------------------------------------- search + Food / Items
-
-export function SearchAndMode({ mode, onMode }: { mode: Mode; onMode: (next: Mode) => void }) {
+/**
+ * The home's top, pinned above the page on a solid background with a line underneath:
+ *   row 1: profile (left), location in the middle, notifications (right);
+ *   row 2: the search box with the Food / Items switch beside it.
+ * With no location yet the middle is an orange "Turn on location" button; once on, it shows the place name.
+ */
+export function HomeTop({
+  place,
+  locating,
+  onLocation,
+  mode,
+  onMode,
+}: {
+  /** The place name, or null before the customer has a location. */
+  place: string | null;
+  locating?: boolean;
+  onLocation: () => void;
+  mode: Mode;
+  onMode: (next: Mode) => void;
+}) {
+  const { session } = useSession();
   const food = mode === 'food';
   return (
-    <View style={styles.searchRow}>
-      <Pressable accessibilityRole="search" onPress={() => router.push('/customer/search')} style={styles.search}>
-        <Ionicons name="search" size={20} color={color.text} />
-        <Text style={styles.searchText} numberOfLines={1}>{food ? 'Search for restaurants or dishes…' : 'Search rice, milk, soap…'}</Text>
-      </Pressable>
-      <View style={styles.modeBox} accessibilityRole="tablist">
+    <View style={styles.top}>
+      <View style={styles.topRow}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Profile" onPress={() => router.push('/customer/account')} style={styles.round}>
+          <Ionicons name="person" size={20} color={color.text} />
+        </Pressable>
+
+        <View style={styles.topMiddle}>
+          {place ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={`Deliver to ${place}. Change`} onPress={onLocation} style={styles.placePill}>
+              <Ionicons name="location" size={18} color={ORANGE} />
+              <View style={{ flexShrink: 1 }}>
+                <Text style={styles.placeSmall}>Deliver to</Text>
+                <Text style={styles.placeText} numberOfLines={1}>{place}</Text>
+              </View>
+              <Ionicons name="chevron-down" size={15} color={color.text} />
+            </Pressable>
+          ) : (
+            <Pressable accessibilityRole="button" onPress={onLocation} disabled={locating} style={({ pressed }) => [styles.locOn, pressed && { opacity: 0.85 }]}>
+              <Ionicons name="navigate" size={16} color={color.white} />
+              <Text style={styles.locOnText} numberOfLines={1}>{locating ? 'Finding you…' : 'Turn on location'}</Text>
+            </Pressable>
+          )}
+        </View>
+
+        {session ? (
+          <View style={styles.bellBox}>
+            <Bell />
+          </View>
+        ) : (
+          // Guests have no notifications yet: the bell asks them to log in.
+          <Pressable accessibilityRole="button" accessibilityLabel="Notifications. Log in to see them" onPress={() => router.push({ pathname: '/sign-in', params: { mode: 'customer' } })} style={styles.round}>
+            <Ionicons name="notifications-outline" size={20} color={color.text} />
+          </Pressable>
+        )}
+      </View>
+
+      <View style={styles.topRow}>
+        <Pressable accessibilityRole="search" accessibilityLabel={food ? 'Search for restaurants or dishes' : 'Search for items'} onPress={() => router.push('/search')} style={styles.search}>
+          <Ionicons name="search" size={19} color={color.text} />
+          <Text style={styles.searchText} numberOfLines={1}>{food ? 'Search dishes…' : 'Search items…'}</Text>
+        </Pressable>
+
+        <View style={styles.modeBox} accessibilityRole="tablist">
         {(['food', 'items'] as const).map((key) => {
           const on = mode === key;
           return (
@@ -62,6 +110,7 @@ export function SearchAndMode({ mode, onMode }: { mode: Mode; onMode: (next: Mod
             </Pressable>
           );
         })}
+        </View>
       </View>
     </View>
   );
@@ -289,21 +338,21 @@ export function useTileWidth() {
   return measured ?? Math.floor((width - 32 - GRID_GAP) / 2) - 2;
 }
 
+/** Two cards to a row on a phone; more on an unfolded foldable or a tablet, so a card never gets huge. */
+const columns = (width: number) => Math.max(2, Math.floor((width + GRID_GAP) / (200 + GRID_GAP)));
+
 export function MenuGrid({ children }: { children: ReactNode }) {
   const [inner, setInner] = useState<number | null>(null);
   return (
     <View style={styles.grid} onLayout={(e) => setInner(e.nativeEvent.layout.width - 32)}>
       {/* 1px of slack: measured widths can round up by a fraction, which would push a card to a new row. */}
-      <TileWidth.Provider value={inner ? Math.floor((inner - GRID_GAP) / 2) - 1 : null}>{children}</TileWidth.Provider>
+      <TileWidth.Provider value={inner ? Math.floor((inner - GRID_GAP * (columns(inner) - 1)) / columns(inner)) - 1 : null}>{children}</TileWidth.Provider>
     </View>
   );
 }
 
-/**
- * A dish or item card, two to a row: photo, then delivery time and rating (with how many rated), name, price, and
- * a full-width ADD TO CART button. Without a rating (sample dishes, or nobody has rated yet) the right side shows
- * `meta` instead, such as the shop's name.
- */
+/** A dish or item card, two to a row on a phone: square photo with a heart, name, rating, then the price with a round + beside it. */
+const MENU_PAD = 12;
 export function MenuTile({
   name,
   price,
@@ -313,7 +362,8 @@ export function MenuTile({
   action,
   dimmed,
   note,
-  time,
+  liked,
+  onLike,
   rating,
   ratingCount,
   meta,
@@ -327,16 +377,22 @@ export function MenuTile({
   action: ReactNode;
   dimmed?: boolean;
   note?: string;
-  time?: string;
+  /** The heart: filled when the customer has liked this dish. Leave onLike out to hide it. */
+  liked?: boolean;
+  onLike?: () => void;
+  /** Average stars and how many customers rated. A real dish with no ratings shows "New". */
   rating?: number | null;
   ratingCount?: number;
+  /** Shown in the rating line when there is no rating at all (sample dishes): the shop's name. */
   meta?: string;
 }) {
   const width = useTileWidth();
+  // Every card is the same size: a square photo as wide as the card allows, one line each for name and rating, then price and +.
+  const photo = width - 2 * MENU_PAD;
   const rated = Boolean(rating && rating > 0 && (ratingCount ?? 0) > 0);
   return (
     <View style={[styles.menu, { width }, dimmed && { opacity: 0.55 }]}>
-      <Pressable accessibilityRole="imagebutton" accessibilityLabel={`${name}. Open`} onPress={onOpen} style={styles.menuArt}>
+      <Pressable accessibilityRole="imagebutton" accessibilityLabel={`${name}. Open`} onPress={onOpen} style={[styles.menuArt, { width: photo, height: photo }]}>
         {image ? (
           <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
         ) : (
@@ -344,51 +400,57 @@ export function MenuTile({
             <Text style={styles.noPhotoText}>{name.slice(0, 1).toUpperCase()}</Text>
           </View>
         )}
-        {note ? (
-          <View style={styles.menuNote}>
-            <Text style={styles.menuNoteText}>{note}</Text>
-          </View>
-        ) : null}
       </Pressable>
-      <View style={styles.menuBody}>
-        <View style={styles.menuInfo}>
-          {time ? (
-            <View style={styles.infoLeft}>
-              <Ionicons name="time" size={14} color={color.success} />
-              <Text style={styles.infoText} numberOfLines={1}>{time}</Text>
-            </View>
-          ) : null}
-          {rated ? (
-            <View style={[styles.infoRight, !time && { marginLeft: 'auto' }]}>
-              <Ionicons name="star" size={13} color={color.saffron} />
-              <Text style={styles.infoText} numberOfLines={1}>
-                {Number(rating).toFixed(1).replace(/\.0$/, '')} ({ratingCount})
-              </Text>
-            </View>
-          ) : time ? (
-            // A real dish nobody has rated yet.
-            <View style={styles.infoRight}>
-              <Ionicons name="star-outline" size={13} color={color.saffron} />
-              <Text style={styles.infoText}>New</Text>
-            </View>
-          ) : meta ? (
-            <Text style={[styles.infoText, { flexShrink: 1 }]} numberOfLines={1}>{meta}</Text>
-          ) : null}
+      {note ? (
+        <View style={styles.menuNote}>
+          <Text style={styles.menuNoteText}>{note}</Text>
         </View>
-        <Pressable onPress={onOpen} style={{ gap: 2 }}>
-          <Text style={styles.menuName} numberOfLines={1}>{name}</Text>
-          <Text style={styles.menuPrice} numberOfLines={1}>
-            {pricePrefix ? <Text style={styles.menuFrom}>{pricePrefix} </Text> : null}
-            {price}
-          </Text>
+      ) : null}
+      {onLike ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={liked ? `Remove ${name} from favourites` : `Add ${name} to favourites`}
+          accessibilityState={{ selected: Boolean(liked) }}
+          onPress={onLike}
+          hitSlop={8}
+          style={[styles.heart, liked && styles.heartOn]}
+        >
+          <Ionicons name={liked ? 'heart' : 'heart-outline'} size={19} color={liked ? ORANGE : color.text} />
         </Pressable>
+      ) : null}
+      <Pressable onPress={onOpen} style={{ gap: 3 }}>
+        <Text style={styles.menuName} numberOfLines={1}>{name}</Text>
+        {/* Always one line tall, so every card keeps the same height. */}
+        <View style={styles.rateRow}>
+          {rated ? (
+            <>
+              <Ionicons name="star" size={13} color={color.saffron} />
+              <Text style={styles.rateText} numberOfLines={1}>
+                {Number(rating).toFixed(1)} <Text style={styles.rateCount}>({ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'})</Text>
+              </Text>
+            </>
+          ) : rating !== undefined ? (
+            <>
+              <Ionicons name="star-outline" size={13} color={color.saffron} />
+              <Text style={styles.rateCount}>New · no ratings yet</Text>
+            </>
+          ) : (
+            <Text style={styles.rateCount} numberOfLines={1}>{meta ?? ' '}</Text>
+          )}
+        </View>
+      </Pressable>
+      <View style={styles.menuFoot}>
+        <Text style={styles.menuPrice} numberOfLines={1}>
+          {pricePrefix ? <Text style={styles.menuFrom}>{pricePrefix} </Text> : null}
+          {price}
+        </Text>
         {action}
       </View>
     </View>
   );
 }
 
-/** The full-width orange ADD TO CART button on a dish card. Shows how many are in the cart once added. */
+/** The round orange + on a dish card. Once added, a small badge shows how many are in the cart. */
 export function PlusButton({ onPress, count = 0, label, disabled }: { onPress: () => void; count?: number; label: string; disabled?: boolean }) {
   return (
     <Pressable
@@ -396,36 +458,80 @@ export function PlusButton({ onPress, count = 0, label, disabled }: { onPress: (
       accessibilityLabel={count > 0 ? `${label}, ${count} in cart. Add one more` : label}
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [styles.addCart, disabled && { backgroundColor: color.faint }, pressed && { opacity: 0.85 }]}
+      hitSlop={6}
+      style={({ pressed }) => [styles.plus, disabled && { backgroundColor: color.faint }, pressed && { transform: [{ scale: 0.92 }] }]}
     >
-      <Text style={styles.addCartText}>{count > 0 ? `IN CART · ${count}  +` : 'ADD TO CART'}</Text>
+      <Ionicons name="add" size={22} color={color.white} />
+      {count > 0 ? (
+        <View style={styles.plusCount}>
+          <Text style={styles.plusCountText}>{count > 9 ? '9+' : count}</Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: 12 },
-  loc: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  pin: { width: 48, height: 48, borderRadius: 24, backgroundColor: color.brandSoft, alignItems: 'center', justifyContent: 'center' },
-  locSmall: { fontFamily: font.medium, fontSize: 13, color: color.muted },
-  locText: { flexShrink: 1, fontFamily: font.bold, fontSize: 17, color: color.text },
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16 },
-  search: {
-    flex: 1,
-    height: 50,
+  floatingTop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 10,
+    paddingBottom: 12,
+    // Solid, the page's own colour, with a thin line under the search row: dishes scroll up and are cut off at the line.
+    backgroundColor: color.paper,
+    borderBottomWidth: 1,
+    borderBottomColor: color.line,
+  },
+  top: { gap: 10, paddingHorizontal: 16, paddingTop: 10 },
+  topRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  topMiddle: { flex: 1, alignItems: 'center' },
+  round: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.surface,
+    borderWidth: 1,
+    borderColor: color.line,
+    boxShadow: '0px 2px 10px rgba(28, 22, 20, 0.08)',
+  },
+  bellBox: { width: 46, alignItems: 'center' },
+  placePill: {
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    height: 46,
     paddingHorizontal: 14,
     borderRadius: radius.pill,
     backgroundColor: color.surface,
     borderWidth: 1,
     borderColor: color.line,
-    boxShadow: '0px 2px 10px rgba(28, 22, 20, 0.05)',
+    boxShadow: '0px 2px 10px rgba(28, 22, 20, 0.08)',
   },
-  searchText: { flex: 1, fontFamily: font.medium, fontSize: 13.5, color: color.faint },
-  modeBox: { flexDirection: 'row', padding: 4, height: 50, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
-  modeTab: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, borderRadius: radius.pill },
+  placeSmall: { fontFamily: font.medium, fontSize: 11, color: color.muted },
+  placeText: { fontFamily: font.bold, fontSize: 14, color: color.text },
+  locOn: { flexDirection: 'row', alignItems: 'center', gap: 7, height: 46, paddingHorizontal: 18, borderRadius: radius.pill, backgroundColor: ORANGE, boxShadow: '0px 6px 16px rgba(255, 77, 28, 0.3)' },
+  locOnText: { fontFamily: font.bold, fontSize: 14.5, color: color.white },
+  search: {
+    flex: 1,
+    height: 50,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 14,
+    borderRadius: radius.pill,
+    backgroundColor: color.surface,
+    borderWidth: 1,
+    borderColor: color.line,
+    boxShadow: '0px 2px 10px rgba(28, 22, 20, 0.08)',
+  },
+  searchText: { flex: 1, fontFamily: font.medium, fontSize: 14, color: color.faint },
+  modeBox: { flexDirection: 'row', padding: 4, height: 50, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, boxShadow: '0px 2px 10px rgba(28, 22, 20, 0.08)' },
+  modeTab: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 11, borderRadius: radius.pill },
   modeOn: { backgroundColor: ORANGE },
   modeText: { fontFamily: font.bold, fontSize: 14, color: color.text },
   hero: { borderRadius: 26, overflow: 'hidden' },
@@ -464,18 +570,23 @@ const styles = StyleSheet.create({
   freePill: { backgroundColor: '#e6f7ee' },
   deliveryText: { fontFamily: font.bold, fontSize: 11.5, color: color.muted },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP, paddingHorizontal: 16 },
-  menu: { borderRadius: 18, overflow: 'hidden', backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, boxShadow: '0px 3px 12px rgba(28, 22, 20, 0.06)' },
-  menuArt: { height: 140, backgroundColor: '#f4f1ec' },
-  menuNote: { position: 'absolute', left: 6, top: 6, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, backgroundColor: 'rgba(28,22,20,0.8)' },
+  // No border or shadow: a plain card on the page.
+  menu: { padding: MENU_PAD, gap: 8, borderRadius: 22, backgroundColor: color.surface },
+  // Square with rounded corners, like the dish thumbnails on Orders.
+  menuArt: { alignSelf: 'center', borderRadius: 16, overflow: 'hidden', backgroundColor: color.tile },
+  // Liked: filled heart in the brand orange on a light orange circle, until the customer taps it again.
+  heartOn: { backgroundColor: color.brandSoft },
+  rateRow: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 17, paddingHorizontal: 2 },
+  rateText: { flexShrink: 1, fontFamily: font.bold, fontSize: 12.5, color: color.text },
+  rateCount: { fontFamily: font.medium, fontSize: 12, color: color.muted },
+  heart: { position: 'absolute', top: 8, right: 8, width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: color.surface, boxShadow: '0px 2px 8px rgba(28, 22, 20, 0.12)' },
+  menuNote: { position: 'absolute', left: 8, top: 8, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, backgroundColor: 'rgba(28,22,20,0.8)' },
   menuNoteText: { fontFamily: font.bold, fontSize: 10, color: color.white },
-  menuBody: { padding: 10, gap: 8 },
-  menuInfo: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: color.line },
-  infoLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  infoRight: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  infoText: { fontFamily: font.medium, fontSize: 11.5, color: color.muted },
-  menuName: { fontFamily: font.semibold, fontSize: 15, color: color.text },
-  menuPrice: { fontFamily: font.display, fontSize: 18, letterSpacing: -0.3, color: color.text },
+  menuName: { fontFamily: font.semibold, fontSize: 15, color: color.text, paddingHorizontal: 2 },
+  menuFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6, paddingLeft: 2 },
+  menuPrice: { flexShrink: 1, fontFamily: font.display, fontSize: 18, letterSpacing: -0.3, color: color.text },
   menuFrom: { fontFamily: font.medium, fontSize: 12, color: color.muted },
-  addCart: { height: 40, borderRadius: radius.pill, backgroundColor: ORANGE, alignItems: 'center', justifyContent: 'center' },
-  addCartText: { fontFamily: font.bold, fontSize: 12.5, letterSpacing: 0.3, color: color.white },
+  plus: { width: 36, height: 36, borderRadius: 12, backgroundColor: ORANGE, alignItems: 'center', justifyContent: 'center' },
+  plusCount: { position: 'absolute', top: -6, right: -6, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, backgroundColor: color.text, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: color.surface },
+  plusCountText: { fontFamily: font.bold, fontSize: 10, color: color.white },
 });

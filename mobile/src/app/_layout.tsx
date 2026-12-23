@@ -15,6 +15,7 @@ import { DancingScript_700Bold } from '@expo-google-fonts/dancing-script';
 import { AlertsBridge } from '@/components/alerts-bridge';
 import { CartProvider } from '@/lib/cart';
 import { InboxProvider } from '@/lib/inbox';
+import { LikedProvider } from '@/lib/liked';
 import { LocationProvider } from '@/lib/location';
 import { SessionProvider, useSession } from '@/lib/session';
 import { color } from '@/lib/theme';
@@ -62,6 +63,7 @@ function Root() {
         <Stack.Screen name="delivery-team" />
         <Stack.Screen name="addresses" />
         <Stack.Screen name="favourites" />
+        <Stack.Screen name="search" />
         <Stack.Screen name="notifications" />
         <Stack.Screen name="checkout" />
         <Stack.Screen name="order/[id]" />
@@ -77,7 +79,9 @@ export default function RootLayout() {
         <InboxProvider>
           <LocationProvider>
             <CartProvider>
-              <Root />
+              <LikedProvider>
+                <Root />
+              </LikedProvider>
             </CartProvider>
           </LocationProvider>
         </InboxProvider>

@@ -3,7 +3,7 @@
     "name": "Localty",
     "slug": "localty",
     "scheme": "localty",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon-localty.png",
     "userInterfaceStyle": "light",
@@ -27,7 +27,7 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ],
-      "versionCode": 1
+      "versionCode": 4
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { CartPill } from '@/components/location-bits';
 import { Showcase } from '@/components/showcase';
 import { useTabBarSpace } from '@/components/mode-tabs';
-import { CategoryTiles, HeroCarousel, HomeHeader, MenuGrid, RestaurantCard, SearchAndMode, SectionHeader, type Mode, type Slide, type Tile } from '@/components/home-design';
+import { CategoryTiles, HeroCarousel, FloatingTop, MenuGrid, RestaurantCard, HomeTop, SectionHeader, type Mode, type Slide, type Tile } from '@/components/home-design';
 import { foodCategoryPhoto, ProductTile } from '@/components/product-tile';
 import { Button, Notice } from '@/components/ui';
 import { getCategories, getProducts, getSellers } from '@/lib/catalogue';
@@ -61,6 +61,8 @@ function ShopCardItem({ shop, full }: { shop: NearbySeller; full?: boolean }) {
 export default function Home() {
   const { location } = useLocation();
   const space = useTabBarSpace();
+  // Height of the pinned top bar, so the page starts just below it (a guess until it is measured).
+  const [topHeight, setTopHeight] = useState(80);
   const place = usePlace();
   const [mode, setMode] = useState<Mode>('food');
   const [category, setCategory] = useState<string | undefined>();
@@ -129,20 +131,17 @@ export default function Home() {
   const showShops = () => {
     setCategory(undefined);
     setAllShops(true);
-    setTimeout(() => scroll.current?.scrollTo({ y: shopsY.current, animated: true }), 50);
+    setTimeout(() => scroll.current?.scrollTo({ y: Math.max(0, shopsY.current - topHeight - 8), animated: true }), 50);
   };
 
   const dishes = allDishes || category ? products : products.slice(0, 12);
 
   return (
     <View style={{ flex: 1, backgroundColor: color.paper }}>
-      <HomeHeader label={location.label} onPress={() => router.push('/location')} />
-      <SearchAndMode mode={mode} onMode={switchMode} />
-
       <ScrollView
         ref={scroll}
-        contentContainerStyle={{ paddingTop: 16, paddingBottom: space + 84, gap: 20 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.brand} colors={[color.brand]} />}
+        contentContainerStyle={{ paddingTop: topHeight + 16, paddingBottom: space + 84, gap: 20 }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.brand} colors={[color.brand]} progressViewOffset={topHeight} />}
       >
         <HeroCarousel slides={food ? FOOD_SLIDES : ITEM_SLIDES} onAction={showShops} />
 
@@ -218,6 +217,11 @@ export default function Home() {
           </View>
         ) : null}
       </ScrollView>
+
+      {/* Pinned over the page: the dishes show through as they scroll underneath. */}
+      <FloatingTop onHeight={setTopHeight}>
+        <HomeTop place={location.label} onLocation={() => router.push('/location')} mode={mode} onMode={switchMode} />
+      </FloatingTop>
       <CartPill bottom={space + 6} />
     </View>
   );

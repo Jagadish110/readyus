@@ -11,3 +11,11 @@ Photos shared with the website are listed in `public/food/CREDITS.md`. Added for
 | pizza.jpg | https://www.pexels.com/photo/36178132/ |
 | cola.jpg | https://www.pexels.com/photo/33469209/ |
 | ice-cream.jpg | https://www.pexels.com/photo/7761650/ |
+
+| File | Source |
+| --- | --- |
+| seafood.jpg | https://www.pexels.com/photo/9809033/ |
+| curry.jpg | https://www.pexels.com/photo/11188417/ |
+| noodles.jpg | https://www.pexels.com/photo/10913411/ |
+| thali.jpg | https://www.pexels.com/photo/5775684/ |
+| wrap.jpg | https://www.pexels.com/photo/10027451/ |

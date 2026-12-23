@@ -4,7 +4,6 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CartPill, LocationPrompt } from '@/components/location-bits';
-import { useTabBarSpace } from '@/components/mode-tabs';
 import { ProductRow } from '@/components/product-row';
 import { Notice } from '@/components/ui';
 import { getProducts, getSellers } from '@/lib/catalogue';
@@ -19,7 +18,9 @@ const IDEAS = ['Biryani', 'Dosa', 'Chai', 'Pizza', 'Chicken', 'Sweets', 'Milk', 
 /** Search dishes and shops near the delivery location. Waits for a pause in typing before asking. */
 export default function Search() {
   const insets = useSafeAreaInsets();
-  const space = useTabBarSpace();
+  // Its own page now, with no tab bar underneath: only the phone's bottom edge to keep clear.
+  const space = insets.bottom + 4;
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/customer'));
   const { location } = useLocation();
   const place = usePlace();
   const [text, setText] = useState('');
@@ -43,7 +44,15 @@ export default function Search() {
     [place?.lat, place?.lng, place?.radiusKm, term]
   );
 
-  if (!location) return <LocationPrompt />;
+  if (!location)
+    return (
+      <View style={{ flex: 1, backgroundColor: color.paper }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={goBack} style={[styles.back, { marginTop: insets.top + 12, marginLeft: 16 }]}>
+          <Ionicons name="chevron-back" size={22} color={color.text} />
+        </Pressable>
+        <LocationPrompt />
+      </View>
+    );
 
   const searching = term.length >= 2;
   const shops = searching ? data?.shops ?? [] : [];
@@ -52,7 +61,12 @@ export default function Search() {
   return (
     <View style={{ flex: 1, backgroundColor: color.paper }}>
       <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
-        <Text style={styles.title}>Search</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={goBack} style={styles.back}>
+            <Ionicons name="chevron-back" size={22} color={color.text} />
+          </Pressable>
+          <Text style={styles.title}>Search</Text>
+        </View>
         <View style={styles.box}>
           <Ionicons name="search" size={18} color={color.muted} />
           <TextInput
@@ -64,6 +78,7 @@ export default function Search() {
             returnKeyType="search"
             autoCorrect={false}
             accessibilityLabel="Search"
+            autoFocus
           />
           {text ? (
             <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setText('')} hitSlop={10}>
@@ -139,6 +154,7 @@ function ShopLine({ shop }: { shop: NearbySeller }) {
 
 const styles = StyleSheet.create({
   top: { paddingHorizontal: 16, paddingBottom: 12, gap: 10, backgroundColor: color.paper, borderBottomWidth: 1, borderBottomColor: color.line },
+  back: { width: 40, height: 40, borderRadius: 20, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: font.display, fontSize: 30, letterSpacing: -1.1, color: color.text },
   box: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 50, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line },
   input: { flex: 1, fontFamily: font.medium, fontSize: 16, color: color.text, height: '100%' },

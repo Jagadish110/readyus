@@ -178,7 +178,7 @@ export function AccountScreen({ mode }: { mode: Mode }) {
       {session && mode === 'customer' ? (
         <View style={styles.list}>
           <LinkRow icon="location-outline" title="Saved addresses" onPress={() => router.push('/addresses')} />
-          <LinkRow icon="heart-outline" title="Favourite shops" onPress={() => router.push('/favourites')} first={false} />
+          <LinkRow icon="heart-outline" title="Favourites" onPress={() => router.push('/favourites')} first={false} />
         </View>
       ) : null}
 

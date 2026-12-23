@@ -43,6 +43,9 @@ function FloatingBar({ state, descriptors, emitter, navigateToTab, tabs }: BarPr
         {state.routes.map((route, index) => {
           const focused = state.index === index;
           const spec = tabs.find((t) => t.name === route.name);
+          // Every screen in a tab group needs a tab here: Expo Router redirects away from one without a button,
+          // so a screen that should have no tab (like search) lives outside the group instead.
+          if (!spec) return null;
           const title = descriptors[route.key]?.options.title ?? spec?.title ?? route.name;
           const tone = focused ? color.brand : color.muted;
           return (
