@@ -67,7 +67,9 @@ export async function proxy(request: NextRequest) {
   }
 
   const guarded = GUARDED.find((entry) => path.startsWith(entry.prefix));
-  const needsCustomer = CUSTOMER_ONLY.some((prefix) => path.startsWith(prefix));
+  // The Orders and Account tabs open for guests too, as in the app: each shows a guest screen with Log in.
+  const guestTab = path === '/orders' || path === '/account';
+  const needsCustomer = !guestTab && CUSTOMER_ONLY.some((prefix) => path.startsWith(prefix));
 
   const toSignIn = () => {
     const signIn = request.nextUrl.clone();

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { OrdersIcon } from '@/components/shell/icons';
 import { createClient } from '@/lib/supabase/server';
 import { serverApi } from '@/lib/api/server';
 import { isActive } from '@/lib/orders/status';
@@ -16,7 +17,19 @@ export default async function OrdersPage() {
   const {
     data: { user }
   } = await supabase.auth.getUser();
-  if (!user) redirect('/sign-in?next=/orders');
+  // A guest sees what the app shows: what this tab is for, and a way to log in.
+  if (!user) {
+    return (
+      <div className="animate-rise mx-auto grid min-h-[60dvh] max-w-md place-content-center gap-3 px-2 text-center">
+        <OrdersIcon className="mx-auto size-14 text-brand-500" />
+        <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.02em]">Your orders</h1>
+        <p className="text-[var(--text-muted)]">Log in to place orders and follow them here.</p>
+        <Link href="/sign-in?next=/orders" className="mt-3 flex h-14 items-center justify-center rounded-full bg-leaf-600 font-semibold text-white transition-colors hover:bg-leaf-700">
+          Log in
+        </Link>
+      </div>
+    );
+  }
 
   const result = await serverApi<{ orders: ListedOrder[]; server_now?: string }>('/v1/orders');
   // An outage must not look like an empty order history.

@@ -12,8 +12,7 @@ import type { AddressRow } from '@/components/checkout/address-form';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { VegMark } from '@/components/ui/badge';
 import { Eyebrow } from '@/components/ui/card';
-import { Dish } from '@/components/art/dish-photo';
-import { MinusIcon, PlusIcon } from '@/components/shell/icons';
+import { CartIcon, MinusIcon, PlusIcon } from '@/components/shell/icons';
 import { RollingNumber } from '@/components/motion/rolling-number';
 import { cn, formatRupees } from '@/lib/utils';
 import { NoPhoto } from '@/components/marketplace/no-photo';
@@ -44,22 +43,19 @@ export function CartView() {
 
   if (!groups.length) {
     return (
-      <div className="animate-rise mx-auto mt-8 max-w-md rounded-[30px] bg-[var(--surface)] p-9 text-center shadow-sm ring-1 ring-[var(--line)]">
-        <span
-          aria-hidden
-          className="relative mx-auto block size-28 overflow-hidden rounded-full bg-[var(--tile)]"
-        >
-          <Dish name="veg" sizes="112px" />
+      // The app's empty cart: a bag in a soft green circle, two lines, and two ways on.
+      <div className="animate-rise mx-auto grid min-h-[60dvh] max-w-md place-content-center gap-3 px-2 text-center">
+        <span aria-hidden className="mx-auto grid size-28 place-items-center rounded-full bg-[var(--leaf-soft)] text-leaf-600">
+          <CartIcon className="size-12" />
         </span>
-        <h1 className="mt-4 font-display text-2xl font-bold tracking-[-0.015em]">
-          Your cart is empty
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-          Add something from a shop near you and it will show up here.
-        </p>
-        <ButtonLink href="/browse" variant="leaf" size="lg" className="mt-6">
-          Start browsing
-        </ButtonLink>
+        <h1 className="mt-4 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.02em]">Your cart is empty</h1>
+        <p className="text-[var(--text-muted)]">Add dishes or groceries from a shop near you. You pay cash when it arrives.</p>
+        <Link href="/browse" className="mt-3 flex h-14 items-center justify-center rounded-full bg-leaf-600 font-semibold text-white transition-colors hover:bg-leaf-700">
+          Browse shops
+        </Link>
+        <Link href="/orders" className="flex h-14 items-center justify-center rounded-full bg-[var(--surface)] font-semibold ring-1 ring-[var(--line)] hover:ring-leaf-500">
+          Your orders
+        </Link>
       </div>
     );
   }
