@@ -57,15 +57,27 @@ export function LocationGate({ children, showcase }: { children: React.ReactNode
     // The location could not be read on this visit: say whose shops these are, why, and how to fix it.
     return (
       <div className="grid gap-5">
-        <section role="status" className="animate-rise grid gap-2.5 rounded-[22px] bg-warning/12 p-4 text-sm ring-1 ring-warning/35">
-          <p className="font-bold text-[var(--text)]">
-            We could not read your location, so these are shops near {location.label.split(',')[0]} from an earlier visit.
+        <section
+          role="status"
+          className="animate-rise flex items-center gap-3 rounded-2xl bg-warning/12 px-4 py-3 text-sm ring-1 ring-warning/35"
+        >
+          <PinIcon className="size-5 shrink-0 text-warning" />
+          <p className="min-w-0 flex-1 leading-snug">
+            <span className="font-semibold text-[var(--text)]">Location is off.</span>{' '}
+            <span className="text-[var(--text-muted)]">Showing shops near {location.label.split(',')[0]}.</span>
           </p>
-          <p className="leading-relaxed text-[var(--text-muted)]">{error || staleNote}</p>
-          <Button size="sm" variant="leaf" className="w-fit" loading={locating} onClick={() => void requestCurrentLocation()}>
-            Try again
-          </Button>
+          <button
+            type="button"
+            title={error || staleNote}
+            disabled={locating}
+            onClick={() => void requestCurrentLocation()}
+            className="shrink-0 rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-600 disabled:opacity-60"
+          >
+            {locating ? 'Finding…' : 'Turn on'}
+          </button>
         </section>
+        {/* How to fix it appears only after a tap fails, so the note stays one line until then. */}
+        {error && <p className="-mt-3 px-1 text-xs leading-relaxed text-[var(--text-muted)]">{error}</p>}
         {children}
       </div>
     );

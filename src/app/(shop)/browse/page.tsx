@@ -10,6 +10,7 @@ import { ProductCard } from '@/components/marketplace/product-card';
 import { foodCategoryRail } from '@/lib/data/food-categories';
 import { Reveal } from '@/components/motion/reveal';
 import { ButtonLink } from '@/components/ui/button';
+import { AppStrip } from '@/components/home/get-app';
 
 const DIET_LABEL: Record<string, string> = { veg: 'Veg', non_veg: 'Non-veg', egg: 'Egg' };
 
@@ -29,9 +30,12 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
   // makes the browser abandon the slide. Like the shop and dish pages, browse arrives complete; a filter
   // change keeps the current results on screen and crossfades to the new ones (see RouteTransition).
   return (
-    <LocationGate showcase={<Showcase mode={mode} />}>
-      <BrowseContent mode={mode} category={category} diet={diet} />
-    </LocationGate>
+    <>
+      <AppStrip className="mb-4" />
+      <LocationGate showcase={<Showcase mode={mode} />}>
+        <BrowseContent mode={mode} category={category} diet={diet} />
+      </LocationGate>
+    </>
   );
 }
 

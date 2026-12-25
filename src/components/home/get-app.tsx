@@ -2,7 +2,6 @@ import Link from 'next/link';
 
 /** The Android app, served from this site (public/download) while Localty is not on Google Play. */
 export const APK_URL = '/download/localty.apk';
-const APK_NOTE = 'Android 7 or later · 40 MB';
 
 function AndroidIcon({ className = '' }: { className?: string }) {
   return (
@@ -46,7 +45,7 @@ export function GetApp({ className = '', tone = 'brand' }: { className?: string;
   );
 }
 
-/** Dark "Download the app" button; also used on its own in the footer. */
+/** Dark "Download APK file" button; also used on its own in the footer. */
 export function DownloadApk({ className = '', light = false }: { className?: string; light?: boolean }) {
   const look = light
     ? 'bg-white text-ink-900 shadow-[0_12px_28px_rgb(0_0_0/0.3)] hover:bg-ink-50'
@@ -59,9 +58,25 @@ export function DownloadApk({ className = '', light = false }: { className?: str
     >
       <AndroidIcon className={`size-6 shrink-0 ${light ? 'text-[#34A853]' : 'text-[#3DDC84]'}`} />
       <span className="leading-tight">
-        <span className="block font-display text-base font-semibold">Download the app</span>
-        <span className={`block text-xs font-semibold ${light ? 'text-ink-600' : 'text-white/70'}`}>{APK_NOTE}</span>
+        <span className="block font-display text-base font-semibold">Download APK file</span>
       </span>
+    </a>
+  );
+}
+
+/** A one-line app strip for the top of the phone home screen, which has no landing page with the big buttons. */
+export function AppStrip({ className = '' }: { className?: string }) {
+  return (
+    <a
+      href={APK_URL}
+      download="localty.apk"
+      className={`flex items-center gap-3 rounded-2xl bg-ink-900 px-4 py-2.5 text-white active:scale-[0.99] md:hidden ${className}`}
+    >
+      <AndroidIcon className="size-5 shrink-0 text-[#3DDC84]" />
+      <span className="min-w-0 flex-1 text-sm leading-snug">
+        <span className="font-semibold">Localty app · APK file</span>
+      </span>
+      <span className="shrink-0 rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold">Download APK</span>
     </a>
   );
 }
