@@ -17,7 +17,7 @@ function Heading({ title, children }: { title: string; children: React.ReactNode
   return (
     <>
       <p className="text-eyebrow uppercase text-[var(--leaf-ink)]">Localty account</p>
-      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-extrabold tracking-[-0.04em]">{title}</h1>
+      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em]">{title}</h1>
       <p className="mt-2 text-sm text-[var(--text-muted)]">{children}</p>
     </>
   );

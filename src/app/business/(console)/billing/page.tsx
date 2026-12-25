@@ -38,7 +38,7 @@ export default async function BillingPage() {
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>{shop.shop_name}</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           Your plan
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -102,7 +102,7 @@ function PlanCard({ billing }: { billing: Billing }) {
       {/* While the bank confirms, look again every few seconds so the result shows without a reload. */}
       {waiting && <AutoRefresh everyMs={5_000} />}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">{headline[billing.state]}</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">{headline[billing.state]}</h2>
         <Badge tone={badge.tone}>{badge.label}</Badge>
       </div>
       <p className="text-sm leading-relaxed text-[var(--text-muted)]">{body[billing.state]}</p>

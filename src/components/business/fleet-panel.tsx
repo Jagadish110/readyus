@@ -92,7 +92,7 @@ export function FleetPanel() {
           {open.map((invite) => (
             <li
               key={invite.id}
-              className="rounded-full bg-[var(--leaf-soft)] px-4 py-2 font-display text-base font-extrabold tracking-[0.2em] text-[var(--leaf-ink)] ring-1 ring-[var(--line)]"
+              className="rounded-full bg-[var(--leaf-soft)] px-4 py-2 font-display text-base font-bold tracking-[0.2em] text-[var(--leaf-ink)] ring-1 ring-[var(--line)]"
             >
               {invite.code}
             </li>

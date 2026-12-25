@@ -27,7 +27,7 @@ export default async function ProductsPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Eyebrow>Menu</Eyebrow>
-          <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+          <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
             Your products
           </h1>
           {products.length > 0 && (
@@ -41,7 +41,7 @@ export default async function ProductsPage() {
 
       {products.length === 0 ? (
         <Card className="grid justify-items-center gap-2 p-8 text-center">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">No products yet</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">No products yet</h2>
           <p className="max-w-sm text-sm text-[var(--text-muted)]">
             Add your first item. Customers nearby can order it as soon as you save.
           </p>
@@ -73,7 +73,7 @@ export default async function ProductsPage() {
                         className={cn('object-cover', !inStock && 'grayscale')}
                       />
                     ) : (
-                      <span className="grid size-full place-items-center font-display text-xl font-extrabold text-[var(--leaf-ink)]">
+                      <span className="grid size-full place-items-center font-display text-xl font-bold text-[var(--leaf-ink)]">
                         {product.name.charAt(0).toUpperCase()}
                       </span>
                     )}
@@ -81,19 +81,19 @@ export default async function ProductsPage() {
                   <span className="grid min-w-0 gap-0.5">
                     <span className="flex items-start gap-1.5">
                       <VegMark type={product.veg_type} />
-                      <span className="line-clamp-2 font-display text-[0.98rem] leading-tight font-extrabold tracking-[-0.025em]">
+                      <span className="line-clamp-2 font-display text-[0.98rem] leading-tight font-bold tracking-[-0.01em]">
                         {product.name}
                       </span>
                     </span>
                     {product.combo_items?.length ? (
                       <span className="flex min-w-0 items-center gap-1.5 text-xs font-semibold">
-                        <span className="rounded-full bg-leaf-600/12 px-2 py-0.5 text-[0.68rem] font-extrabold tracking-wide text-[var(--leaf-ink)]">
+                        <span className="rounded-full bg-leaf-600/12 px-2 py-0.5 text-[0.68rem] font-bold tracking-wide text-[var(--leaf-ink)]">
                           COMBO
                         </span>
                         <span className="truncate text-[var(--text-muted)]">{comboSummary(product.combo_items)}</span>
                       </span>
                     ) : null}
-                    <span className="font-display font-extrabold text-brand-600">
+                    <span className="font-display font-bold text-brand-600">
                       ₹{Number(product.price).toLocaleString('en-IN')}
                       {product.unit && (
                         <span className="text-xs font-semibold text-[var(--text-muted)]"> / {product.unit}</span>
@@ -110,7 +110,7 @@ export default async function ProductsPage() {
                   {items ? (
                     <span
                       className={cn(
-                        'inline-flex h-9 items-center rounded-full px-3 text-xs font-extrabold ring-1 ring-[var(--line)]',
+                        'inline-flex h-9 items-center rounded-full px-3 text-xs font-bold ring-1 ring-[var(--line)]',
                         product.stock === 0
                           ? 'bg-[var(--tile)] text-[var(--text-muted)]'
                           : product.stock <= 5

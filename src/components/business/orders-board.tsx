@@ -217,7 +217,7 @@ export function OrdersBoard() {
           <button
             type="button"
             onClick={() => setJustPaid([])}
-            className="h-10 rounded-full bg-white px-4 text-sm font-extrabold text-[#3f6212]"
+            className="h-10 rounded-full bg-white px-4 text-sm font-bold text-[#3f6212]"
           >
             Got it
           </button>
@@ -475,7 +475,7 @@ function Group({ title, count, children }: { title: string; count: number; child
   if (!count) return null;
   return (
     <section className="grid gap-3">
-      <h2 className="flex items-center gap-2 text-xs font-extrabold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+      <h2 className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">
         {title}
         <span className="rounded-full bg-[var(--leaf-soft)] px-2 py-0.5 text-[0.65rem] text-[var(--leaf-ink)]">{count}</span>
       </h2>
@@ -593,7 +593,7 @@ function OrderCard({
             {order.order_code} &middot;{' '}
             {new Date(order.created_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
           </p>
-          <h3 className="truncate font-display text-xl font-extrabold tracking-[-0.03em]">{name}</h3>
+          <h3 className="truncate font-display text-xl font-bold tracking-[-0.015em]">{name}</h3>
           {(street || town) && (
             <p className={cn('mt-0.5 text-sm leading-snug', muted)}>
               {street}
@@ -606,7 +606,7 @@ function OrderCard({
         <div className="flex shrink-0 flex-col items-end gap-1.5">
           <Badge tone={STATUS_TONE[order.status]}>{STATUS_LABEL[order.status]}</Badge>
           {prepaid && (
-            <span className="rounded-full bg-white px-2 py-0.5 text-[0.65rem] font-extrabold tracking-[0.08em] text-[#3f6212] uppercase">
+            <span className="rounded-full bg-white px-2 py-0.5 text-[0.65rem] font-bold tracking-[0.08em] text-[#3f6212] uppercase">
               Paid online
             </span>
           )}
@@ -639,10 +639,10 @@ function OrderCard({
               <div className="mt-auto flex items-end justify-between gap-2 pt-1">
                 <p className={cn('text-sm font-semibold tabular-nums', muted)}>
                   {item.unit_price_paise !== undefined && `${formatPaise(item.unit_price_paise)} × `}
-                  <span className={cn('font-extrabold', prepaid ? 'text-white' : 'text-[var(--text)]')}>{item.quantity}</span>
+                  <span className={cn('font-bold', prepaid ? 'text-white' : 'text-[var(--text)]')}>{item.quantity}</span>
                 </p>
                 {item.line_total_paise !== undefined && (
-                  <p className={cn('font-display font-extrabold tabular-nums', prepaid ? 'text-white' : 'text-brand-600')}>
+                  <p className={cn('font-display font-bold tabular-nums', prepaid ? 'text-white' : 'text-brand-600')}>
                     {formatPaise(item.line_total_paise)}
                   </p>
                 )}
@@ -662,7 +662,7 @@ function OrderCard({
         {order.order_items.length > 1 && order.subtotal_paise !== undefined && (
           <div className="flex items-center justify-between">
             <dt className={cn('font-semibold', muted)}>Subtotal</dt>
-            <dd className="font-display font-extrabold tabular-nums">{formatPaise(order.subtotal_paise)}</dd>
+            <dd className="font-display font-bold tabular-nums">{formatPaise(order.subtotal_paise)}</dd>
           </div>
         )}
         <div className="flex items-center justify-between">
@@ -673,7 +673,7 @@ function OrderCard({
         </div>
         <div className="flex items-center justify-between">
           <dt className="font-bold">Total &middot; <span className={cn('font-semibold', muted)}>{paymentLabel(order)}</span></dt>
-          <dd className={cn('font-display text-base font-extrabold tabular-nums', prepaid ? 'text-white' : 'text-brand-600')}>
+          <dd className={cn('font-display text-base font-bold tabular-nums', prepaid ? 'text-white' : 'text-brand-600')}>
             {formatPaise(order.total_paise)}
           </dd>
         </div>

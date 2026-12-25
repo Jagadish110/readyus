@@ -83,7 +83,7 @@ export function ReviewForm({ orderId, shopName, items, existing, onSaved }: Prop
 
   return (
     <section className="animate-rise rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] sm:p-6">
-      <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">
+      <h2 className="font-display text-lg font-bold tracking-[-0.015em]">
         {already ? 'Your ratings' : 'How was it?'}
       </h2>
       <p className="mt-1 text-sm text-[var(--text-muted)]">

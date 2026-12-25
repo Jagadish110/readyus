@@ -38,7 +38,7 @@ export function LocationGate({ children, showcase }: { children: React.ReactNode
         <span className="mx-auto grid size-16 animate-pulse place-items-center rounded-full bg-[var(--leaf-soft)] text-[var(--leaf-ink)] ring-1 ring-[var(--line)]">
           <PinIcon className="size-7" />
         </span>
-        <h1 className="mt-5 font-display text-[1.6rem] leading-tight font-extrabold tracking-[-0.04em]">
+        <h1 className="mt-5 font-display text-[1.6rem] leading-tight font-bold tracking-[-0.015em]">
           Finding shops near you
         </h1>
         <p className="mx-auto mt-2 max-w-[36ch] text-sm leading-relaxed text-[var(--text-muted)]">
@@ -81,7 +81,7 @@ export function LocationGate({ children, showcase }: { children: React.ReactNode
         <PinIcon className="size-7" />
       </span>
 
-      <h1 className="mt-5 font-display text-[1.9rem] leading-tight font-extrabold tracking-[-0.04em]">
+      <h1 className="mt-5 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em]">
         Where are we delivering?
       </h1>
       <p className="mx-auto mt-2 max-w-[38ch] text-sm leading-relaxed text-[var(--text-muted)]">

@@ -51,7 +51,7 @@ export function ShopsDirectory() {
         <Card key={shop.id} className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-start">
           <div className="grid gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-base font-extrabold tracking-[-0.02em]">{shop.shop_name}</h2>
+              <h2 className="font-display text-base font-bold tracking-[-0.01em]">{shop.shop_name}</h2>
               {shop.suspended_at ? (
                 <Badge tone="danger">Paused</Badge>
               ) : shop.status !== 'approved' ? (
@@ -100,7 +100,7 @@ export function RidersDirectory() {
         <Card key={rider.id} className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-start">
           <div className="grid gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-base font-extrabold tracking-[-0.02em]">{rider.full_name || 'Unnamed rider'}</h2>
+              <h2 className="font-display text-base font-bold tracking-[-0.01em]">{rider.full_name || 'Unnamed rider'}</h2>
               <Badge tone={rider.status === 'approved' ? 'success' : rider.status === 'pending' ? 'neutral' : 'danger'}>
                 {rider.status === 'approved' ? (rider.available ? 'On duty' : 'Off duty') : rider.status === 'pending' ? 'Not on a team yet' : 'Paused'}
               </Badge>

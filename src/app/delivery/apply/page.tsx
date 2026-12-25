@@ -23,7 +23,7 @@ export default async function DeliveryApplyPage() {
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>Delivery partner</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           Deliver for shops near you
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">

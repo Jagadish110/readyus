@@ -53,7 +53,7 @@ export function VariantSheet({ product, onClose }: { product: NearbyProduct; onC
         <div className="flex items-start gap-2">
           <VegMark type={product.veg_type} />
           <div className="min-w-0">
-            <h2 className="font-display text-lg leading-tight font-extrabold tracking-[-0.025em]">{product.name}</h2>
+            <h2 className="font-display text-lg leading-tight font-bold tracking-[-0.01em]">{product.name}</h2>
             <p className="text-sm text-[var(--text-muted)]">
               {product.extras?.length ? 'Customise it' : choosePrompt(product.variant_name)}
             </p>
@@ -117,7 +117,7 @@ function Customise({ product, onDone }: { product: NearbyProduct; onDone: () => 
                     active ? 'border-brand-500 bg-brand-500/10' : 'border-[var(--line)] bg-[var(--surface)] hover:border-brand-300'
                   )}
                 >
-                  <span className="text-sm font-extrabold">{entry.label}</span>
+                  <span className="text-sm font-bold">{entry.label}</span>
                   <span className="text-xs font-bold text-[var(--text-muted)]">{formatRupees(Number(entry.price))}</span>
                 </button>
               );
@@ -144,7 +144,7 @@ function Customise({ product, onDone }: { product: NearbyProduct; onDone: () => 
           >
             <MinusIcon className="size-4" />
           </button>
-          <span className="min-w-6 text-center font-extrabold tabular-nums" aria-live="polite">
+          <span className="min-w-6 text-center font-bold tabular-nums" aria-live="polite">
             {count}
           </span>
           <button
@@ -180,7 +180,7 @@ function SizeRow({ product, variant }: { product: NearbyProduct; variant: Produc
     <li className="flex min-h-16 items-center justify-between gap-3 rounded-[18px] bg-[var(--tile)] py-2 pr-2 pl-4">
       <span className="min-w-0">
         <span className="block font-bold">{variant.label}</span>
-        <span className="block text-sm font-extrabold text-brand-600">{formatRupees(Number(variant.price))}</span>
+        <span className="block text-sm font-bold text-brand-600">{formatRupees(Number(variant.price))}</span>
       </span>
       {quantity === 0 ? (
         <button
@@ -188,7 +188,7 @@ function SizeRow({ product, variant }: { product: NearbyProduct; variant: Produc
           disabled={closed || product.stock <= 0}
           onClick={addFirst}
           className={cn(
-            'h-11 min-w-[5.5rem] shrink-0 rounded-full bg-brand-500 px-5 text-sm font-extrabold tracking-wide text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] transition-transform active:scale-95 disabled:bg-ink-400 disabled:shadow-none',
+            'h-11 min-w-[5.5rem] shrink-0 rounded-full bg-brand-500 px-5 text-sm font-bold tracking-wide text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] transition-transform active:scale-95 disabled:bg-ink-400 disabled:shadow-none',
             swapped.count > 0 && 'animate-pop'
           )}
         >

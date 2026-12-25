@@ -124,7 +124,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       <span
         aria-hidden
         className={cn(
-          'absolute top-1 bottom-1 left-1 w-9 rounded-full bg-leaf-600 shadow-[0_4px_12px_rgb(36_101_64/0.32)]',
+          'absolute top-1 bottom-1 left-1 w-9 rounded-full bg-brand-500 shadow-[0_4px_12px_rgb(255_77_28/0.3)]',
           'transition-[transform,opacity] duration-300 ease-[var(--ease-spring)]',
           ready ? 'opacity-100' : 'opacity-0'
         )}
@@ -144,7 +144,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             onClick={() => select(option.value)}
             className={cn(
               'relative z-1 grid size-9 place-items-center rounded-full transition-colors duration-200',
-              selected ? 'text-white' : 'text-[var(--text-muted)] hover:text-[var(--leaf-ink)]'
+              selected ? 'text-white' : 'text-[var(--text-muted)] hover:text-brand-600'
             )}
           >
             {option.icon}

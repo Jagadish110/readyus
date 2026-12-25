@@ -57,7 +57,7 @@ export function BottomNav() {
                     <span
                       key={cartPulse.count}
                       className={cn(
-                        'absolute -top-1.5 -right-2 grid min-w-[18px] place-items-center rounded-full border-2 border-[var(--surface)] bg-brand-500 px-1 text-[0.6rem] font-extrabold text-white',
+                        'absolute -top-1.5 -right-2 grid min-w-[18px] place-items-center rounded-full border-2 border-[var(--surface)] bg-brand-500 px-1 text-[0.6rem] font-bold text-white',
                         cartPulse.count > 0 && cartPulse.up && 'animate-bump'
                       )}
                     >

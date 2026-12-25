@@ -52,11 +52,11 @@ function ItemList({ items }: { items: OrderItem[] }) {
               {item.image ? (
                 <Image src={item.image} alt="" fill sizes="44px" className="object-cover" />
               ) : (
-                <span aria-hidden className="text-sm font-extrabold text-[var(--text-muted)]">{item.name.charAt(0).toUpperCase()}</span>
+                <span aria-hidden className="text-sm font-bold text-[var(--text-muted)]">{item.name.charAt(0).toUpperCase()}</span>
               )}
             </span>
             <span className="text-sm font-semibold">
-              <span className="font-extrabold tabular-nums">{item.quantity} ×</span> {item.name}
+              <span className="font-bold tabular-nums">{item.quantity} ×</span> {item.name}
               {item.variant ? <span className="text-[var(--text-muted)]"> · {item.variant}</span> : null}
             </span>
           </li>
@@ -174,7 +174,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>Delivery partner</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           Hi {name.split(' ')[0] || 'there'}
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -184,10 +184,10 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
 
       {cash.length > 0 && (
         <section className="grid gap-1.5 rounded-[22px] bg-warning/12 p-4 text-sm ring-1 ring-warning/35">
-          <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">Cash to hand over</h2>
+          <h2 className="font-display text-base font-bold tracking-[-0.01em]">Cash to hand over</h2>
           {cash.map((row) => (
             <p key={row.shop_name}>
-              Give <span className="font-extrabold tabular-nums">{formatPaise(row.cash_paise)}</span> to {row.shop_name}{' '}
+              Give <span className="font-bold tabular-nums">{formatPaise(row.cash_paise)}</span> to {row.shop_name}{' '}
               <span className="text-[var(--text-muted)]">({row.orders} {row.orders === 1 ? 'order' : 'orders'})</span>
             </p>
           ))}
@@ -206,7 +206,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
           onSubmit={join}
           className="grid gap-3 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)]"
         >
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Join a shop&rsquo;s team</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Join a shop&rsquo;s team</h2>
           <p className="text-sm text-[var(--text-muted)]">
             Ask the shop for a delivery code (it is in their Orders page) and enter it here.
           </p>
@@ -251,7 +251,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
             className="grid gap-3.5 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">
+              <h2 className="font-display text-lg font-bold tracking-[-0.015em]">
                 {order?.order_code}
               </h2>
               <Badge tone="leaf-soft">{toShop ? 'Assigned to you: collect it' : 'Take it to the customer'}</Badge>
@@ -283,7 +283,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
 
             {assignment.cash_due_paise > 0 ? (
               <p className="text-sm">
-                Collect cash: <span className="font-extrabold tabular-nums text-brand-600">{formatPaise(assignment.cash_due_paise)}</span>
+                Collect cash: <span className="font-bold tabular-nums text-brand-600">{formatPaise(assignment.cash_due_paise)}</span>
               </p>
             ) : (
               <p className="text-sm font-semibold text-[var(--leaf-ink)]">Already paid online. Collect no cash.</p>
@@ -377,7 +377,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
                   );
                 }}
               >
-                <label className="text-xs font-extrabold tracking-[0.14em] text-[var(--text-muted)] uppercase" htmlFor={`code-${assignment.order_id}`}>
+                <label className="text-xs font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase" htmlFor={`code-${assignment.order_id}`}>
                   Customer&rsquo;s 6-digit code
                 </label>
                 <input
@@ -390,7 +390,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
                   autoComplete="one-time-code"
                   placeholder="000000"
                   aria-label="Six-digit code from the customer"
-                  className="h-14 w-full rounded-[16px] border-[1.5px] border-[var(--line)] bg-[var(--surface)] px-4 text-center font-display text-2xl font-extrabold tracking-[0.3em] outline-none focus:border-leaf-500 focus:ring-4 focus:ring-leaf-500/20"
+                  className="h-14 w-full rounded-[16px] border-[1.5px] border-[var(--line)] bg-[var(--surface)] px-4 text-center font-display text-2xl font-bold tracking-[0.3em] outline-none focus:border-leaf-500 focus:ring-4 focus:ring-leaf-500/20"
                 />
                 <Button
                   type="submit"
@@ -408,7 +408,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
 
       {active.length === 0 && (
         <section className="grid gap-2 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)]">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">
             {!loaded ? 'Checking for deliveries…' : 'No delivery assigned to you right now'}
           </h2>
           <p className="text-sm text-[var(--text-muted)]">
@@ -421,7 +421,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
 
       {history.length > 0 && (
         <section className="grid gap-3">
-          <h2 className="text-xs font-extrabold tracking-[0.16em] text-[var(--text-muted)] uppercase">Recently delivered</h2>
+          <h2 className="text-xs font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">Recently delivered</h2>
           <ul className="grid gap-2">
             {history.map((done) => (
               <li
@@ -435,7 +435,7 @@ export function RiderConsole({ name, fleetNames }: { name: string; fleetNames: s
                     {done.delivered_at && ` · ${timeAgo(done.delivered_at, now)}`}
                   </span>
                 </span>
-                <span className="shrink-0 text-xs font-extrabold text-[var(--leaf-ink)]">
+                <span className="shrink-0 text-xs font-bold text-[var(--leaf-ink)]">
                   {done.cash_due_paise > 0 ? `Cash ${formatPaise(done.cash_due_paise)}` : 'Paid online'}
                 </span>
               </li>

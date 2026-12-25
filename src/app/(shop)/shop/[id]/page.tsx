@@ -60,7 +60,7 @@ async function ShopDetail({ id }: { id: string }) {
           <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ink-900/30 to-ink-900/55" />
           <span
             className={
-              'absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold ' +
+              'absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ' +
               (shop.business_open ? 'bg-leaf-600 text-white' : 'bg-ink-900/85 text-white')
             }
           >
@@ -76,7 +76,7 @@ async function ShopDetail({ id }: { id: string }) {
             </span>
             <span className="mb-1 flex items-center gap-2">
               <FavouriteButton shopId={shop.id} />
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tile)] px-3.5 py-2 text-sm font-extrabold ring-1 ring-[var(--line)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tile)] px-3.5 py-2 text-sm font-bold ring-1 ring-[var(--line)]">
                 <StarIcon className="size-4 text-saffron-500" />
                 {shop.rating > 0 ? shop.rating.toFixed(1) : 'New'}
                 {shop.rating_count > 0 && (
@@ -89,7 +89,7 @@ async function ShopDetail({ id }: { id: string }) {
           <p className="mt-4 text-[0.72rem] font-bold tracking-[0.14em] text-[var(--leaf-ink)] uppercase">
             {shop.category}
           </p>
-          <h1 className="mt-1 font-display text-[clamp(1.8rem,4.5vw,2.5rem)] leading-tight font-extrabold tracking-[-0.045em]">
+          <h1 className="mt-1 font-display text-[clamp(1.8rem,4.5vw,2.5rem)] leading-tight font-bold tracking-[-0.015em]">
             {shop.shop_name}
           </h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-[var(--text-muted)]">

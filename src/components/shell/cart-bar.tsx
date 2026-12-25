@@ -35,7 +35,7 @@ export function CartBar() {
             {formatRupees(subtotal)}
           </RollingNumber>
         </span>
-        <span className="text-sm font-extrabold">View cart →</span>
+        <span className="text-sm font-bold">View cart →</span>
       </Link>
     </div>
   );

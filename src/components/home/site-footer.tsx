@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Wordmark } from '@/components/brand/logo';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { PlaySoon } from '@/components/home/play-soon';
+import { DownloadApk } from '@/components/home/get-app';
 
 const COLUMNS = [
   {
@@ -41,10 +41,10 @@ export function SiteFooter() {
             A hyperlocal marketplace for food and everyday essentials. Zero commission to the shop, zero fees to you.
           </p>
 
-          <PlaySoon className="mt-5" />
+          <DownloadApk className="mt-5" />
 
           <div className="mt-6">
-            <span className="block text-[0.74rem] font-extrabold tracking-[0.16em] text-ink-500 uppercase">
+            <span className="block text-[0.74rem] font-bold tracking-[0.16em] text-ink-500 uppercase">
               Appearance
             </span>
             <ThemeToggle className="mt-2.5" />
@@ -54,7 +54,7 @@ export function SiteFooter() {
         <div className="grid gap-8 sm:grid-cols-3">
           {COLUMNS.map((column) => (
             <div key={column.title}>
-              <h3 className="text-[0.74rem] font-extrabold tracking-[0.16em] text-ink-500 uppercase">
+              <h3 className="text-[0.74rem] font-bold tracking-[0.16em] text-ink-500 uppercase">
                 {column.title}
               </h3>
               <ul className="mt-4 grid gap-2.5">

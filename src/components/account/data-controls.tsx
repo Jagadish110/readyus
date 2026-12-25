@@ -64,7 +64,7 @@ export function DataControls() {
 
   return (
     <section className="animate-rise grid gap-3 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] sm:p-6">
-      <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Your data</h2>
+      <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Your data</h2>
       <p className="text-sm text-[var(--text-muted)]">Take a copy of what Localty holds about you, or erase your account. Erasing removes your name, phone, email, addresses and saved items. Past orders stay, without anything that says who you are.</p>
       {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
       {closure && (

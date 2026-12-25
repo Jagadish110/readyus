@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The Android app, downloaded straight from the site while it is not on Google Play. Phones need the
+        // APK type to offer "Install"; a short cache lets a new build replace the old one within the hour.
+        source: "/download/:file*.apk",
+        headers: [
+          { key: "Content-Type", value: "application/vnd.android.package-archive" },
+          { key: "Content-Disposition", value: 'attachment; filename="localty.apk"' },
+          { key: "Cache-Control", value: "public, max-age=3600" },
+        ],
+      },
+      {
         // Browsers must always fetch the newest service worker, or an update could never reach anyone.
         source: "/sw.js",
         headers: [

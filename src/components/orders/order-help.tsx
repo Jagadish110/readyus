@@ -60,11 +60,11 @@ export function OrderHelp({ orderId, status, shopPhone, cancelReason, paidOnline
 
   return (
     <section className="animate-rise grid gap-4 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)]">
-      <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">Help with this order</h2>
+      <h2 className="font-display text-base font-bold tracking-[-0.01em]">Help with this order</h2>
 
       {isEnded(status) && cancelReason && (
         <p className="rounded-[16px] bg-[var(--tile)] px-4 py-3 text-sm">
-          <span className="block text-xs font-extrabold tracking-[0.14em] text-[var(--text-muted)] uppercase">Why it ended</span>
+          <span className="block text-xs font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">Why it ended</span>
           {cancelReason}
           {paidOnline && status !== 'delivery_failed' && failed && <span className="mt-1 block text-[var(--text-muted)]">Your online payment is refunded to the account you paid from.</span>}
           {paidOnline && status === 'delivery_failed' && <span className="mt-1 block text-[var(--text-muted)]">This was not refunded automatically. If that is wrong, report a problem below and we will look at it.</span>}

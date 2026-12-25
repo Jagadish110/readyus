@@ -24,17 +24,17 @@ export function OrderCta() {
 
         <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
           <div>
-            <h2 className="max-w-[18ch] font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1.05] font-extrabold tracking-[-0.045em]">
+            <h2 className="max-w-[18ch] font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.015em]">
               Hungry now? It is three steps from here.
             </h2>
 
             <ol className="mt-7 grid gap-5 sm:grid-cols-3">
               {STEPS.map((step, index) => (
                 <li key={step.title}>
-                  <span className="grid size-9 place-items-center rounded-full bg-leaf-100 font-display font-extrabold text-leaf-700">
+                  <span className="grid size-9 place-items-center rounded-full bg-leaf-100 font-display font-bold text-leaf-700">
                     {index + 1}
                   </span>
-                  <strong className="mt-3 block text-[0.98rem] font-extrabold">{step.title}</strong>
+                  <strong className="mt-3 block text-[0.98rem] font-bold">{step.title}</strong>
                   <span className="mt-1 block text-sm leading-relaxed text-[var(--text-muted)]">
                     {step.body}
                   </span>

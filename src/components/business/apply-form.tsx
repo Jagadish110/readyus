@@ -250,7 +250,7 @@ export function ApplyForm() {
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-[var(--leaf-soft)] text-3xl text-[var(--leaf-ink)] ring-1 ring-[var(--line)]">
           &#10003;
         </span>
-        <h2 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.035em]">Application sent</h2>
+        <h2 className="mt-5 font-display text-2xl font-bold tracking-[-0.015em]">Application sent</h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
           We review every shop before it goes live, and we will notify you the moment it is approved.
         </p>

@@ -67,7 +67,7 @@ async function ProductDetail({ id }: { id: string }) {
         <div className="grid content-start gap-4">
           <div className="flex items-start gap-2">
             <VegMark type={product.veg_type} />
-            <h1 className="font-display text-[clamp(1.7rem,4vw,2.4rem)] leading-tight font-extrabold tracking-[-0.04em]">
+            <h1 className="font-display text-[clamp(1.7rem,4vw,2.4rem)] leading-tight font-bold tracking-[-0.015em]">
               {product.name}
             </h1>
           </div>
@@ -100,7 +100,7 @@ async function ProductDetail({ id }: { id: string }) {
 
           {product.combo_items?.length ? (
             <div className="rounded-[18px] bg-[var(--tile)] p-4">
-              <p className="text-xs font-extrabold tracking-[0.08em] text-[var(--leaf-ink)] uppercase">In this combo</p>
+              <p className="text-xs font-bold tracking-[0.08em] text-[var(--leaf-ink)] uppercase">In this combo</p>
               <ul className="mt-2 grid gap-1.5">
                 {product.combo_items.map((item, index) => (
                   <li key={`${item.name}-${index}`} className="flex gap-2 font-semibold">
@@ -116,7 +116,7 @@ async function ProductDetail({ id }: { id: string }) {
             {product.variants?.length ? (
               <span className="pb-1 text-sm font-semibold text-[var(--text-muted)]">from</span>
             ) : null}
-            <span className="font-display text-[2rem] leading-none font-extrabold tracking-[-0.04em]">
+            <span className="font-display text-[2rem] leading-none font-bold tracking-[-0.015em]">
               {formatRupees(product.price)}
             </span>
             {!product.variants?.length && product.mrp && product.mrp > product.price && (

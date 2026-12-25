@@ -45,7 +45,7 @@ export default async function DashboardPage() {
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>Seller dashboard</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           {shop.shop_name}
         </h1>
       </div>
@@ -78,7 +78,7 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-3 gap-3">
         {stats.map((stat) => (
           <Card key={stat.label} className="p-4 text-center">
-            <p className="font-display text-2xl font-extrabold tracking-[-0.04em]">{stat.value}</p>
+            <p className="font-display text-2xl font-bold tracking-[-0.015em]">{stat.value}</p>
             <p className="mt-1 text-xs leading-tight font-semibold text-[var(--text-muted)]">{stat.label}</p>
           </Card>
         ))}
@@ -87,7 +87,7 @@ export default async function DashboardPage() {
       {(attention || (documents?.fssaiRequired && shop.status === 'pending')) && (
         <Card className="flex flex-wrap items-center justify-between gap-3 p-5 ring-1 ring-warning/35 sm:p-6">
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">
+            <h2 className="font-display text-lg font-bold tracking-[-0.015em]">
               {attention?.message ?? 'Add your FSSAI licence so we can approve your shop'}
             </h2>
             <p className="text-sm text-[var(--text-muted)]">Food shops need a valid FSSAI licence. It takes two minutes to upload.</p>
@@ -102,7 +102,7 @@ export default async function DashboardPage() {
       {shop.status === 'approved' && shop.prepaid_available && !acceptsOnline && (
         <Card className="flex flex-wrap items-center justify-between gap-3 p-5 ring-1 ring-warning/35 sm:p-6">
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">
+            <h2 className="font-display text-lg font-bold tracking-[-0.015em]">
               Add your UPI ID to get paid online
             </h2>
             <p className="text-sm text-[var(--text-muted)]">
@@ -127,7 +127,7 @@ export default async function DashboardPage() {
 
       <Card className="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6">
         <div>
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Your menu</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Your menu</h2>
           <p className="text-sm text-[var(--text-muted)]">New items go live for nearby customers as soon as you save them.</p>
         </div>
         <ButtonLink href="/business/products" variant="leaf-outline" size="sm">

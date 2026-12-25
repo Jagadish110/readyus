@@ -254,7 +254,7 @@ export function ProductForm({
       }}
     >
       <Card className="grid gap-4 p-5 sm:p-6">
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Photos</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Photos</h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {images.map((url) => (
             <li key={url} className="relative aspect-square overflow-hidden rounded-[18px] bg-[var(--tile)]">
@@ -298,7 +298,7 @@ export function ProductForm({
       </Card>
 
       <Card className="grid gap-4 p-5 sm:p-6">
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Details</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Details</h2>
 
         <div className="grid grid-cols-2 gap-1 rounded-full border border-[var(--line)] bg-[var(--tile)] p-1.5">
           {(['food', 'items'] as const).map((value) => (
@@ -389,7 +389,7 @@ export function ProductForm({
       <Card className="grid gap-4 p-5 sm:p-6">
         <div className="flex items-center justify-between gap-4">
           <span>
-            <span className="block font-display text-lg font-extrabold tracking-[-0.03em]">Combo</span>
+            <span className="block font-display text-lg font-bold tracking-[-0.015em]">Combo</span>
             <span className="block text-xs font-medium text-[var(--text-muted)]">
               One price for several products together, like a pizza with a Coke.
             </span>
@@ -399,7 +399,7 @@ export function ProductForm({
             aria-pressed={isCombo}
             onClick={() => toggleCombo(!isCombo)}
             className={cn(
-              'h-11 shrink-0 rounded-full px-5 text-sm font-extrabold tracking-wide ring-1 transition-colors active:scale-[0.97]',
+              'h-11 shrink-0 rounded-full px-5 text-sm font-bold tracking-wide ring-1 transition-colors active:scale-[0.97]',
               isCombo
                 ? 'bg-leaf-600 text-white ring-leaf-600'
                 : 'bg-[var(--surface)] text-[var(--leaf-ink)] ring-[var(--line)] hover:bg-[var(--leaf-soft)]'
@@ -412,7 +412,7 @@ export function ProductForm({
       </Card>
 
       <Card className="grid gap-4 p-5 sm:p-6">
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Price &amp; serving</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Price &amp; serving</h2>
         <div className="grid grid-cols-2 gap-3">
           {variants.length === 0 ? (
             <>

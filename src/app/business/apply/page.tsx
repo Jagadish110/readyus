@@ -49,7 +49,7 @@ export default async function ApplyPage() {
 
         <section className="animate-rise rounded-[30px] bg-[var(--surface)] p-6 shadow-xl ring-1 ring-[var(--line)] sm:p-7">
           <Eyebrow>Sell on Localty</Eyebrow>
-          <h1 className="mt-2 font-display text-[1.7rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+          <h1 className="mt-2 font-display text-[1.7rem] leading-[1.05] font-bold tracking-[-0.015em]">
             List your shop
           </h1>
           <p className="mt-1.5 mb-5 text-sm text-[var(--text-muted)]">
@@ -61,7 +61,7 @@ export default async function ApplyPage() {
               <p className="text-xs font-bold tracking-[0.14em] text-[var(--leaf-ink)] uppercase">
                 {existing.shop_name}
               </p>
-              <h2 className="mt-1.5 font-display text-lg font-extrabold tracking-[-0.03em]">
+              <h2 className="mt-1.5 font-display text-lg font-bold tracking-[-0.015em]">
                 {STATUS_COPY[existing.status].title}
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">

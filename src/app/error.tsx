@@ -23,7 +23,7 @@ export default function ErrorPage({
           <Wordmark />
         </Link>
         <p className="text-eyebrow uppercase text-[var(--leaf-ink)]">Something went wrong</p>
-        <h1 className="font-display text-[clamp(1.7rem,4vw,2.3rem)] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="font-display text-[clamp(1.7rem,4vw,2.3rem)] leading-[1.05] font-bold tracking-[-0.015em]">
           We hit a snag on our side
         </h1>
         <p className="max-w-[40ch] text-[var(--text-muted)]">

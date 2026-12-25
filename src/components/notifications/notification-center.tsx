@@ -158,7 +158,7 @@ export function NotificationCenter({ className }: { className?: string }) {
       >
         <BellIcon className="size-[19px]" />
         {unread > 0 && (
-          <span className="absolute -top-1 -right-1 grid min-w-[18px] place-items-center rounded-full border-2 border-[var(--surface)] bg-brand-500 px-1 text-[0.6rem] font-extrabold text-white">
+          <span className="absolute -top-1 -right-1 grid min-w-[18px] place-items-center rounded-full border-2 border-[var(--surface)] bg-brand-500 px-1 text-[0.6rem] font-bold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
@@ -174,7 +174,7 @@ export function NotificationCenter({ className }: { className?: string }) {
           }}
           className="animate-pop fixed inset-x-3 top-[84px] z-[60] grid gap-0.5 rounded-[20px] bg-[var(--surface)] px-4 py-3 text-left shadow-xl ring-1 ring-[var(--line)] sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-80"
         >
-          <span className="text-sm font-extrabold">{toast.title}</span>
+          <span className="text-sm font-bold">{toast.title}</span>
           {toast.body && <span className="text-sm text-[var(--text-muted)]">{toast.body}</span>}
         </button>
       )}
@@ -186,7 +186,7 @@ export function NotificationCenter({ className }: { className?: string }) {
           className="animate-pop fixed inset-x-3 top-[84px] z-[60] grid max-h-[calc(100dvh-110px)] grid-rows-[auto_auto_1fr] overflow-hidden rounded-[26px] bg-[var(--surface)] shadow-xl ring-1 ring-[var(--line)] sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-[24rem]"
         >
           <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
-            <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Notifications</h2>
+            <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Notifications</h2>
             {unread > 0 && (
               <button type="button" onClick={markAllRead} className="text-sm font-bold text-[var(--leaf-ink)] hover:underline">
                 Mark all read

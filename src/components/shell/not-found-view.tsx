@@ -32,7 +32,7 @@ export function NotFoundView({ withLogo = false }: { withLogo?: boolean }) {
 
       <div className="animate-rise [animation-delay:60ms]">
         <p className="text-eyebrow uppercase text-[var(--leaf-ink)]">Error 404</p>
-        <h1 className="mt-2 font-display text-[clamp(1.7rem,4vw,2.3rem)] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[clamp(1.7rem,4vw,2.3rem)] leading-[1.05] font-bold tracking-[-0.015em]">
           This page went out for chai
         </h1>
         <p className="mx-auto mt-3 max-w-[40ch] text-[var(--text-muted)]">

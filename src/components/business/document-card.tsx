@@ -74,7 +74,7 @@ export function DocumentCard({ kind, title, why, required, numberLabel, numberHi
     <Card className="grid gap-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">{title}</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">{title}</h2>
           <p className="text-xs font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">{required ? 'Required' : 'Optional'}</p>
         </div>
         {badge && <Badge tone={badge.tone}>{badge.label}</Badge>}

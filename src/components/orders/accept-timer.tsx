@@ -37,7 +37,7 @@ export function AcceptTimer({
     >
       <span
         className={cn(
-          'block font-display text-2xl leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap tabular-nums',
+          'block font-display text-2xl leading-none font-bold tracking-[-0.015em] whitespace-nowrap tabular-nums',
           urgent && 'text-danger'
         )}
       >

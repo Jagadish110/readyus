@@ -37,7 +37,7 @@ export function AddressBook() {
 
   return (
     <section className="animate-rise grid gap-3 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] sm:p-6">
-      <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Saved addresses</h2>
+      <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Saved addresses</h2>
       {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
       {addresses === null ? (
         <div className="skeleton h-16 rounded-[18px]" />

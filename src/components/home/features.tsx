@@ -23,7 +23,7 @@ export function Features() {
     <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <Reveal as="h2" className="max-w-[14ch] font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1.05] font-extrabold tracking-[-0.045em]">
+          <Reveal as="h2" className="max-w-[14ch] font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1.05] font-bold tracking-[-0.015em]">
             Key checks behind every shop you see
           </Reveal>
 

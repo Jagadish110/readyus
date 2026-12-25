@@ -191,7 +191,7 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
                 ) : (
                   <p className="text-sm font-bold text-[var(--leaf-ink)]">{shopName}</p>
                 )}
-                <h1 className="mt-1.5 font-display text-[clamp(1.5rem,4vw,2rem)] leading-[1.1] font-extrabold tracking-[-0.04em]">
+                <h1 className="mt-1.5 font-display text-[clamp(1.5rem,4vw,2rem)] leading-[1.1] font-bold tracking-[-0.015em]">
                   {hero.title}
                 </h1>
               </div>
@@ -200,7 +200,7 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
               )}
               {showEta && (
                 <p className="shrink-0 rounded-[18px] bg-[var(--surface)] px-4 py-2.5 text-center shadow-sm ring-1 ring-[var(--line)]">
-                  <span className="block font-display text-2xl leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap tabular-nums">
+                  <span className="block font-display text-2xl leading-none font-bold tracking-[-0.015em] whitespace-nowrap tabular-nums">
                     {left > 0 ? `${left} min` : 'Soon'}
                   </span>
                   <span className="mt-1 block text-xs font-semibold text-[var(--text-muted)]">by {formatClock(eta.at)}</span>
@@ -244,13 +244,13 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
                   // Only a shop that cannot take online payments yet is paid by hand.
                   <div>
                     <p className="text-sm text-[var(--text-muted)]">Pay exactly</p>
-                    <p className="font-display text-3xl font-extrabold tracking-[-0.04em] text-brand-600">
+                    <p className="font-display text-3xl font-bold tracking-[-0.015em] text-brand-600">
                       {formatPaise(order.required_online_paise)}
                     </p>
                     {upi ? (
                       <>
                         <p className="mt-2 text-sm">
-                          to UPI ID <span className="font-extrabold break-all">{upi}</span>
+                          to UPI ID <span className="font-bold break-all">{upi}</span>
                         </p>
                         {payUrl && (
                           <a
@@ -325,12 +325,12 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
         {code && status === 'out_for_delivery' && (
           <section className="animate-rise flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[26px] border-2 border-dashed border-leaf-300 bg-[var(--surface)] p-5">
             <div className="min-w-0 flex-1 basis-52">
-              <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">Delivery code</h2>
+              <h2 className="font-display text-base font-bold tracking-[-0.01em]">Delivery code</h2>
               <p className="mt-0.5 text-sm text-[var(--text-muted)]">Tell this to your rider when they arrive. Do not share it before.</p>
             </div>
             <p
               aria-label={`Delivery code ${code.split('').join(' ')}`}
-              className="font-display text-3xl font-extrabold tracking-[0.2em] tabular-nums"
+              className="font-display text-3xl font-bold tracking-[0.2em] tabular-nums"
             >
               {code}
             </p>
@@ -341,7 +341,7 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
         {map && status === 'out_for_delivery' && (
           <section className="animate-rise grid gap-3 rounded-[26px] bg-[var(--surface)] p-4 shadow-sm ring-1 ring-[var(--line)]">
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">On the map</h2>
+              <h2 className="font-display text-lg font-bold tracking-[-0.015em]">On the map</h2>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)]">
                 <span
                   aria-hidden
@@ -385,7 +385,7 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
         {/* The times behind the progress bar, for anyone who wants them. */}
         {!ended && (
           <details className="group animate-rise rounded-[26px] bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)]">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 font-display text-base font-extrabold tracking-[-0.025em] [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 font-display text-base font-bold tracking-[-0.01em] [&::-webkit-details-marker]:hidden">
               Order timeline
               <span aria-hidden className="text-xl leading-none text-[var(--text-muted)] transition-transform group-open:rotate-90">
                 &rsaquo;
@@ -410,7 +410,7 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
                     <span
                       aria-hidden
                       className={cn(
-                        'relative z-10 mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs font-extrabold',
+                        'relative z-10 mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold',
                         done && 'bg-leaf-600 text-white',
                         current && 'bg-[var(--leaf-soft)] text-[var(--leaf-ink)] ring-2 ring-leaf-500',
                         !done && !current && 'bg-[var(--tile)] text-ink-400 ring-1 ring-[var(--line)]'
@@ -444,7 +444,7 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
 
       <aside className="grid gap-5 lg:mt-12">
         <section className="animate-rise rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] [animation-delay:60ms]">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Your items</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Your items</h2>
           <ul className="mt-3 grid gap-2 text-sm">
             {items.map((item) => (
               <li key={item.id} className="flex justify-between gap-3">
@@ -476,13 +476,13 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
               <dt className="font-bold">
                 {order.payment_mode === 'normal_cod' ? 'Pay on delivery' : 'Total'}
               </dt>
-              <dd className="font-display text-lg font-extrabold tabular-nums text-brand-600">
+              <dd className="font-display text-lg font-bold tabular-nums text-brand-600">
                 {formatPaise(order.total_paise)}
               </dd>
             </div>
           </dl>
           <div className="mt-4 border-t border-[var(--line)] pt-3 text-sm">
-            <p className="text-xs font-extrabold tracking-[0.14em] text-[var(--text-muted)] uppercase">Delivering to</p>
+            <p className="text-xs font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">Delivering to</p>
             <p className="mt-1 font-semibold">
               {address.label}
               {address.recipient && <span className="font-medium text-[var(--text-muted)]"> &middot; {address.recipient}</span>}
@@ -591,7 +591,7 @@ function ProgressSteps({ step, delivered }: { step: number; delivered: boolean }
               <span
                 className={cn(
                   'mt-1.5 hidden truncate text-xs leading-tight font-semibold sm:block',
-                  current ? 'font-extrabold text-[var(--leaf-ink)]' : 'text-[var(--text-muted)]'
+                  current ? 'font-bold text-[var(--leaf-ink)]' : 'text-[var(--text-muted)]'
                 )}
               >
                 {entry.label === 'Order placed' ? 'Placed' : entry.label}
@@ -602,7 +602,7 @@ function ProgressSteps({ step, delivered }: { step: number; delivered: boolean }
       </ol>
       {/* Six labels do not fit a phone, so there it names only the stage the order is at. */}
       <p className="mt-2 text-xs font-semibold text-[var(--text-muted)] sm:hidden">
-        <span className="font-extrabold text-[var(--leaf-ink)]">{delivered ? 'Delivered' : TIMELINE[step].label}</span>
+        <span className="font-bold text-[var(--leaf-ink)]">{delivered ? 'Delivered' : TIMELINE[step].label}</span>
         {!delivered && ` · Step ${step + 1} of ${TIMELINE.length}`}
       </p>
     </div>

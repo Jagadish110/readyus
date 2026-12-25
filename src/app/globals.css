@@ -52,28 +52,28 @@
   --color-info-soft: #eef0fe;
 
   /* ---- Typography ---- */
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --text-display-xl: 4.25rem;
-  --text-display-xl--line-height: 0.9;
-  --text-display-xl--letter-spacing: -0.045em;
-  --text-display-xl--font-weight: 800;
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.015em;
+  --text-display-xl--font-weight: 700;
 
   --text-display: 2.75rem;
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.038em;
-  --text-display--font-weight: 800;
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.015em;
+  --text-display--font-weight: 700;
 
   --text-title: 1.6rem;
   --text-title--line-height: 1.12;
-  --text-title--letter-spacing: -0.035em;
-  --text-title--font-weight: 800;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 700;
 
   --text-eyebrow: 0.68rem;
   --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.18em;
-  --text-eyebrow--font-weight: 800;
+  --text-eyebrow--letter-spacing: 0.06em;
+  --text-eyebrow--font-weight: 700;
 
   /* ---- Radii ---- */
   --radius-sm: 10px;
@@ -162,12 +162,12 @@
   :root {
     --surface: var(--color-white);
     --surface-subtle: var(--color-ink-50);
-    --page: #fbf8f6;
+    --page: #f5f5f6;
     /* Landing surfaces: the paper behind sections, the tile artwork sits on,
        and the soft green wash. Each is redefined for dark below. */
-    --paper: var(--color-cream-50);
-    --tile: var(--color-cream-100);
-    --tile-soft: var(--color-cream-50);
+    --paper: var(--color-white);
+    --tile: #f1f1f3;
+    --tile-soft: #f7f7f8;
     --leaf-soft: var(--color-leaf-50);
     /* Leaf used as type (eyebrows, links, labels). The 700 is unreadable on
        the dark surface, so it lightens there rather than darkening. */
@@ -218,8 +218,8 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
-    line-height: 1.08;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
   }
 
   ::selection {
@@ -350,21 +350,10 @@
 }
 
 @layer components {
-  /* Scroll reveal. Only armed once the inline script in the root layout marks
-     the document as scripted, so a visitor without JS still sees everything.
-     The element starts shifted and un-painted; the observer in <Reveal> adds
-     .is-in once it enters the viewport. */
+  /* Sections used to fade in on scroll; the classic look shows them straight away. <Reveal> still adds the
+     classes, so they stay as plain hooks with no effect. */
   .js .reveal {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
-    transition:
-      opacity 0.72s var(--ease-smooth) var(--reveal-delay, 0ms),
-      transform 0.72s var(--ease-smooth) var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
-  }
-  .js .reveal.is-in {
     opacity: 1;
-    transform: none;
   }
 
   /* Photo tile: clips its art so hover can scale it without moving the frame. */
@@ -382,11 +371,9 @@
   }
 
   /* The warm paper the landing sections sit on. */
+  /* Plain white behind the landing sections: no washes or glows. */
   .paper {
-    background:
-      radial-gradient(ellipse 60% 50% at 88% 0%, rgb(255 176 32 / 0.10) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 4% 18%, rgb(47 127 82 / 0.07) 0%, transparent 62%),
-      var(--paper);
+    background: var(--paper);
   }
 }
 
@@ -496,4 +483,22 @@
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+/* Homepage hero: content rises in one after another; two soft glows drift behind it. */
+@keyframes hero-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.12); }
+}
+.hero-up {
+  animation: hero-up 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-blob { animation: hero-drift 14s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-up, .hero-blob { animation: none; }
 }

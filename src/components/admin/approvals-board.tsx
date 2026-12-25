@@ -203,7 +203,7 @@ export function ApprovalsBoard({
 
       {list.length === 0 && (
         <Card className="animate-rise p-8 text-center [animation-delay:100ms]">
-          <p className="font-display text-lg font-extrabold tracking-[-0.03em]">Nothing is waiting</p>
+          <p className="font-display text-lg font-bold tracking-[-0.015em]">Nothing is waiting</p>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             New {tab === 'shops' ? 'shop applications' : tab === 'products' ? 'products' : 'licence renewals and late documents from live shops'} will show up here.
           </p>
@@ -219,7 +219,7 @@ export function ApprovalsBoard({
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 className="font-display text-lg font-extrabold tracking-[-0.03em] break-words">{shop.shop_name}</h2>
+                <h2 className="font-display text-lg font-bold tracking-[-0.015em] break-words">{shop.shop_name}</h2>
                 <p className="text-sm text-[var(--text-muted)]">Applied {when(shop.created_at)}</p>
               </div>
               <Badge tone="leaf-soft">{shop.listing_mode === 'food' ? 'Food' : 'Items'}</Badge>
@@ -267,7 +267,7 @@ export function ApprovalsBoard({
           <Card key={item.seller_id} className="animate-rise p-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 className="font-display text-lg font-extrabold tracking-[-0.03em] break-words">{item.shop_name}</h2>
+                <h2 className="font-display text-lg font-bold tracking-[-0.015em] break-words">{item.shop_name}</h2>
                 <p className="text-sm text-[var(--text-muted)]">
                   Waiting since {when(item.waiting_since)} · {item.kinds.map((kind) => kind.toUpperCase()).join(', ')}
                 </p>
@@ -287,12 +287,12 @@ export function ApprovalsBoard({
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 className="font-display text-lg font-extrabold tracking-[-0.03em] break-words">{item.name}</h2>
+                <h2 className="font-display text-lg font-bold tracking-[-0.015em] break-words">{item.name}</h2>
                 <p className="text-sm text-[var(--text-muted)]">
                   {item.sellers?.shop_name ?? 'Unknown shop'} · added {when(item.created_at)}
                 </p>
               </div>
-              <span className="font-display text-lg font-extrabold text-brand-600">
+              <span className="font-display text-lg font-bold text-brand-600">
                 ₹{Number(item.price).toLocaleString('en-IN')}
                 {item.unit && <span className="text-sm font-semibold text-[var(--text-muted)]"> / {item.unit}</span>}
               </span>

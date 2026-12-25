@@ -60,7 +60,7 @@ export function AccountLink() {
     <Link
       href="/account"
       aria-label="Your account"
-      className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-leaf-600 text-sm font-extrabold text-white shadow-[0_6px_16px_rgb(36_101_64/0.3)] transition-transform hover:-translate-y-0.5"
+      className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-leaf-600 text-sm font-bold text-white shadow-[0_6px_16px_rgb(36_101_64/0.3)] transition-transform hover:-translate-y-0.5"
     >
       {who.avatar ? (
         // eslint-disable-next-line @next/next/no-img-element

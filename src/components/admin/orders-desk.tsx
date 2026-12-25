@@ -94,7 +94,7 @@ export function OrdersDesk() {
             className="flex w-full flex-wrap items-center justify-between gap-2 text-left"
           >
             <span className="grid gap-0.5">
-              <span className="font-display text-base font-extrabold tracking-[-0.02em]">{order.order_code}</span>
+              <span className="font-display text-base font-bold tracking-[-0.01em]">{order.order_code}</span>
               <span className="text-sm text-[var(--text-muted)]">
                 {order.shop_name} · {order.customer_name ?? 'Customer'} · {when(order.created_at)}
               </span>

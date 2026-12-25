@@ -23,7 +23,7 @@ export function MenuBoard() {
     <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
       <Reveal className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1.04] font-extrabold tracking-[-0.045em]">
+          <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-[1.04] font-bold tracking-[-0.015em]">
             Top categories
           </h2>
           <p className="mt-2 text-[var(--text-muted)]">
@@ -35,7 +35,7 @@ export function MenuBoard() {
         </Link>
       </Reveal>
 
-      <Reveal delay={60} className="no-scrollbar mt-6 flex gap-2.5 overflow-x-auto pb-1">
+      <Reveal delay={60} className="no-scrollbar mt-6 flex items-center gap-2.5 overflow-x-auto py-1">
         {FILTERS.map((key) => {
           const selected = key === active;
           return (
@@ -45,10 +45,10 @@ export function MenuBoard() {
               onClick={() => setActive(key)}
               aria-pressed={selected}
               className={cn(
-                'shrink-0 rounded-full border px-5 py-2.5 text-[0.92rem] font-bold transition-[transform,background-color,border-color,color,box-shadow] duration-200 active:scale-[0.96]',
+                'inline-flex h-11 shrink-0 items-center rounded-full border px-5 text-[0.92rem] font-semibold transition-colors duration-200',
                 selected
-                  ? 'border-leaf-600 bg-leaf-600 text-white shadow-[0_10px_24px_rgb(36_101_64/0.3)]'
-                  : 'border-[var(--line)] bg-[var(--surface)] text-[var(--text-muted)] hover:-translate-y-0.5 hover:border-leaf-400 hover:text-[var(--leaf-ink)]'
+                  ? 'border-brand-500 bg-brand-500 text-white'
+                  : 'border-[var(--line)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-brand-400 hover:text-brand-600'
               )}
             >
               {key === 'all' ? 'All' : FIXTURE_CATEGORY_LABELS[key]}
@@ -57,7 +57,7 @@ export function MenuBoard() {
         })}
       </Reveal>
 
-      <h3 className="mt-12 font-display text-[clamp(1.5rem,3vw,2.2rem)] font-extrabold tracking-[-0.045em]">
+      <h3 className="mt-12 font-display text-[clamp(1.5rem,3vw,2.2rem)] font-bold tracking-[-0.015em]">
         On the menu today
       </h3>
 
@@ -78,18 +78,18 @@ export function MenuBoard() {
                 />
 
                 {off !== null && (
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-brand-500 px-2.5 py-1 text-[0.7rem] font-extrabold tracking-wide text-white">
+                  <span className="absolute top-3.5 left-3.5 rounded-full bg-brand-500 px-2.5 py-1 text-[0.7rem] font-bold tracking-wide text-white">
                     {off}% OFF
                   </span>
                 )}
-                <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-full bg-[var(--surface)]/95 px-2.5 py-1 text-[0.74rem] font-extrabold shadow-sm">
+                <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-full bg-[var(--surface)]/95 px-2.5 py-1 text-[0.74rem] font-bold shadow-sm">
                   <StarIcon className="size-3.5 text-saffron-500" />
                   {item.rating.toFixed(1)}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-3.5 sm:p-4.5">
-                <strong className="font-display text-[1.02rem] leading-tight font-extrabold tracking-[-0.025em]">
+                <strong className="font-display text-[1.02rem] leading-tight font-bold tracking-[-0.01em]">
                   {item.name}
                 </strong>
                 <p className="mt-1.5 hidden text-sm leading-relaxed text-[var(--text-muted)] sm:line-clamp-2">
@@ -102,7 +102,7 @@ export function MenuBoard() {
                       Price
                     </span>
                     <span className="flex items-baseline gap-1.5">
-                      <span className="font-display text-lg font-extrabold text-brand-600">
+                      <span className="font-display text-lg font-bold text-brand-600">
                         {formatRupees(item.price)}
                       </span>
                       {item.mrp && item.mrp > item.price && (

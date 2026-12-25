@@ -60,7 +60,7 @@ export function PayNow({
       )}
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 text-sm">
-          <span className="font-extrabold tabular-nums">{formatPaise(totalPaise)}</span>
+          <span className="font-bold tabular-nums">{formatPaise(totalPaise)}</span>
           <span className="text-[var(--text-muted)]"> &middot; {placedAt}</span>
         </p>
         <Button size="sm" className="shrink-0 px-6" onClick={pay} loading={busy} disabled={left === 0}>

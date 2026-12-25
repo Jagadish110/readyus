@@ -72,7 +72,7 @@ export function ShopLocation({ shop }: { shop: ShopRow }) {
   return (
     <Card className="grid gap-5 p-5 sm:p-6">
       <div>
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Shop location</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Shop location</h2>
         <p className="text-sm text-[var(--text-muted)]">
           Customers within your delivery radius of this pin can see you. Stand at your shop to set it exactly.
         </p>

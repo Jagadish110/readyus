@@ -26,7 +26,7 @@ export default async function OrdersPage() {
   return (
     <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6">
       {orders.some((order) => isActive(order.status)) && <AutoRefresh />}
-      <h1 className="animate-rise font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-extrabold tracking-[-0.04em]">
+      <h1 className="animate-rise font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-bold tracking-[-0.015em]">
         Your orders
       </h1>
 
@@ -35,7 +35,7 @@ export default async function OrdersPage() {
           <span aria-hidden className="relative mx-auto block size-28 overflow-hidden rounded-full bg-[var(--tile)]">
             <Dish name="kirana" sizes="112px" />
           </span>
-          <h2 className="mt-4 font-display text-xl font-extrabold tracking-[-0.03em]">No orders yet</h2>
+          <h2 className="mt-4 font-display text-xl font-bold tracking-[-0.015em]">No orders yet</h2>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             When you order, you can follow it here minute by minute.
           </p>

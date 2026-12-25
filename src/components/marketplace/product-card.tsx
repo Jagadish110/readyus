@@ -40,7 +40,7 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
   // "Pizza Mania + Coke" for a combo, empty otherwise.
   const combo = comboSummary(product.combo_items);
   const comboTag = combo && (
-    <span className="rounded-full bg-leaf-600/12 px-2 py-0.5 text-[0.68rem] font-extrabold tracking-wide text-[var(--leaf-ink)]">
+    <span className="rounded-full bg-leaf-600/12 px-2 py-0.5 text-[0.68rem] font-bold tracking-wide text-[var(--leaf-ink)]">
       COMBO
     </span>
   );
@@ -55,7 +55,7 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
   const price = (
     <span className="flex flex-wrap items-baseline gap-x-1.5">
       {sized && <span className="text-xs font-semibold text-[var(--text-muted)]">from</span>}
-      <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-brand-600">{formatRupees(product.price)}</span>
+      <span className="font-display text-lg font-bold tracking-[-0.015em] text-brand-600">{formatRupees(product.price)}</span>
       {!sized && product.mrp && product.mrp > product.price && (
         <span className="text-xs font-semibold text-ink-400 line-through">{formatRupees(product.mrp)}</span>
       )}
@@ -78,7 +78,7 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
       <article className={cn('group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)] transition-[transform,box-shadow] hover:-translate-y-1 hover:ring-brand-500', (soldOut || product.business_open === false) && 'opacity-65')}>
         <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="tile relative block aspect-[4/3] w-full bg-[var(--tile)]">
           {photo('(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 270px')}
-          {off !== null && <span className="absolute top-2.5 left-2.5 rounded-full bg-brand-500 px-2.5 py-1 text-[0.68rem] font-extrabold text-white">{off}% OFF</span>}
+          {off !== null && <span className="absolute top-2.5 left-2.5 rounded-full bg-brand-500 px-2.5 py-1 text-[0.68rem] font-bold text-white">{off}% OFF</span>}
           {(soldOut || product.business_open === false) && (
             <span className="absolute bottom-2.5 left-2.5 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-bold text-white">{soldOut ? 'Sold out' : 'Closed'}</span>
           )}
@@ -125,13 +125,13 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
             <VegMark type={product.veg_type} />
             {comboTag}
             {off !== null && (
-              <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[0.68rem] font-extrabold tracking-wide text-brand-600">
+              <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[0.68rem] font-bold tracking-wide text-brand-600">
                 {off}% OFF
               </span>
             )}
           </div>
           <Link href={`/product/${product.id}`} transitionTypes={FORWARD}>
-            <h3 className="line-clamp-2 font-display text-[1.02rem] leading-snug font-extrabold tracking-[-0.02em]">
+            <h3 className="line-clamp-2 font-display text-[1.02rem] leading-snug font-bold tracking-[-0.01em]">
               {product.name}
             </h3>
           </Link>
@@ -186,11 +186,11 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
           {photo('(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 23vw')}
 
           {off !== null && (
-            <span className="absolute top-3 left-3 rounded-full bg-brand-500 px-2.5 py-1 text-[0.7rem] font-extrabold tracking-wide text-white">
+            <span className="absolute top-3 left-3 rounded-full bg-brand-500 px-2.5 py-1 text-[0.7rem] font-bold tracking-wide text-white">
               {off}% OFF
             </span>
           )}
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[0.74rem] font-extrabold text-ink-900 shadow-sm">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[0.74rem] font-bold text-ink-900 shadow-sm">
             <StarIcon className="size-3.5 text-saffron-500" />
             {product.rating > 0 ? product.rating.toFixed(1) : 'New'}
           </span>
@@ -211,7 +211,7 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
         <div className="flex items-start gap-1.5">
           <VegMark type={product.veg_type} />
           <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="min-w-0 flex-1">
-            <h3 className="line-clamp-2 font-display text-[1rem] leading-tight font-extrabold tracking-[-0.025em]">
+            <h3 className="line-clamp-2 font-display text-[1rem] leading-tight font-bold tracking-[-0.01em]">
               {product.name}
             </h3>
           </Link>
@@ -268,7 +268,7 @@ function SizedCartControl({ product, full }: { product: NearbyProduct; full?: bo
         disabled={soldOut || closed}
         onClick={() => setOpen(true)}
         className={cn(
-          'h-11 min-w-[5.5rem] shrink-0 rounded-full px-5 text-sm font-extrabold tracking-wide transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-spring)] active:scale-95 disabled:pointer-events-none disabled:bg-ink-400 disabled:text-white disabled:shadow-none',
+          'h-11 min-w-[5.5rem] shrink-0 rounded-full px-5 text-sm font-bold tracking-wide transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-spring)] active:scale-95 disabled:pointer-events-none disabled:bg-ink-400 disabled:text-white disabled:shadow-none',
           quantity > 0
             ? 'bg-[var(--surface)] text-brand-600 ring-2 ring-brand-500'
             : 'bg-brand-500 text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] hover:-translate-y-0.5 hover:bg-brand-600',
@@ -312,7 +312,7 @@ function SingleCartControl({ product, full }: { product: NearbyProduct; full?: b
           })
         }
         className={cn(
-          'h-11 min-w-[5.5rem] shrink-0 rounded-full bg-brand-500 px-5 text-sm font-extrabold tracking-wide text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:bg-brand-600 active:scale-95 disabled:pointer-events-none disabled:bg-ink-400 disabled:shadow-none',
+          'h-11 min-w-[5.5rem] shrink-0 rounded-full bg-brand-500 px-5 text-sm font-bold tracking-wide text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:bg-brand-600 active:scale-95 disabled:pointer-events-none disabled:bg-ink-400 disabled:shadow-none',
           swapped.count > 0 && 'animate-pop',
           full && 'w-full shadow-none'
         )}
@@ -338,7 +338,7 @@ function SingleCartControl({ product, full }: { product: NearbyProduct; full?: b
       >
         <MinusIcon className="size-4" />
       </button>
-      <span className="min-w-5 overflow-hidden text-center text-sm font-extrabold tabular-nums" aria-live="polite">
+      <span className="min-w-5 overflow-hidden text-center text-sm font-bold tabular-nums" aria-live="polite">
         <RollingNumber value={quantity} />
       </span>
       <button

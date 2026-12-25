@@ -88,7 +88,7 @@ export function Stepper({
         <MinusIcon className="size-4" />
       </button>
       <span
-        className={cn('min-w-7 overflow-hidden text-center font-extrabold tabular-nums', size === 'sm' ? 'text-sm' : 'font-display text-lg')}
+        className={cn('min-w-7 overflow-hidden text-center font-bold tabular-nums', size === 'sm' ? 'text-sm' : 'font-display text-lg')}
         aria-live="polite"
       >
         <RollingNumber value={quantity} />
@@ -155,7 +155,7 @@ export function ProductActionBar({ product, variant, extras }: { product: Nearby
         {quantity === 0 ? (
           <>
             <span className="grid min-w-0 leading-tight">
-              <span className="font-display text-xl font-extrabold tracking-[-0.03em]">{formatRupees(unitPrice)}</span>
+              <span className="font-display text-xl font-bold tracking-[-0.015em]">{formatRupees(unitPrice)}</span>
               <span className="truncate text-xs text-[var(--text-muted)]">{variant ? variant.label : product.unit}</span>
             </span>
             <button
@@ -163,7 +163,7 @@ export function ProductActionBar({ product, variant, extras }: { product: Nearby
               onClick={addFirst}
               disabled={closed}
               className={cn(
-                'ml-auto h-12 flex-1 rounded-full bg-brand-500 px-6 text-base font-extrabold text-white shadow-ember transition-transform active:scale-[0.97] disabled:bg-ink-400 disabled:shadow-none',
+                'ml-auto h-12 flex-1 rounded-full bg-brand-500 px-6 text-base font-bold text-white shadow-ember transition-transform active:scale-[0.97] disabled:bg-ink-400 disabled:shadow-none',
                 swapped.count > 0 && 'animate-pop'
               )}
             >
@@ -184,7 +184,7 @@ export function ProductActionBar({ product, variant, extras }: { product: Nearby
               <RollingNumber value={subtotal} className="text-sm font-bold tabular-nums">
                 {formatRupees(subtotal)}
               </RollingNumber>
-              <span className="text-sm font-extrabold">View cart →</span>
+              <span className="text-sm font-bold">View cart →</span>
             </Link>
           </>
         )}
@@ -230,7 +230,7 @@ export function ProductBuy({ product }: { product: NearbyProduct }) {
                     active ? 'border-brand-500 bg-brand-500/10' : 'border-[var(--line)] bg-[var(--surface)] hover:border-brand-300'
                   )}
                 >
-                  <span className="text-sm font-extrabold">{size.label}</span>
+                  <span className="text-sm font-bold">{size.label}</span>
                   <span className="text-xs font-bold text-[var(--text-muted)]">
                     {formatRupees(Number(size.price))}
                     {added > 0 && <span className="text-brand-600"> · {added} in cart</span>}
@@ -290,7 +290,7 @@ export function ExtrasPicker({
                 />
                 <span className="text-sm font-bold">{extra.label}</span>
               </span>
-              <span className="shrink-0 text-sm font-extrabold text-[var(--text-muted)] tabular-nums">
+              <span className="shrink-0 text-sm font-bold text-[var(--text-muted)] tabular-nums">
                 +{formatRupees(extraPrice(extra, size))}
               </span>
             </label>

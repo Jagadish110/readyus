@@ -73,7 +73,7 @@ export function AppHeader() {
               <PinIcon className="size-[18px]" />
             </span>
             <span className="grid min-w-0">
-              <span className="flex items-center gap-1 text-[0.62rem] font-extrabold tracking-[0.1em] whitespace-nowrap text-[var(--leaf-ink)] uppercase">
+              <span className="flex items-center gap-1 text-[0.62rem] font-bold tracking-[0.1em] whitespace-nowrap text-[var(--leaf-ink)] uppercase">
                 Delivering to
                 {/* On a phone the radius rides on this line, so the place name below gets the full width. */}
                 {location && (
@@ -97,7 +97,7 @@ export function AppHeader() {
 
           {radiusOpen && location && (
             <div className="animate-pop absolute top-full left-0 z-50 mt-2 w-60 rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-2 shadow-xl">
-              <p className="px-3 pt-1 pb-2 text-[0.68rem] font-extrabold tracking-[0.14em] text-ink-400 uppercase">
+              <p className="px-3 pt-1 pb-2 text-[0.68rem] font-bold tracking-[0.14em] text-ink-400 uppercase">
                 Show shops within
               </p>
               {RADIUS_OPTIONS.map((option) => (
@@ -157,7 +157,7 @@ export function AppHeader() {
             <span
               key={cartPulse.count}
               className={cn(
-                'absolute -top-1 -right-1 grid min-w-[18px] place-items-center rounded-full border-2 border-[var(--surface)] bg-brand-500 px-1 text-[0.6rem] font-extrabold text-white',
+                'absolute -top-1 -right-1 grid min-w-[18px] place-items-center rounded-full border-2 border-[var(--surface)] bg-brand-500 px-1 text-[0.6rem] font-bold text-white',
                 cartPulse.count > 0 && cartPulse.up && 'animate-bump'
               )}
             >

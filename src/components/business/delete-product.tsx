@@ -27,7 +27,7 @@ export function DeleteProduct({ productId, name }: { productId: string; name: st
   return (
     <section className="grid gap-3 rounded-[22px] p-4 ring-1 ring-danger/30 sm:p-5">
       <div>
-        <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">Remove from your menu</h2>
+        <h2 className="font-display text-base font-bold tracking-[-0.01em]">Remove from your menu</h2>
         <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
           Deletes this product for good. Past orders keep their record. Only out for today? Switch it to sold out on
           your menu instead.

@@ -31,12 +31,12 @@ export function ShopCard({ shop }: { shop: NearbySeller }) {
         />
         <span aria-hidden className="absolute inset-0 bg-linear-to-t from-ink-900/80 via-ink-900/10 to-transparent" />
 
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[0.74rem] font-extrabold text-ink-900 shadow-sm">
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[0.74rem] font-bold text-ink-900 shadow-sm">
           <StarIcon className="size-3.5 text-saffron-500" />
           {shop.rating > 0 ? shop.rating.toFixed(1) : 'New'}
         </span>
         {shop.business_open ? (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-extrabold text-ink-900 shadow-sm">
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-bold text-ink-900 shadow-sm">
             <span aria-hidden className="size-2 animate-pulse rounded-full bg-success" />
             Open now
           </span>
@@ -47,7 +47,7 @@ export function ShopCard({ shop }: { shop: NearbySeller }) {
         )}
 
         <span className="absolute inset-x-4 bottom-3 block">
-          <strong className="block truncate font-display text-[1.25rem] leading-tight font-extrabold tracking-[-0.03em] text-white">
+          <strong className="block truncate font-display text-[1.25rem] leading-tight font-bold tracking-[-0.015em] text-white">
             {shop.shop_name}
           </strong>
           <span className="block truncate text-[0.72rem] font-bold tracking-[0.12em] text-white/85 uppercase">
@@ -68,7 +68,7 @@ export function ShopCard({ shop }: { shop: NearbySeller }) {
         {Number(shop.min_order_amount) > 0 && <span>Min {formatRupees(Number(shop.min_order_amount))}</span>}
         <span
           className={cn(
-            'rounded-full px-2.5 py-1 text-[0.68rem] font-extrabold ring-1 ring-[var(--line)]',
+            'rounded-full px-2.5 py-1 text-[0.68rem] font-bold ring-1 ring-[var(--line)]',
             Number(shop.delivery_fee) > 0 ? 'bg-[var(--tile)] text-[var(--text)]' : 'bg-[var(--leaf-soft)] text-[var(--leaf-ink)]'
           )}
         >

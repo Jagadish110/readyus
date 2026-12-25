@@ -124,7 +124,7 @@ export function DeliverySettings({ shop, onlineReady }: { shop: ShopRow; onlineR
   return (
     <Card className="grid gap-5 p-5 sm:p-6">
       <div>
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Delivery and payments</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Delivery and payments</h2>
         <p className="text-sm text-[var(--text-muted)]">Customers see these on your shop page and at checkout.</p>
       </div>
 

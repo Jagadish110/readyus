@@ -59,7 +59,7 @@ export default async function AccountPage() {
     <div className="mx-auto grid max-w-2xl gap-6">
       <div className="animate-rise">
         <Eyebrow>Your account</Eyebrow>
-        <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-extrabold tracking-[-0.04em]">
+        <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-bold tracking-[-0.015em]">
           {name ? 'Hi, ' + name.split(' ')[0] : 'Welcome'}
         </h1>
       </div>
@@ -72,13 +72,13 @@ export default async function AccountPage() {
           ) : (
             <span
               aria-hidden
-              className="grid size-16 shrink-0 place-items-center rounded-full bg-leaf-600 font-display text-xl font-extrabold text-white"
+              className="grid size-16 shrink-0 place-items-center rounded-full bg-leaf-600 font-display text-xl font-bold text-white"
             >
               {initials(name, email || phone || 'U')}
             </span>
           )}
           <div className="min-w-0">
-            <p className="truncate font-display text-lg font-extrabold tracking-[-0.03em]">
+            <p className="truncate font-display text-lg font-bold tracking-[-0.015em]">
               {name || 'No name yet'}
             </p>
             {since && <p className="text-sm text-[var(--text-muted)]">Member since {since}</p>}

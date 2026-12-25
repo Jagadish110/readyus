@@ -42,7 +42,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>Menu</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           Edit product
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-2">

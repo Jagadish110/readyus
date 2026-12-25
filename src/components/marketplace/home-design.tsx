@@ -40,18 +40,20 @@ export function SearchAndMode({ mode }: { mode: Mode }) {
 
 // ---------------------------------------------------------------- banner carousel
 
-type Slide = { tag: string; title: string; highlight: string; body: string; cta: string; image: string };
+// Each banner names a real, popular dish or grocery and shows a real photograph of it (public/food/CREDITS.md).
+// `photos` makes a three-photo strip instead of one large photo.
+type Slide = { tag: string; title: string; body: string; cta: string; image: string; photos?: string[] };
 
 const SLIDES: Record<Mode, Slide[]> = {
   food: [
-    { tag: 'Craving something?', title: 'Delicious food', highlight: 'near you!', body: 'Explore top restaurants & order your favourite dishes', cta: 'Explore restaurants', image: sample('biryani-chicken') },
-    { tag: 'Zero commission', title: 'Counter prices,', highlight: 'no mark-up', body: 'No platform fee. Pay what the shop charges.', cta: 'See restaurants', image: sample('dosa') },
-    { tag: 'Cash or online', title: 'Order now,', highlight: 'pay your way', body: 'Cash on delivery, or pay online where the shop offers it.', cta: 'Explore restaurants', image: sample('kebab') }
+    { tag: 'Popular dish', title: 'Hyderabadi Biryani', body: 'Dum biryani from kitchens a few km from you.', cta: 'Order biryani', image: '/food/biryani.jpg' },
+    { tag: 'South Indian', title: 'Masala Dosa', body: 'Crisp dosa with chutney and sambar, morning to night.', cta: 'Order dosa', image: '/food/dosa.jpg' },
+    { tag: 'From the grill', title: 'Seekh Kebab', body: 'Charcoal-grilled kebabs, packed hot for the ride.', cta: 'Order kebabs', image: '/food/kebab.jpg' }
   ],
   items: [
-    { tag: 'Daily essentials', title: 'Groceries from', highlight: 'your kirana', body: 'Milk, rice, dal and more from shops nearby', cta: 'Explore stores', image: sample('kirana') },
-    { tag: 'Zero commission', title: 'Shop prices,', highlight: 'no mark-up', body: 'No platform fee on your order.', cta: 'See stores', image: sample('rice') },
-    { tag: 'From next door', title: 'Fresh from', highlight: 'your street', body: 'Vegetables, dairy and staples from shops in range.', cta: 'Explore stores', image: sample('tomatoes') }
+    { tag: 'Kirana', title: 'Daily groceries', body: 'Rice, dal, atta and oil from the kirana down the road.', cta: 'Shop groceries', image: '/food/kirana.jpg' },
+    { tag: 'Fresh today', title: 'Fresh vegetables', body: 'Onions, tomatoes and greens from shops near you.', cta: 'Shop vegetables', image: '/food/veg.jpg' },
+    { tag: 'Staples', title: 'Rice, dal & oil', body: 'Monthly staples at the shop’s own price, no mark-up.', cta: 'Shop staples', image: sample('rice'), photos: [sample('rice'), sample('dal'), sample('oil')] }
   ]
 };
 
@@ -89,28 +91,32 @@ export function HeroCarousel({ mode, targetId, onAction }: { mode: Mode; targetI
       <div
         ref={strip}
         onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[26px]"
+        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-2xl"
       >
         {slides.map((slide, i) => (
-          <div key={slide.title} className="relative h-56 w-full shrink-0 snap-center overflow-hidden bg-[#1d1310] text-white sm:h-72">
-            <div className="absolute inset-y-0 right-0 w-[62%] sm:w-[55%]">
-              <Image src={slide.image} alt="" fill preload={i === 0} sizes="(max-width: 640px) 60vw, 640px" className="object-cover" />
-            </div>
-            {/* Dark on the left so the words read; the photo shows through on the right. */}
-            <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,#1d1310_0%,rgb(29_19_16/0.93)_46%,rgb(29_19_16/0.15)_76%,transparent_100%)]" />
-            <div className="relative flex h-full max-w-[68%] flex-col justify-center gap-2 px-5 pt-4 pb-7 sm:max-w-[55%] sm:gap-3 sm:px-9">
-              <span className="w-fit rounded-full bg-brand-500 px-3 py-1 text-xs font-bold">{slide.tag}</span>
-              <p className="font-display text-[1.6rem] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[2.5rem]">
-                {slide.title}
-                <br />
-                <span className="text-[#ff8a3d]">{slide.highlight}</span>
-              </p>
-              <p className="line-clamp-2 text-xs text-white/80 sm:text-base">{slide.body}</p>
+          <div key={slide.title} className="relative h-56 w-full shrink-0 snap-center overflow-hidden bg-ink-900 text-white sm:h-80">
+            {slide.photos ? (
+              <div className="absolute inset-y-0 right-0 grid w-[70%] grid-cols-3 sm:w-[62%]">
+                {slide.photos.map((photo) => (
+                  <div key={photo} className="relative">
+                    <Image src={photo} alt="" fill sizes="(max-width: 640px) 24vw, 240px" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <Image src={slide.image} alt={slide.title} fill preload={i === 0} sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover object-[70%_50%]" />
+            )}
+            {/* Dark on the left so the words read; the photo shows on the right. */}
+            <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(12_10_9/0.92)_0%,rgb(12_10_9/0.78)_38%,rgb(12_10_9/0.1)_72%,transparent_100%)]" />
+            <div className="relative flex h-full max-w-[72%] flex-col justify-center gap-2 px-5 pb-6 sm:max-w-[48%] sm:gap-3 sm:px-10">
+              <span className="w-fit rounded-md bg-brand-500 px-2.5 py-1 text-xs font-semibold">{slide.tag}</span>
+              <p className="font-display text-[1.7rem] leading-[1.1] font-bold sm:text-[2.6rem]">{slide.title}</p>
+              <p className="line-clamp-2 text-sm text-white/85 sm:text-base">{slide.body}</p>
               <button
                 type="button"
                 onClick={act}
                 tabIndex={i === index ? 0 : -1}
-                className="mt-0.5 inline-flex h-10 w-fit items-center gap-1.5 rounded-full bg-brand-500 px-5 text-sm font-bold transition-transform hover:bg-brand-600 active:scale-95"
+                className="mt-1 inline-flex h-10 w-fit items-center gap-1.5 rounded-lg bg-brand-500 px-5 text-sm font-semibold transition-colors hover:bg-brand-600 active:scale-95 sm:h-11"
               >
                 {slide.cta} <span aria-hidden>→</span>
               </button>
@@ -166,7 +172,7 @@ export function CategoryTiles({ tiles, active, onPick }: { tiles: Tile[]; active
           <button key={tile.key || 'all'} type="button" aria-pressed={on} onClick={() => onPick(tile.key && !on ? tile.key : undefined)} className="group flex w-[4.5rem] shrink-0 flex-col items-center gap-2 sm:w-24">
             <span
               className={cn(
-                'relative grid size-[4.5rem] place-items-center overflow-hidden rounded-[20px] bg-brand-500/10 text-xl font-extrabold text-brand-600 ring-2 transition-transform group-hover:-translate-y-0.5 group-active:scale-95 sm:size-24 sm:rounded-[26px]',
+                'relative grid size-[4.5rem] place-items-center overflow-hidden rounded-[20px] bg-brand-500/10 text-xl font-bold text-brand-600 ring-2 transition-transform group-hover:-translate-y-0.5 group-active:scale-95 sm:size-24 sm:rounded-[26px]',
                 on ? 'ring-brand-500' : 'ring-transparent'
               )}
             >
@@ -211,7 +217,7 @@ export function SectionHead({ title, note, action }: { title: string; note?: str
         <StoreIcon className="size-[18px]" />
       </span>
       <div className="min-w-0 flex-1">
-        <h2 className="truncate font-display text-[1.35rem] leading-tight font-extrabold tracking-[-0.03em] sm:text-2xl">{title}</h2>
+        <h2 className="truncate font-display text-[1.35rem] leading-tight font-bold tracking-[-0.015em] sm:text-2xl">{title}</h2>
         {note && <p className="truncate text-xs font-semibold text-[var(--text-muted)]">{note}</p>}
       </div>
       {action}

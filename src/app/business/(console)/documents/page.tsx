@@ -16,7 +16,7 @@ export default async function DocumentsPage() {
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>{shop.shop_name}</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           Verification documents
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -68,7 +68,7 @@ export default async function DocumentsPage() {
           />
 
           <Card className="grid gap-2 p-5 text-sm leading-relaxed text-[var(--text-muted)] sm:p-6">
-            <h2 className="font-display text-base font-extrabold tracking-[-0.025em] text-[var(--text)]">Already checked elsewhere</h2>
+            <h2 className="font-display text-base font-bold tracking-[-0.01em] text-[var(--text)]">Already checked elsewhere</h2>
             <p>
               <strong className="text-[var(--text)]">PAN and UPI ID:</strong> you give these on the Payouts page, and our payment
               partner verifies them before you can be paid online.

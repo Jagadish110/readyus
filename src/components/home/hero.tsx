@@ -1,183 +1,166 @@
+import type * as React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Dish, type DishKey } from '@/components/art/dish-photo';
-import { StarIcon, ClockIcon, PinIcon } from '@/components/shell/icons';
-import { PlaySoon } from '@/components/home/play-soon';
+import { GetApp } from '@/components/home/get-app';
+import { PinIcon, SearchIcon, StoreIcon, WalletIcon, ShieldIcon, BikeIcon } from '@/components/shell/icons';
 
-const SPECIALITIES: Array<{ art: DishKey; title: string; body: string }> = [
-  { art: 'biryani', title: 'Biryani', body: 'Dum-cooked handis, sealed and opened at your door.' },
-  { art: 'dosa', title: 'Tiffins', body: 'Idli, dosa and filter coffee from six in the morning.' },
-  { art: 'kebab', title: 'Kebabs', body: 'Charcoal grills, packed hot straight off the skewer.' },
-  { art: 'sweet', title: 'Sweets', body: 'Double ka meetha and mithai made the same day.' },
-  { art: 'kirana', title: 'Kirana', body: 'Rice, dal and oil from the shop down the road.' }
+const sample = (name: string) => `/food/sample/${name}.jpg`;
+
+const DISHES = [
+  { name: 'Biryani', photo: sample('biryani') },
+  { name: 'Dosa', photo: sample('dosa') },
+  { name: 'Idli', photo: sample('idli') },
+  { name: 'Kebabs', photo: sample('kebab') },
+  { name: 'Fried chicken', photo: sample('fried-chicken') },
+  { name: 'Pizza', photo: sample('pizza') },
+  { name: 'Burgers', photo: sample('burger') },
+  { name: 'Sweets', photo: sample('sweet') }
 ];
 
-// Only claims that hold for every shop: some shops charge their own delivery fee, so delivery is not promised free.
-const MODEL = [
-  { mark: '0%', title: 'Zero commission' },
-  { mark: '₹0', title: 'No platform fee' },
-  { mark: '=', title: 'Counter prices, no mark-up' }
+const ESSENTIALS = [
+  { name: 'Rice', photo: sample('rice') },
+  { name: 'Atta', photo: sample('atta') },
+  { name: 'Dal', photo: sample('dal') },
+  { name: 'Oil', photo: sample('oil') },
+  { name: 'Milk', photo: sample('milk') },
+  { name: 'Eggs', photo: sample('eggs') },
+  { name: 'Vegetables', photo: sample('tomatoes') },
+  { name: 'Soap', photo: sample('soap') }
 ];
 
-const primaryCta =
-  'inline-flex h-14 items-center justify-center rounded-full bg-brand-500 px-8 text-base font-bold text-white shadow-ember transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgb(255_77_28/0.42)] active:scale-[0.97]';
-const secondaryCta =
-  'inline-flex h-14 items-center justify-center rounded-full border-[1.5px] border-[var(--line)] bg-[var(--surface)] px-8 text-base font-bold transition-[transform,border-color,color] hover:-translate-y-0.5 hover:border-leaf-500 hover:text-[var(--leaf-ink)] active:scale-[0.97]';
+// Searches people run most, linked straight to results.
+const POPULAR = ['Biryani', 'Dosa', 'Pizza', 'Milk', 'Rice'];
+
+// What Localty stands for, shown up front. Each holds for every order.
+const PROMISES = [
+  { icon: WalletIcon, title: 'No platform fee', body: 'You pay the shop, nothing extra', tone: 'bg-emerald-600' },
+  { icon: StoreIcon, title: 'Counter prices', body: 'Same price as at the shop', tone: 'bg-sky-600' },
+  { icon: ShieldIcon, title: 'Zero commission', body: 'Shops keep every rupee', tone: 'bg-violet-600' },
+  { icon: BikeIcon, title: 'Shops near you', body: 'Kitchens and kiranas a few km away', tone: 'bg-amber-500' }
+];
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-6 pb-14 sm:px-8 lg:px-10 lg:pt-12 lg:pb-20">
-      <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        {/* ---------- copy ---------- */}
-        <div>
-          <p className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-leaf-200 bg-[var(--leaf-soft)] px-4 py-2 text-eyebrow text-[var(--leaf-ink)] uppercase">
-            <span className="animate-ping-ring size-1.5 rounded-full bg-leaf-500" />
-            Local marketplace
-          </p>
-
-          <h1 className="animate-rise mt-5 max-w-[14ch] text-balance font-display text-[clamp(2.5rem,8.5vw,5.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em] [animation-delay:90ms]">
-            Real food from the shops on your <span className="text-brand-500">own street</span>
+    <>
+      <section className="relative isolate overflow-hidden bg-brand-500 text-white">
+        <div aria-hidden className="hero-blob pointer-events-none absolute -top-32 -left-24 -z-10 size-[28rem] rounded-full bg-[radial-gradient(circle,rgb(255_210_120/0.45),transparent_65%)]" />
+        <div aria-hidden className="hero-blob pointer-events-none absolute -right-24 -bottom-40 -z-10 size-[32rem] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.22),transparent_65%)] [animation-delay:-7s]" />
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-12 text-center sm:px-8 sm:pt-16 lg:pt-20 lg:pb-16">
+          <h1 className="hero-up [--d:0ms] font-display text-[clamp(1.85rem,5vw,3.4rem)] leading-[1.15] font-semibold">
+            Order food and groceries from shops near you
           </h1>
-
-          <p className="animate-rise mt-4 max-w-[42ch] text-base leading-relaxed text-[var(--text-muted)] [animation-delay:130ms] sm:text-lg">
-            Order from kitchens and kiranas a few km from your door and pay exactly what you would pay at their counter.
+          <p className="hero-up [--d:90ms] mx-auto mt-4 max-w-2xl text-base text-white/90 sm:mt-5 sm:text-lg">
+            Order from the kitchens and kiranas on your street and pay what you would pay at their counter.
           </p>
 
-          {/* The business model in one glance: shops pay a flat monthly plan, so nothing is added to the bill. */}
-          <ul className="animate-rise mt-5 flex flex-wrap gap-2 [animation-delay:150ms]" aria-label="Why Localty costs less">
-            {MODEL.map((item) => (
-              <li
-                key={item.title}
-                className="inline-flex items-center gap-2 rounded-full border border-leaf-200 bg-[var(--leaf-soft)] py-1.5 pr-3.5 pl-1.5 text-sm font-bold text-[var(--leaf-ink)]"
+          <form
+            action="/search"
+            role="search"
+            className="hero-up [--d:180ms] mx-auto mt-8 flex max-w-3xl flex-col gap-3 text-left text-ink-900 transition-shadow sm:mt-9 sm:h-16 sm:flex-row sm:gap-0 sm:overflow-hidden sm:rounded-full sm:bg-white sm:shadow-xl sm:focus-within:shadow-[0_0_0_4px_rgb(255_255_255/0.35),0_20px_40px_rgb(0_0_0/0.18)]"
+          >
+            <Link
+              href="/location"
+              className="flex h-12 w-fit max-w-full items-center gap-2 self-center rounded-full bg-white px-4 shadow-md transition-colors hover:bg-ink-50 sm:h-auto sm:w-60 sm:max-w-none sm:self-auto sm:rounded-none sm:border-r sm:border-ink-100 sm:pr-5 sm:pl-6 sm:shadow-none"
+            >
+              <PinIcon className="size-5 shrink-0 text-brand-500" />
+              <span className="truncate text-sm font-medium">Choose your location</span>
+            </Link>
+            <div className="flex h-14 min-w-0 items-center gap-2 rounded-full sm:flex-1 bg-white py-1.5 pr-1.5 pl-5 shadow-xl sm:h-auto sm:gap-3 sm:rounded-none sm:py-2 sm:pr-2 sm:pl-5 sm:shadow-none">
+              <label className="flex h-full min-w-0 flex-1 items-center gap-3">
+                <SearchIcon className="size-5 shrink-0 text-ink-500" />
+                <span className="sr-only">Search</span>
+                <input
+                  name="q"
+                  type="search"
+                  placeholder="Search dishes &amp; items"
+                  className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-500"
+                />
+              </label>
+              <button
+                type="submit"
+                className="h-full shrink-0 rounded-full bg-ink-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-ink-800 sm:px-8 sm:text-base"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-leaf-600 text-[11px] font-extrabold text-white">{item.mark}</span>
-                {item.title}
+                Search
+              </button>
+            </div>
+          </form>
+
+          <p className="hero-up [--d:260ms] mt-5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-white/85">
+            <span>Popular:</span>
+            {POPULAR.map((word) => (
+              <Link
+                key={word}
+                href={'/search?q=' + encodeURIComponent(word)}
+                className="font-semibold text-white underline-offset-4 hover:underline"
+              >
+                {word}
+              </Link>
+            ))}
+          </p>
+
+          <ul className="mt-9 grid grid-cols-2 gap-3 text-left lg:grid-cols-4">
+            {PROMISES.map(({ icon: Icon, title, body, tone }, i) => (
+              <li
+                key={title}
+                style={{ '--d': `${340 + i * 80}ms` } as React.CSSProperties}
+                className="hero-up group flex flex-col items-start gap-2.5 rounded-xl bg-white p-3.5 text-ink-900 shadow-[0_8px_24px_rgb(120_30_0/0.18)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgb(120_30_0/0.26)] sm:flex-row sm:items-center sm:gap-3.5 sm:p-4">
+                <span className={'grid size-10 shrink-0 place-items-center rounded-xl text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 sm:size-11 ' + tone}>
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-[0.95rem] leading-snug font-semibold sm:text-base">{title}</span>
+                  <span className="mt-0.5 block text-[0.8rem] leading-snug text-ink-600 sm:text-sm">{body}</span>
+                </span>
               </li>
             ))}
           </ul>
 
-          <div className="animate-rise mt-7 flex flex-col gap-3 [animation-delay:170ms] sm:flex-row">
-            <Link href="/browse" className={primaryCta}>
-              Explore nearby shops
+          <GetApp tone="onPhoto" className="hero-up [--d:700ms] mt-10 justify-center" />
+          <p className="hero-up [--d:780ms] mt-6 text-sm text-white/85">
+            Own a shop or kitchen?{' '}
+            <Link href="/business/apply" className="font-semibold text-white underline underline-offset-4">
+              List it on Localty
             </Link>
-            <Link href="/business/apply" className={secondaryCta}>
-              List your shop
-            </Link>
-          </div>
-
-          <PlaySoon className="animate-rise mt-5 [animation-delay:190ms]" />
-
-          <ul className="animate-rise mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--text-muted)] [animation-delay:210ms]">
-            <li className="inline-flex items-center gap-1.5">
-              <ClockIcon className="size-4 text-leaf-600" />
-              About 32 min
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <StarIcon className="size-4 text-saffron-500" />
-              4.7 from 1.2k orders
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <PinIcon className="size-4 text-leaf-600" />
-              Pick 1, 3, 5 or 10 km
-            </li>
-          </ul>
+          </p>
         </div>
+      </section>
 
-        {/* ---------- photos ---------- */}
-        <div className="animate-rise relative [animation-delay:150ms]">
-          {/* phone: swipeable carousel */}
-          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:hidden">
-            <div className="tile relative aspect-[4/4.4] w-[80%] shrink-0 snap-center overflow-hidden rounded-[28px] shadow-[0_18px_40px_rgb(28_22_20/0.18)] ring-1 ring-[var(--line)]">
-              <Dish name="biryani" priority className="tile-art" sizes="80vw" />
-              <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-[var(--surface)]/95 px-3 py-1.5 text-xs font-bold shadow-lg ring-1 ring-[var(--line)]">
-                <StarIcon className="size-3.5 text-saffron-500" />
-                4.7
-                <span className="font-semibold text-[var(--text-muted)]">· 1.2k orders</span>
-              </div>
-              <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-leaf-600 px-3 py-2 text-xs font-bold text-white shadow-lg">
-                <ClockIcon className="size-3.5" />
-                32 min · 0% commission
-              </div>
-            </div>
-            {(['kebab', 'dosa'] as const).map((name) => (
-              <div
-                key={name}
-                className="tile relative aspect-[4/4.4] w-[64%] shrink-0 snap-center overflow-hidden rounded-[28px] ring-1 ring-[var(--line)]"
-              >
-                <Dish name={name} className="tile-art" sizes="65vw" />
-              </div>
-            ))}
-          </div>
+      {/* ---------- popular rows ---------- */}
+      <section className="mx-auto max-w-7xl space-y-10 px-5 pt-12 sm:px-8 lg:px-10">
+        <PhotoRow title="Popular dishes" href="/browse" items={DISHES} />
+        <PhotoRow title="Daily essentials" href="/browse?mode=items" items={ESSENTIALS} />
+      </section>
+    </>
+  );
+}
 
-          {/* tablet and desktop: collage */}
-          <div className="hidden sm:block">
-            <div aria-hidden className="pointer-events-none absolute -top-10 -right-10 size-72 rounded-full bg-saffron-300/30 blur-3xl" />
-            <div aria-hidden className="pointer-events-none absolute -bottom-12 -left-10 size-72 rounded-full bg-leaf-300/25 blur-3xl" />
-
-            <div className="relative grid grid-cols-[1.35fr_1fr] gap-4 lg:gap-5">
-              <div className="animate-float relative row-span-2 aspect-[4/5] overflow-hidden rounded-[32px] shadow-[0_26px_50px_rgb(28_22_20/0.22)] ring-1 ring-[var(--line)]">
-                <Dish name="biryani" priority sizes="(max-width: 1024px) 55vw, 30vw" />
-              </div>
-              <div className="animate-sway relative aspect-square overflow-hidden rounded-[28px] shadow-lg ring-1 ring-[var(--line)]">
-                <Dish name="kebab" sizes="(max-width: 1024px) 38vw, 20vw" />
-              </div>
-              <div className="animate-float relative aspect-square overflow-hidden rounded-[28px] shadow-lg ring-1 ring-[var(--line)] [animation-delay:1.2s]">
-                <Dish name="dosa" sizes="(max-width: 1024px) 38vw, 20vw" />
-              </div>
-            </div>
-
-            <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-[var(--surface)]/95 px-3.5 py-2 text-sm font-bold shadow-lg ring-1 ring-[var(--line)]">
-              <StarIcon className="size-4 text-saffron-500" />
-              4.7
-              <span className="font-semibold text-[var(--text-muted)]">· 1.2k orders</span>
-            </div>
-            <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-leaf-600 px-4 py-2.5 text-sm font-bold text-white shadow-[0_12px_28px_rgb(36_101_64/0.35)]">
-              <ClockIcon className="size-4" />
-              32 min · 0% commission
-            </div>
-          </div>
-        </div>
+function PhotoRow({ title, href, items }: { title: string; href: string; items: Array<{ name: string; photo: string }> }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="font-display text-2xl font-semibold">{title}</h2>
+        <Link href={href} className="text-sm font-semibold text-brand-600 hover:underline">
+          See all
+        </Link>
       </div>
-
-      {/* ---------- specialities ---------- */}
-      <div className="mt-10 lg:mt-14">
-        <p className="mb-3 text-eyebrow text-[var(--text-muted)] uppercase">What are you craving?</p>
-
-        {/* phone: swipeable chips */}
-        <div className="no-scrollbar -mx-5 flex snap-x gap-2.5 overflow-x-auto px-5 pb-1 sm:hidden">
-          {SPECIALITIES.map((item) => (
-            <Link
-              key={item.title}
-              href="/browse"
-              className="flex min-h-12 shrink-0 snap-start items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] py-1.5 pr-4 pl-1.5 active:scale-[0.97]"
-            >
-              <span className="tile relative size-9 shrink-0 overflow-hidden rounded-full ring-1 ring-[var(--line)]">
-                <Dish name={item.art} className="tile-art" sizes="36px" />
+      <ul className="no-scrollbar -mx-5 mt-4 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-8">
+        {items.map((item) => (
+          <li key={item.name} className="shrink-0">
+            <Link href={href} className="group flex w-24 flex-col items-center gap-2 sm:w-auto">
+              <span className="relative size-24 overflow-hidden rounded-full bg-[var(--tile)] ring-1 ring-[var(--line)] transition-shadow group-hover:shadow-lg sm:size-28">
+                <Image
+                  src={item.photo}
+                  alt=""
+                  fill
+                  sizes="112px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </span>
-              <span className="font-display text-sm font-extrabold tracking-[-0.01em]">{item.title}</span>
+              <span className="text-sm font-medium">{item.name}</span>
             </Link>
-          ))}
-        </div>
-
-        {/* tablet and desktop: cards */}
-        <div className="hidden gap-4 sm:grid sm:grid-cols-3 lg:grid-cols-5">
-          {SPECIALITIES.map((item, index) => (
-            <Link
-              key={item.title}
-              href="/browse"
-              className="animate-rise group flex flex-col gap-3 rounded-[24px] border border-[var(--line)] bg-[var(--surface)]/80 p-4 transition-[transform,background-color,border-color] hover:-translate-y-1 hover:border-leaf-300 hover:bg-[var(--leaf-soft)]"
-              style={{ animationDelay: 240 + index * 70 + 'ms' }}
-            >
-              <span className="tile relative size-14 shrink-0 overflow-hidden rounded-full ring-1 ring-[var(--line)] transition-transform group-hover:scale-105">
-                <Dish name={item.art} className="tile-art" sizes="56px" />
-              </span>
-              <span>
-                <strong className="block font-display text-base font-extrabold tracking-[-0.02em]">{item.title}</strong>
-                <span className="mt-1 block text-sm leading-relaxed text-[var(--text-muted)]">{item.body}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

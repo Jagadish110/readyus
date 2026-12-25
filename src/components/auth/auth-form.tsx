@@ -191,7 +191,7 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
   return (
     <div>
       <p className="text-eyebrow uppercase text-[var(--leaf-ink)]">{copy.eyebrow}</p>
-      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-extrabold tracking-[-0.04em]">
+      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em]">
         {isSignUp ? copy.signUp : copy.signIn}
       </h1>
       <p className="mt-2 text-sm text-[var(--text-muted)]">

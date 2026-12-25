@@ -42,7 +42,7 @@ export default async function AdminHome() {
     <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 sm:py-12">
       <div className="animate-rise">
         <Eyebrow>Admin</Eyebrow>
-        <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-extrabold tracking-[-0.04em]">Overview</h1>
+        <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-bold tracking-[-0.015em]">Overview</h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">What needs a person today, and how the platform is doing.</p>
       </div>
 
@@ -57,7 +57,7 @@ export default async function AdminHome() {
           <Link key={tile.label} href={tile.href} className="block rounded-[22px] focus-visible:outline-2">
             <Card className="h-full p-4 transition-shadow hover:shadow-md">
               <p
-                className={`font-display text-3xl font-extrabold tracking-[-0.04em] ${
+                className={`font-display text-3xl font-bold tracking-[-0.015em] ${
                   tile.attention && (tile.value ?? 0) > 0 ? 'text-brand-600' : ''
                 }`}
               >

@@ -51,7 +51,7 @@ export function CartView() {
         >
           <Dish name="veg" sizes="112px" />
         </span>
-        <h1 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.035em]">
+        <h1 className="mt-4 font-display text-2xl font-bold tracking-[-0.015em]">
           Your cart is empty
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -99,7 +99,7 @@ export function CartView() {
       <div className="grid gap-5">
         <div className="animate-rise">
           <Eyebrow>Your basket</Eyebrow>
-          <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-extrabold tracking-[-0.04em]">
+          <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-bold tracking-[-0.015em]">
             Your cart
           </h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -120,12 +120,12 @@ export function CartView() {
                 <span className="block text-[0.64rem] font-bold tracking-[0.14em] text-[var(--leaf-ink)] uppercase">
                   Order {index + 1} of {groups.length}
                 </span>
-                <h2 className="truncate font-display text-lg font-extrabold tracking-[-0.03em]">
+                <h2 className="truncate font-display text-lg font-bold tracking-[-0.015em]">
                   {group.sellerName}
                 </h2>
               </Link>
               {terms[group.sellerId]?.business_open === false && (
-                <span className="shrink-0 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-extrabold text-white">Closed</span>
+                <span className="shrink-0 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-bold text-white">Closed</span>
               )}
               <button
                 type="button"
@@ -179,7 +179,7 @@ export function CartView() {
                         >
                           <MinusIcon className="size-4" />
                         </button>
-                        <span className="min-w-5 overflow-hidden text-center text-sm font-extrabold tabular-nums" aria-live="polite">
+                        <span className="min-w-5 overflow-hidden text-center text-sm font-bold tabular-nums" aria-live="polite">
                           <RollingNumber value={line.quantity} />
                         </span>
                         <button
@@ -192,7 +192,7 @@ export function CartView() {
                         </button>
                       </div>
 
-                      <p className="overflow-hidden font-display font-extrabold tabular-nums text-brand-600">
+                      <p className="overflow-hidden font-display font-bold tabular-nums text-brand-600">
                         <RollingNumber value={line.price * line.quantity}>
                           {formatRupees(line.price * line.quantity)}
                         </RollingNumber>
@@ -207,7 +207,7 @@ export function CartView() {
               {group.lines.length > 1 && (
                 <p className="flex items-center justify-between sm:justify-start">
                   <span className="font-semibold text-[var(--text-muted)] sm:w-32">Shop subtotal</span>
-                  <span className="font-display font-extrabold tabular-nums">{formatRupees(group.subtotal)}</span>
+                  <span className="font-display font-bold tabular-nums">{formatRupees(group.subtotal)}</span>
                 </p>
               )}
               <p className="flex items-center justify-between sm:justify-start">
@@ -231,7 +231,7 @@ export function CartView() {
       </div>
 
       <aside className="animate-rise sticky top-24 grid gap-4 rounded-[26px] bg-[var(--surface)] p-6 shadow-sm ring-1 ring-[var(--line)] [animation-delay:80ms]">
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Order summary</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Order summary</h2>
 
         <dl className="grid gap-2.5 text-sm">
           <div className="flex justify-between">
@@ -252,7 +252,7 @@ export function CartView() {
 
         <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-3">
           <span className="font-bold">Total</span>
-          <span className="overflow-hidden font-display text-xl font-extrabold tabular-nums text-brand-600">
+          <span className="overflow-hidden font-display text-xl font-bold tabular-nums text-brand-600">
             <RollingNumber value={total}>{formatRupees(total)}</RollingNumber>
           </span>
         </div>

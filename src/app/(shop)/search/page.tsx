@@ -28,7 +28,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-7">
         <header className="animate-rise">
           <Eyebrow>Search</Eyebrow>
-          <h1 className="mt-2 font-display text-[clamp(1.5rem,3.6vw,2.4rem)] leading-[1.04] font-extrabold tracking-[-0.045em]">
+          <h1 className="mt-2 font-display text-[clamp(1.5rem,3.6vw,2.4rem)] leading-[1.04] font-bold tracking-[-0.015em]">
             What are you craving?
           </h1>
         </header>
@@ -112,7 +112,7 @@ async function Results({ term }: { term: string }) {
   const didYouMean = corrected && (
     <p className="animate-rise text-sm text-[var(--text-muted)]">
       No exact match for &ldquo;{term}&rdquo;. Did you mean{' '}
-      <Link href={'/search?q=' + encodeURIComponent(corrected)} className="font-extrabold text-[var(--leaf-ink)] underline">
+      <Link href={'/search?q=' + encodeURIComponent(corrected)} className="font-bold text-[var(--leaf-ink)] underline">
         {corrected}
       </Link>
       ?
@@ -122,7 +122,7 @@ async function Results({ term }: { term: string }) {
   if (!shops.length && !products.length) {
     return (
       <div className="animate-rise mx-auto max-w-md rounded-[30px] bg-[var(--surface)] p-8 text-center shadow-sm ring-1 ring-[var(--line)]">
-        <h2 className="font-display text-xl font-extrabold tracking-[-0.035em]">
+        <h2 className="font-display text-xl font-bold tracking-[-0.015em]">
           Nothing for &ldquo;{term}&rdquo; within {location.radiusKm} km
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">

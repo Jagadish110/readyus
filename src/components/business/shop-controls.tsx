@@ -64,7 +64,7 @@ export function ShopControls({ shop }: { shop: ShopRow }) {
     <Card className="grid gap-5 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Taking orders</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Taking orders</h2>
           <p className="text-sm text-[var(--text-muted)]">
             {approved ? 'Close the shop when you need a break.' : 'Available once your shop is approved.'}
           </p>
@@ -92,7 +92,7 @@ export function ShopControls({ shop }: { shop: ShopRow }) {
 
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-base font-extrabold tracking-[-0.03em]">Accept orders automatically</h2>
+          <h2 className="font-display text-base font-bold tracking-[-0.015em]">Accept orders automatically</h2>
           <p className="text-sm text-[var(--text-muted)]">
             New orders are accepted the moment they arrive, and customers paying online are asked to pay straight away. Use it only if you can always make what is on your menu.
           </p>

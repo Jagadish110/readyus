@@ -92,7 +92,7 @@ function Chip({
       )}
     >
       {thumb !== undefined && (
-        <span className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--leaf-soft)] text-xs font-extrabold text-[var(--leaf-ink)]">
+        <span className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--leaf-soft)] text-xs font-bold text-[var(--leaf-ink)]">
           {thumb ? <Image src={thumb} alt="" fill sizes="32px" className="object-cover" /> : label.charAt(0).toUpperCase()}
         </span>
       )}

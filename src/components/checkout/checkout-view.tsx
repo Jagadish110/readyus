@@ -84,7 +84,7 @@ export function CheckoutView() {
         >
           <Dish name="kirana" sizes="112px" />
         </span>
-        <h1 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.035em]">
+        <h1 className="mt-4 font-display text-2xl font-bold tracking-[-0.015em]">
           Nothing to check out
         </h1>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">
@@ -102,7 +102,7 @@ export function CheckoutView() {
   if (!who) {
     return (
       <div className="animate-rise mx-auto mt-8 max-w-md rounded-[30px] bg-[var(--surface)] p-9 text-center shadow-sm ring-1 ring-[var(--line)]">
-        <h1 className="font-display text-2xl font-extrabold tracking-[-0.035em]">Sign in to order</h1>
+        <h1 className="font-display text-2xl font-bold tracking-[-0.015em]">Sign in to order</h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
           You can browse and fill a cart as a guest. An account lets the shop and your rider reach you.
         </p>
@@ -121,13 +121,13 @@ export function CheckoutView() {
       <div className="grid gap-5">
         <div className="animate-rise">
           <Eyebrow>Almost there</Eyebrow>
-          <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-extrabold tracking-[-0.04em]">
+          <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-bold tracking-[-0.015em]">
             Checkout
           </h1>
         </div>
 
         <section className="animate-rise rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] [animation-delay:60ms]">
-          <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">Delivering to</h2>
+          <h2 className="font-display text-base font-bold tracking-[-0.01em]">Delivering to</h2>
 
           {addresses === null ? (
             <div className="skeleton mt-3 h-20 rounded-[18px]" />
@@ -201,7 +201,7 @@ export function CheckoutView() {
         </section>
 
         <section className="animate-rise rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] [animation-delay:100ms]">
-          <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">How you will pay</h2>
+          <h2 className="font-display text-base font-bold tracking-[-0.01em]">How you will pay</h2>
 
           {payLoading ? (
             <div className="skeleton mt-3 h-16 rounded-[18px]" />
@@ -247,7 +247,7 @@ export function CheckoutView() {
         </section>
 
         <section className="animate-rise rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] [animation-delay:140ms]">
-          <h2 className="font-display text-base font-extrabold tracking-[-0.025em]">
+          <h2 className="font-display text-base font-bold tracking-[-0.01em]">
             Anything the shop should know?
           </h2>
           <textarea
@@ -261,7 +261,7 @@ export function CheckoutView() {
       </div>
 
       <aside className="animate-rise sticky top-24 grid gap-4 rounded-[26px] bg-[var(--surface)] p-6 shadow-sm ring-1 ring-[var(--line)] [animation-delay:80ms]">
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">
           {groups.length === 1 ? 'Your order' : groups.length + ' orders'}
         </h2>
 
@@ -281,7 +281,7 @@ export function CheckoutView() {
 
         <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-3">
           <span className="font-bold">{payLabel}</span>
-          <span className="font-display text-xl font-extrabold tabular-nums text-brand-600">{formatRupees(total)}</span>
+          <span className="font-display text-xl font-bold tabular-nums text-brand-600">{formatRupees(total)}</span>
         </div>
 
         {belowMinimum.length > 0 && (
@@ -318,7 +318,7 @@ export function CheckoutView() {
         <div className="mx-auto flex max-w-lg items-center gap-3">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-[var(--text-muted)]">{payLabel}</p>
-            <p className="font-display text-lg font-extrabold tabular-nums text-brand-600">{formatRupees(total)}</p>
+            <p className="font-display text-lg font-bold tabular-nums text-brand-600">{formatRupees(total)}</p>
           </div>
           <div className="flex-1">
             <Button size="md" fullWidth onClick={placeAll} disabled={!canPlace} loading={placing}>

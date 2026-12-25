@@ -33,7 +33,7 @@ export function LocationPicker() {
         <PinIcon className="size-7" />
       </span>
 
-      <h1 className="mt-5 font-display text-[1.9rem] leading-tight font-extrabold tracking-[-0.04em]">
+      <h1 className="mt-5 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em]">
         Change your location
       </h1>
       <p className="mx-auto mt-2 max-w-[38ch] text-sm leading-relaxed text-[var(--text-muted)]">
@@ -42,7 +42,7 @@ export function LocationPicker() {
       </p>
 
       <div className="mt-6 text-left">
-        <p className="mb-2 text-xs font-extrabold tracking-[0.14em] text-[var(--leaf-ink)] uppercase">
+        <p className="mb-2 text-xs font-bold tracking-[0.14em] text-[var(--leaf-ink)] uppercase">
           Show shops within
         </p>
         <div className="grid grid-cols-4 gap-2">

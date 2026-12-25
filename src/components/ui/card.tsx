@@ -46,7 +46,7 @@ export function SectionTitle({ className, ...props }: React.HTMLAttributes<HTMLH
   return (
     <h2
       className={cn(
-        'font-display text-[clamp(1.35rem,2.6vw,1.75rem)] leading-[1.08] font-extrabold tracking-[-0.04em]',
+        'font-display text-[clamp(1.35rem,2.6vw,1.75rem)] leading-[1.08] font-bold tracking-[-0.015em]',
         className
       )}
       {...props}

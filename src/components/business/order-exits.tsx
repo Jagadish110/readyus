@@ -184,7 +184,7 @@ export function IssuesList() {
 
   return (
     <section className="grid gap-3">
-      <h2 className="flex items-center gap-2 text-xs font-extrabold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+      <h2 className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">
         Customer problems
         <span className="rounded-full bg-danger/15 px-2 py-0.5 text-[0.65rem]">{open.length}</span>
       </h2>
@@ -192,7 +192,7 @@ export function IssuesList() {
       <ul className="grid gap-3">
         {open.map((issue) => (
           <li key={issue.id} className="grid gap-2.5 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-danger/30">
-            <p className="font-display text-base font-extrabold tracking-[-0.025em]">
+            <p className="font-display text-base font-bold tracking-[-0.01em]">
               {issue.order_code} <span className="text-sm font-semibold text-[var(--text-muted)]">· {issue.kind.replace(/_/g, ' ')} · {timeAgo(issue.created_at, Date.now())}</span>
             </p>
             {issue.message && <p className="text-sm">&ldquo;{issue.message}&rdquo;</p>}
@@ -241,7 +241,7 @@ export function CashPanel() {
   return (
     <section className="grid gap-4 rounded-[26px] bg-[var(--surface)] p-5 shadow-sm ring-1 ring-[var(--line)] sm:p-6">
       <div>
-        <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Cash with your riders</h2>
+        <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Cash with your riders</h2>
         <p className="mt-1 text-sm text-[var(--text-muted)]">Cash customers paid on delivery. Tap &ldquo;Received&rdquo; when the rider hands it to you, so nothing goes missing.</p>
       </div>
       {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
@@ -255,7 +255,7 @@ export function CashPanel() {
             <div key={agentId} className="grid gap-2 rounded-[18px] bg-[var(--tile)] p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-bold">
-                  {name} <span className="font-extrabold text-brand-600">{formatPaise(total)}</span>
+                  {name} <span className="font-bold text-brand-600">{formatPaise(total)}</span>
                 </p>
                 {mine.length > 1 && (
                   <Button size="sm" variant="leaf" loading={busy === `all-${agentId}`} onClick={() => confirm(`all-${agentId}`, agentId)}>

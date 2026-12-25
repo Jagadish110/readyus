@@ -37,12 +37,12 @@ export default async function FavouritesPage() {
     <div className="mx-auto grid max-w-2xl gap-5">
       <div className="animate-rise">
         <Eyebrow>Saved by you</Eyebrow>
-        <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-extrabold tracking-[-0.04em]">Favourite shops</h1>
+        <h1 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.1rem)] font-bold tracking-[-0.015em]">Favourite shops</h1>
       </div>
 
       {shops.length === 0 ? (
         <Card className="grid justify-items-center gap-2 p-8 text-center">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">No favourites yet</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">No favourites yet</h2>
           <p className="max-w-sm text-sm text-[var(--text-muted)]">Tap the heart on a shop to keep it here, so you can order from it again in two taps.</p>
           <ButtonLink href="/browse" variant="leaf" size="sm" className="mt-2">Browse shops</ButtonLink>
         </Card>
@@ -56,7 +56,7 @@ export default async function FavouritesPage() {
                 className="flex items-center justify-between gap-3 rounded-[22px] bg-[var(--surface)] p-4 shadow-sm ring-1 ring-[var(--line)] transition-[box-shadow,transform] hover:ring-leaf-400 active:scale-[0.98] active:duration-100"
               >
                 <span className="min-w-0">
-                  <span className="block truncate font-display text-base font-extrabold tracking-[-0.025em]">{shop.shop_name}</span>
+                  <span className="block truncate font-display text-base font-bold tracking-[-0.01em]">{shop.shop_name}</span>
                   <span className="block truncate text-sm text-[var(--text-muted)]">
                     {[shop.category, shop.city].filter(Boolean).join(' · ')}
                   </span>

@@ -93,7 +93,7 @@ export function Showcase({ mode }: { mode: Mode }) {
             <PinIcon className="size-6" />
           </span>
           <div className="min-w-[13rem] flex-1">
-            <h2 className="font-display text-lg font-extrabold tracking-[-0.02em]">{food ? 'Restaurants near you' : 'Stores near you'}</h2>
+            <h2 className="font-display text-lg font-bold tracking-[-0.01em]">{food ? 'Restaurants near you' : 'Stores near you'}</h2>
             <p className="text-sm text-[var(--text-muted)]">
               {food ? 'Turn on location to see the kitchens that deliver to you, with their prices and ratings.' : 'Turn on location to see the shops that deliver to you, with their prices.'}
             </p>
@@ -142,7 +142,7 @@ export function Showcase({ mode }: { mode: Mode }) {
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand-500/10 text-brand-600">
               <PinIcon className="size-7" />
             </span>
-            <h2 id="sheet-title" className="font-display text-xl font-extrabold tracking-[-0.03em]">Turn on location to order</h2>
+            <h2 id="sheet-title" className="font-display text-xl font-bold tracking-[-0.015em]">Turn on location to order</h2>
             <p className="text-sm text-[var(--text-muted)]">We show the shops that deliver to you, with their own prices, so you only see food that can reach you.</p>
             {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
             <Button size="lg" variant="primary" fullWidth loading={locating} onClick={() => void requestLocation()}>

@@ -16,7 +16,7 @@ export default async function BusinessOrdersPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <Eyebrow>{shop.shop_name}</Eyebrow>
-          <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+          <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
             Orders
           </h1>
           <p className="mt-1 max-w-xl text-sm text-[var(--text-muted)]">
@@ -29,7 +29,7 @@ export default async function BusinessOrdersPage() {
       <details className="group rounded-[26px] bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)]">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
           <span>
-            <span className="block font-display text-base font-extrabold tracking-[-0.025em]">Your delivery team</span>
+            <span className="block font-display text-base font-bold tracking-[-0.01em]">Your delivery team</span>
             <span className="block text-xs text-[var(--text-muted)]">Add a driver, see your riders and their codes.</span>
           </span>
           <span className="shrink-0 rounded-full bg-[var(--leaf-soft)] px-4 py-2 text-sm font-bold text-[var(--leaf-ink)] ring-1 ring-[var(--line)] group-open:hidden">

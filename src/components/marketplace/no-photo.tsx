@@ -11,7 +11,7 @@ export function NoPhoto({ name, className }: { name: string; className?: string 
     <span
       aria-hidden
       className={cn(
-        'absolute inset-0 grid place-items-center bg-[var(--leaf-soft)] font-display font-extrabold text-[var(--leaf-ink)] [container-type:size]',
+        'absolute inset-0 grid place-items-center bg-[var(--leaf-soft)] font-display font-bold text-[var(--leaf-ink)] [container-type:size]',
         className
       )}
     >

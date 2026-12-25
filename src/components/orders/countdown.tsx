@@ -66,7 +66,7 @@ export function Countdown({ label, left, totalSeconds, expired }: Props) {
     >
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-bold">{label}</span>
-        <span className={cn('font-display text-2xl leading-tight font-extrabold tabular-nums', urgent && 'animate-pulse text-danger')}>
+        <span className={cn('font-display text-2xl leading-tight font-bold tabular-nums', urgent && 'animate-pulse text-danger')}>
           {clock(left)}
         </span>
       </div>

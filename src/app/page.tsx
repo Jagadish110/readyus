@@ -1,6 +1,5 @@
 import { SiteHeader } from '@/components/home/site-header';
 import { Hero } from '@/components/home/hero';
-import { Tape } from '@/components/home/tape';
 import { PromiseBand } from '@/components/home/promise-band';
 import { MenuBoard } from '@/components/home/menu-board';
 import { Features } from '@/components/home/features';
@@ -14,7 +13,6 @@ export default function LandingPage() {
 
       <main>
         <Hero />
-        <Tape />
         <div className="pt-16">
           <PromiseBand />
         </div>

@@ -22,12 +22,12 @@ export function LegalPage({ title, updated, children }: { title: string; updated
 
       <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <p className="text-eyebrow uppercase text-[var(--leaf-ink)]">Localty</p>
-        <h1 className="mt-2 font-display text-[clamp(1.9rem,4vw,2.5rem)] leading-tight font-extrabold tracking-[-0.04em]">{title}</h1>
+        <h1 className="mt-2 font-display text-[clamp(1.9rem,4vw,2.5rem)] leading-tight font-bold tracking-[-0.015em]">{title}</h1>
         <p className="mt-2 text-sm text-[var(--text-muted)]">Last updated {updated}</p>
         <p className="mt-4 rounded-[18px] bg-[var(--tile)] px-4 py-3 text-sm leading-relaxed">
           This page explains in plain words how Localty works today. The formal legal text is being finalised, and this page will be replaced by it.
         </p>
-        <div className="legal mt-8 grid gap-6 text-[0.97rem] leading-relaxed [&_h2]:mt-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-[-0.03em] [&_li]:ml-5 [&_li]:list-disc [&_ul]:grid [&_ul]:gap-1.5">
+        <div className="legal mt-8 grid gap-6 text-[0.97rem] leading-relaxed [&_h2]:mt-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-[-0.015em] [&_li]:ml-5 [&_li]:list-disc [&_ul]:grid [&_ul]:gap-1.5">
           {children}
         </div>
         {SUPPORT_EMAIL && (

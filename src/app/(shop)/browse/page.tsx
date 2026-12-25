@@ -123,7 +123,7 @@ async function BrowseContent({ mode, category, diet }: { mode: ListingMode; cate
 
           {focused && products.length === 0 && (
             <div className="animate-rise mx-auto grid max-w-md justify-items-center gap-3 rounded-[26px] bg-[var(--surface)] p-7 text-center shadow-sm ring-1 ring-[var(--line)]">
-              <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Nothing matches that nearby</h2>
+              <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Nothing matches that nearby</h2>
               <p className="text-sm text-[var(--text-muted)]">
                 Try another filter, or see everything these {food ? 'kitchens are serving' : 'shops have'}.
               </p>
@@ -169,7 +169,7 @@ function ClearFilters({ mode }: { mode: ListingMode }) {
 function EmptyRadius({ radiusKm, food }: { radiusKm: number; food: boolean }) {
   return (
     <div className="animate-rise mx-auto max-w-md rounded-[30px] bg-[var(--surface)] p-8 text-center shadow-sm ring-1 ring-[var(--line)]">
-      <h2 className="font-display text-xl font-extrabold tracking-[-0.035em]">
+      <h2 className="font-display text-xl font-bold tracking-[-0.015em]">
         No {food ? 'restaurants' : 'shops'} near you yet
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">

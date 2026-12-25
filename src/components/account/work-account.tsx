@@ -34,7 +34,7 @@ export async function WorkAccount({
     <div className="mx-auto grid max-w-2xl gap-5">
       <div className="animate-rise">
         <Eyebrow>{role}</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">{title}</h1>
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">{title}</h1>
       </div>
 
       <Card className="animate-rise grid gap-2 p-5 sm:p-6">

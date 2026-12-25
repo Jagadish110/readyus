@@ -106,7 +106,7 @@ export function OrderHistory({ orders, serverNow }: { orders: ListedOrder[]; ser
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-xs font-extrabold tracking-[0.16em] text-[var(--text-muted)] uppercase">{children}</h2>;
+  return <h2 className="text-xs font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">{children}</h2>;
 }
 
 function LiveCard({ order, serverNow }: { order: ListedOrder; serverNow?: string }) {
@@ -119,7 +119,7 @@ function LiveCard({ order, serverNow }: { order: ListedOrder; serverNow?: string
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-[var(--leaf-ink)]">{order.seller?.shop_name ?? 'Shop'}</p>
-          <p className="mt-1 font-display text-2xl leading-[1.15] font-extrabold tracking-[-0.035em]">{STATUS_LABEL[order.status]}</p>
+          <p className="mt-1 font-display text-2xl leading-[1.15] font-bold tracking-[-0.015em]">{STATUS_LABEL[order.status]}</p>
         </div>
         {waiting && <AcceptTimer deadline={order.accept_deadline_at} placedAt={order.created_at} serverNow={serverNow} />}
       </div>
@@ -169,7 +169,7 @@ function LiveCard({ order, serverNow }: { order: ListedOrder; serverNow?: string
       {summary}
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="min-w-0 text-sm">
-          <span className="font-extrabold tabular-nums">{formatPaise(order.total_paise)}</span>
+          <span className="font-bold tabular-nums">{formatPaise(order.total_paise)}</span>
           <span className="text-[var(--text-muted)]"> &middot; {clock(new Date(order.created_at))}</span>
         </p>
         <span className="shrink-0 text-sm font-bold text-[var(--leaf-ink)]">Track order &rsaquo;</span>
@@ -201,7 +201,7 @@ function PastCard({ order }: { order: ListedOrder }) {
             {order.order_code ? `${order.order_code} · ` : ''}
             {clock(new Date(order.created_at))}
           </p>
-          <h4 className="line-clamp-2 font-display text-xl leading-tight font-extrabold tracking-[-0.03em]">{order.seller?.shop_name ?? 'Shop'}</h4>
+          <h4 className="line-clamp-2 font-display text-xl leading-tight font-bold tracking-[-0.015em]">{order.seller?.shop_name ?? 'Shop'}</h4>
         </div>
         <Badge tone={tone} className="shrink-0">
           {STATUS_LABEL[order.status]}
@@ -226,10 +226,10 @@ function PastCard({ order }: { order: ListedOrder }) {
               <div className="mt-auto flex items-end justify-between gap-2 pt-1">
                 <p className="text-sm font-semibold text-[var(--text-muted)] tabular-nums">
                   {item.unit_price_paise !== undefined && `${formatPaise(item.unit_price_paise)} × `}
-                  <span className="font-extrabold text-[var(--text)]">{item.quantity}</span>
+                  <span className="font-bold text-[var(--text)]">{item.quantity}</span>
                 </p>
                 {item.line_total_paise !== undefined && (
-                  <p className="font-display font-extrabold tabular-nums">{formatPaise(item.line_total_paise)}</p>
+                  <p className="font-display font-bold tabular-nums">{formatPaise(item.line_total_paise)}</p>
                 )}
               </div>
             </div>
@@ -241,7 +241,7 @@ function PastCard({ order }: { order: ListedOrder }) {
         {order.order_items.length > 1 && order.subtotal_paise !== undefined && (
           <div className="flex items-center justify-between">
             <dt className="font-semibold text-[var(--text-muted)]">Subtotal</dt>
-            <dd className="font-display font-extrabold tabular-nums">{formatPaise(order.subtotal_paise)}</dd>
+            <dd className="font-display font-bold tabular-nums">{formatPaise(order.subtotal_paise)}</dd>
           </div>
         )}
         {order.delivery_fee_paise !== undefined && (
@@ -255,7 +255,7 @@ function PastCard({ order }: { order: ListedOrder }) {
             Total
             {order.payment_mode && <span className="font-semibold text-[var(--text-muted)]"> &middot; {PAID_BY[order.payment_mode]}</span>}
           </dt>
-          <dd className={cn('font-display text-base font-extrabold tabular-nums', delivered ? 'text-brand-600' : 'text-[var(--text-muted)]')}>
+          <dd className={cn('font-display text-base font-bold tabular-nums', delivered ? 'text-brand-600' : 'text-[var(--text-muted)]')}>
             {formatPaise(order.total_paise)}
           </dd>
         </div>

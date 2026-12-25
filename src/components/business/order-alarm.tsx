@@ -112,7 +112,7 @@ export function OrderAlarm() {
           {silent ? 'Tap anywhere to hear the ring.' : 'Accept or decline to stop the ring.'}
         </span>
         {!onOrdersPage && (
-          <Link href="/business/orders" className="rounded-full bg-white px-4 py-1.5 font-extrabold text-brand-600">
+          <Link href="/business/orders" className="rounded-full bg-white px-4 py-1.5 font-bold text-brand-600">
             Open orders
           </Link>
         )}

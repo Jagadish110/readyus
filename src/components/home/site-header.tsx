@@ -36,7 +36,8 @@ export function SiteHeader() {
     <header
       className={cn(
         'sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300',
-        lifted ? 'glass shadow-[0_10px_30px_rgb(28_22_20/0.07)]' : 'bg-transparent'
+        'border-b border-[var(--line)] bg-[var(--surface)]',
+        lifted && 'shadow-[0_10px_30px_rgb(28_22_20/0.07)]'
       )}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-5 sm:px-8 lg:px-10">
@@ -51,35 +52,37 @@ export function SiteHeader() {
               href={item.href}
               className={cn(
                 'relative rounded-full px-4 py-2 text-[0.94rem] font-semibold transition-colors',
-                index === 0
-                  ? 'text-[var(--leaf-ink)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--leaf-soft)] hover:text-[var(--leaf-ink)]'
+                index === 0 ? 'text-brand-600' : 'text-[var(--text-muted)] hover:text-brand-600'
               )}
             >
               {item.label}
               {index === 0 && (
-                <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-leaf-500" />
+                <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brand-500" />
               )}
             </Link>
           ))}
         </nav>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <label className="hidden h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] pr-2 pl-4 shadow-xs transition-colors focus-within:border-leaf-400 md:flex">
-            <SearchIcon className="size-4 text-[var(--text-muted)]" />
-            <input
-              type="search"
-              placeholder="Search biryani, dosa, rice…"
-              className="w-44 bg-transparent text-sm outline-none placeholder:text-ink-400 lg:w-36 xl:w-52"
-            />
-          </label>
+          <form action="/search" role="search" className="hidden md:block">
+            <label className="flex h-11 items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] pr-2 pl-3.5 transition-colors focus-within:border-brand-400">
+              <SearchIcon className="size-4 text-[var(--text-muted)]" />
+              <span className="sr-only">Search</span>
+              <input
+                name="q"
+                type="search"
+                placeholder="Search biryani, dosa, rice…"
+                className="w-44 bg-transparent text-sm outline-none placeholder:text-ink-400 lg:w-40 xl:w-56"
+              />
+            </label>
+          </form>
 
           <ThemeToggle className="hidden lg:inline-flex" />
 
           <Link
             href="/cart"
             aria-label="Cart"
-            className="grid size-11 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] shadow-xs transition-[transform,border-color,color] hover:-translate-y-0.5 hover:border-leaf-400 hover:text-[var(--leaf-ink)]"
+            className="grid size-11 place-items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-brand-400 hover:text-brand-600"
           >
             <CartIcon className="size-5" />
           </Link>
@@ -89,7 +92,7 @@ export function SiteHeader() {
           ) : (
           <Link
             href="/sign-up"
-            className="hidden h-11 items-center rounded-full bg-leaf-600 px-6 text-[0.94rem] font-bold text-white shadow-[0_8px_22px_rgb(36_101_64/0.3)] transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-leaf-700 hover:shadow-[0_14px_30px_rgb(36_101_64/0.36)] active:scale-[0.97] sm:inline-flex"
+            className="hidden h-11 items-center rounded-lg bg-brand-500 px-6 text-[0.94rem] font-semibold text-white transition-colors hover:bg-brand-600 active:scale-[0.98] sm:inline-flex"
           >
             Sign up
           </Link>
@@ -140,7 +143,7 @@ export function SiteHeader() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 font-semibold hover:bg-[var(--leaf-soft)] hover:text-[var(--leaf-ink)]"
+                className="rounded-xl px-4 py-3 font-semibold hover:bg-brand-50 hover:text-brand-600"
               >
                 {item.label}
               </Link>
@@ -149,7 +152,7 @@ export function SiteHeader() {
             <Link
               href="/sign-up"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-xl bg-leaf-600 px-4 py-3 text-center font-bold text-white"
+              className="mt-1 rounded-xl bg-brand-500 px-4 py-3 text-center font-semibold text-white"
             >
               Sign up
             </Link>

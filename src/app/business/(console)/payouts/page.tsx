@@ -70,7 +70,7 @@ export default async function PayoutsPage() {
     <div className="animate-rise grid gap-5">
       <div>
         <Eyebrow>{shop.shop_name}</Eyebrow>
-        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-extrabold tracking-[-0.045em]">
+        <h1 className="mt-2 font-display text-[1.9rem] leading-[1.05] font-bold tracking-[-0.015em]">
           Payouts
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
@@ -81,7 +81,7 @@ export default async function PayoutsPage() {
       <div className="grid grid-cols-3 gap-3">
         {stats.map((stat) => (
           <Card key={stat.label} className="p-4 text-center">
-            <p className="font-display text-xl font-extrabold tracking-[-0.04em] sm:text-2xl">{stat.value}</p>
+            <p className="font-display text-xl font-bold tracking-[-0.015em] sm:text-2xl">{stat.value}</p>
             <p className="mt-1 text-xs leading-tight font-semibold text-[var(--text-muted)]">{stat.label}</p>
           </Card>
         ))}
@@ -89,7 +89,7 @@ export default async function PayoutsPage() {
 
       <Card className="grid gap-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Get paid by UPI</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Get paid by UPI</h2>
           {account && (
             <Badge tone={ACCOUNT_BADGE[account.status].tone}>{ACCOUNT_BADGE[account.status].label}</Badge>
           )}
@@ -161,7 +161,7 @@ export default async function PayoutsPage() {
 
       <Card className="grid gap-3 p-5 sm:p-6">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-lg font-extrabold tracking-[-0.03em]">Online payments</h2>
+          <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Online payments</h2>
           {refunded > 0 && (
             <span className="text-xs font-semibold text-[var(--text-muted)]">{formatPaise(refunded)} refunded</span>
           )}
