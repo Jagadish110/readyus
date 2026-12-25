@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useLocation, RADIUS_OPTIONS } from '@/lib/state/location';
 import { useCart } from '@/lib/state/cart';
 import { LogoMark } from '@/components/brand/logo';
@@ -10,6 +11,14 @@ import { NotificationCenter } from '@/components/notifications/notification-cent
 import { useChangePulse } from '@/components/motion/use-change-pulse';
 import { AccountLink } from './account-link';
 import { CartIcon, ChevronIcon, PinIcon, SearchIcon } from './icons';
+
+function NavigateIcon({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M21.4 2.6a1 1 0 0 0-1.05-.23l-17 6.5a1 1 0 0 0 .05 1.89l7.07 2.2 2.2 7.07a1 1 0 0 0 1.89.05l6.5-17a1 1 0 0 0-.23-1.05Z" />
+    </svg>
+  );
+}
 
 /**
  * True while the person is scrolling down the page, past the bar's own height; false as soon as they
@@ -40,7 +49,8 @@ function useTuckOnScroll() {
 }
 
 export function AppHeader() {
-  const { location, setRadius, detecting } = useLocation();
+  const { location, setRadius, detecting, locating, useCurrentLocation: requestLocation } = useLocation();
+  const router = useRouter();
   const { count, ready } = useCart();
   // The badge bounces when something lands in the cart.
   const cartPulse = useChangePulse(count, ready);
@@ -56,7 +66,59 @@ export function AppHeader() {
       )}
       style={{ viewTransitionName: 'app-header' }}
     >
-      <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-2.5 px-4 sm:gap-3 sm:px-6">
+      {/* Phones: the Android app's top bar. Profile, the location as an orange pill, and the bell. */}
+      <div className="relative grid h-[72px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3 px-4 md:hidden">
+        <AccountLink />
+        <button
+          type="button"
+          onClick={async () => {
+            if (location) return setRadiusOpen((open) => !open);
+            // No place yet: ask the browser; if it says no, the location page has the other ways in.
+            if (!(await requestLocation())) router.push('/location');
+          }}
+          aria-expanded={location ? radiusOpen : undefined}
+          className="mx-auto flex h-12 max-w-full min-w-0 items-center gap-2 rounded-full bg-brand-500 px-5 text-[0.95rem] font-bold text-white shadow-[0_10px_24px_rgb(255_77_28/0.3)] active:scale-[0.97]"
+        >
+          <NavigateIcon className="size-[18px] shrink-0" />
+          <span className="truncate">
+            {detecting || locating ? 'Finding you…' : location ? location.label.split(',')[0] : 'Turn on location'}
+          </span>
+          {location && (
+            <span className="flex shrink-0 items-center gap-0.5 text-xs font-semibold text-white/85">
+              {location.radiusKm} km <ChevronIcon className={cn('size-3 transition-transform', radiusOpen && 'rotate-90')} />
+            </span>
+          )}
+        </button>
+        <div className="flex justify-end">
+          <NotificationCenter />
+        </div>
+        {radiusOpen && location && (
+          <div className="animate-pop absolute top-full left-1/2 z-50 mt-1 w-60 -translate-x-1/2 rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-2 shadow-xl">
+            {RADIUS_OPTIONS.map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => {
+                  setRadius(option);
+                  setRadiusOpen(false);
+                }}
+                className={cn(
+                  'flex w-full items-center justify-between rounded-[14px] px-3 py-2.5 text-sm font-semibold',
+                  option === location.radiusKm ? 'bg-brand-500/10 text-brand-600' : 'hover:bg-[var(--surface-subtle)]'
+                )}
+              >
+                Shops within {option} km
+                {option === location.radiusKm && <span aria-hidden>✓</span>}
+              </button>
+            ))}
+            <Link href="/location" onClick={() => setRadiusOpen(false)} className="mt-1 block rounded-[14px] px-3 py-2.5 text-sm font-bold text-brand-600 hover:bg-brand-500/10">
+              Change location
+            </Link>
+          </div>
+        )}
+      </div>
+
+      <div className="mx-auto hidden h-[72px] w-full max-w-6xl items-center gap-2.5 px-4 sm:gap-3 sm:px-6 md:flex">
         <Link href="/" aria-label="Localty home" className="shrink-0">
           <LogoMark className="size-10" />
         </Link>

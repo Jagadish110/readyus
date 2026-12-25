@@ -72,40 +72,46 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
   );
 
   if (layout === 'tile') {
-    // The app's card: photo, delivery time and rating, name, price, and a full-width ADD TO CART button.
-    const minutes = deliveryMinutes(product.distance_km, product.eta_minutes);
+    // The app's card: square photo, name, rating, then the price beside a square orange + button.
+    const rated = product.rating > 0 && product.rating_count > 0;
     return (
-      <article className={cn('group flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)] transition-[transform,box-shadow] hover:-translate-y-1 hover:ring-brand-500', (soldOut || product.business_open === false) && 'opacity-65')}>
-        <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="tile relative block aspect-[4/3] w-full bg-[var(--tile)]">
+      <article className={cn('group flex h-full flex-col rounded-[22px] bg-[var(--surface)] p-2 shadow-sm ring-1 ring-[var(--line)] transition-[transform,box-shadow] hover:-translate-y-1 hover:ring-brand-500', (soldOut || product.business_open === false) && 'opacity-65')}>
+        <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="tile relative block aspect-square w-full overflow-hidden rounded-[18px] bg-[var(--tile)]">
           {photo('(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 270px')}
-          {off !== null && <span className="absolute top-2.5 left-2.5 rounded-full bg-brand-500 px-2.5 py-1 text-[0.68rem] font-bold text-white">{off}% OFF</span>}
+          {off !== null && <span className="absolute top-2 left-2 rounded-full bg-brand-500 px-2.5 py-1 text-[0.68rem] font-bold text-white">{off}% OFF</span>}
           {(soldOut || product.business_open === false) && (
-            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-bold text-white">{soldOut ? 'Sold out' : 'Closed'}</span>
+            <span className="absolute bottom-2 left-2 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-bold text-white">{soldOut ? 'Sold out' : 'Closed'}</span>
           )}
         </Link>
-        <div className="flex flex-1 flex-col gap-2 p-3">
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] pb-2 text-xs font-medium text-[var(--text-muted)]">
-            <span className="inline-flex min-w-0 items-center gap-1">
-              <ClockIcon className="size-3.5 shrink-0 text-success" />
-              <span className="truncate">{Math.max(5, minutes - 5)}–{minutes + 5} min</span>
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1">
-              <StarIcon className="size-3.5 text-saffron-500" />
-              {product.rating > 0 && product.rating_count > 0 ? `${Number(product.rating).toFixed(1).replace(/\.0$/, '')} (${product.rating_count})` : 'New'}
-            </span>
-          </div>
+        <div className="flex flex-1 flex-col gap-1 px-1.5 pt-2.5 pb-1">
           <div className="flex items-start gap-1.5">
             <VegMark type={product.veg_type} />
             <Link href={`/product/${product.id}`} transitionTypes={FORWARD} className="min-w-0 flex-1">
-              <h3 className="line-clamp-2 text-[0.95rem] leading-snug font-semibold">{product.name}</h3>
+              <h3 className="truncate text-[0.98rem] leading-snug font-semibold">{product.name}</h3>
             </Link>
           </div>
+          <p className="flex items-center gap-1 text-[0.8rem] text-[var(--text-muted)]">
+            <StarIcon className="size-3.5 shrink-0 text-saffron-500" />
+            {rated ? (
+              <>
+                <span className="font-semibold text-[var(--text)]">{Number(product.rating).toFixed(1)}</span>
+                <span className="truncate">({product.rating_count} {product.rating_count === 1 ? 'rating' : 'ratings'})</span>
+              </>
+            ) : (
+              <span>New</span>
+            )}
+          </p>
           {combo && <p className="truncate text-xs font-semibold">{comboTag} {combo}</p>}
-          {unit && <p className="truncate text-[0.7rem] text-[var(--text-muted)]">{unit}</p>}
           {shopLine}
-          <div className="mt-auto flex flex-col gap-2 pt-1">
-            {price}
-            <CartControl product={product} full />
+          <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+            <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
+              {sized && <span className="text-xs font-semibold text-[var(--text-muted)]">from</span>}
+              <span className="font-display text-xl font-bold tracking-[-0.015em]">{formatRupees(product.price)}</span>
+              {!sized && product.mrp && product.mrp > product.price && (
+                <span className="text-xs font-semibold text-ink-400 line-through">{formatRupees(product.mrp)}</span>
+              )}
+            </span>
+            <CartControl product={product} square />
           </div>
         </div>
       </article>
@@ -239,11 +245,11 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
 }
 
 /** A product with sizes or extras is chosen in a sheet; any other is added straight from the menu. */
-function CartControl({ product, full }: { product: NearbyProduct; /** Stretches across the card and reads ADD TO CART. */ full?: boolean }) {
+function CartControl({ product, full, square }: { product: NearbyProduct; /** Stretches across the card and reads ADD TO CART. */ full?: boolean; /** The app's square orange + button. */ square?: boolean }) {
   return product.variants?.length || product.extras?.length ? (
-    <SizedCartControl product={product} full={full} />
+    <SizedCartControl product={product} full={full} square={square} />
   ) : (
-    <SingleCartControl product={product} full={full} />
+    <SingleCartControl product={product} full={full} square={square} />
   );
 }
 
@@ -251,7 +257,7 @@ function CartControl({ product, full }: { product: NearbyProduct; /** Stretches 
  * ADD opens the sheet: sizes, or sizes and extras. Once some are in the cart the button says how many
  * (across sizes and extras) and opens the sheet again.
  */
-function SizedCartControl({ product, full }: { product: NearbyProduct; full?: boolean }) {
+function SizedCartControl({ product, full, square }: { product: NearbyProduct; full?: boolean; square?: boolean }) {
   const { quantityOf, ready } = useCart();
   const quantity = quantityOf(product.id);
   const swapped = useChangePulse(quantity > 0 ? 1 : 0, ready);
@@ -273,10 +279,12 @@ function SizedCartControl({ product, full }: { product: NearbyProduct; full?: bo
             ? 'bg-[var(--surface)] text-brand-600 ring-2 ring-brand-500'
             : 'bg-brand-500 text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] hover:-translate-y-0.5 hover:bg-brand-600',
           swapped.count > 0 && 'animate-pop',
-          full && 'w-full shadow-none'
+          full && 'w-full shadow-none',
+          square && 'grid size-11 min-w-0 place-items-center rounded-[14px] px-0 shadow-none'
         )}
+        aria-label={square ? `Add ${product.name}` : undefined}
       >
-        {closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : quantity > 0 ? `${quantity} added` : full ? 'ADD TO CART' : 'ADD'}
+        {square && !closed && !soldOut ? (quantity > 0 ? quantity : <PlusIcon className="size-5" />) : closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : quantity > 0 ? `${quantity} added` : full ? 'ADD TO CART' : 'ADD'}
       </button>
       {open && <VariantSheet product={product} onClose={close} />}
     </>
@@ -284,7 +292,7 @@ function SizedCartControl({ product, full }: { product: NearbyProduct; full?: bo
 }
 
 /** Add, or the − count + stepper once the dish is in the cart. Every target is at least 44px. */
-function SingleCartControl({ product, full }: { product: NearbyProduct; full?: boolean }) {
+function SingleCartControl({ product, full, square }: { product: NearbyProduct; full?: boolean; square?: boolean }) {
   const { add, setQuantity, quantityOf, ready } = useCart();
   const quantity = quantityOf(product.id);
   // ADD pops into the stepper (and back) only when the person just did it, never on page load.
@@ -314,10 +322,13 @@ function SingleCartControl({ product, full }: { product: NearbyProduct; full?: b
         className={cn(
           'h-11 min-w-[5.5rem] shrink-0 rounded-full bg-brand-500 px-5 text-sm font-bold tracking-wide text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:bg-brand-600 active:scale-95 disabled:pointer-events-none disabled:bg-ink-400 disabled:shadow-none',
           swapped.count > 0 && 'animate-pop',
-          full && 'w-full shadow-none'
+          full && 'w-full shadow-none',
+          square && !closed && !soldOut && 'grid size-11 min-w-0 place-items-center rounded-[14px] px-0 shadow-none',
+          square && (closed || soldOut) && 'h-9 min-w-0 rounded-[12px] px-2.5 text-[0.7rem] shadow-none'
         )}
+        aria-label={square && !closed && !soldOut ? `Add ${product.name}` : undefined}
       >
-        {closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : full ? 'ADD TO CART' : 'ADD'}
+        {square && !closed && !soldOut ? <PlusIcon className="size-5" /> : closed ? 'CLOSED' : soldOut ? 'SOLD OUT' : full ? 'ADD TO CART' : 'ADD'}
       </button>
     );
   }
@@ -327,6 +338,7 @@ function SingleCartControl({ product, full }: { product: NearbyProduct; full?: b
       className={cn(
         'flex h-11 shrink-0 items-center rounded-full bg-brand-500 text-white shadow-[0_8px_20px_rgb(255_77_28/0.3)]',
         full && 'w-full justify-between shadow-none',
+        square && 'rounded-[14px] shadow-none [&>button]:w-9',
         swapped.count > 0 && 'animate-pop'
       )}
     >

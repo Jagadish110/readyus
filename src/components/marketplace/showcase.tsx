@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useLocation } from '@/lib/state/location';
 import { formatRupees } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { PinIcon } from '@/components/shell/icons';
+import { HeartIcon, PinIcon, PlusIcon, StarIcon } from '@/components/shell/icons';
 import { CardRow, CategoryTiles, HeroCarousel, SearchAndMode, SectionHead, seeAllClass, type Mode } from './home-design';
 
 /**
@@ -83,6 +83,20 @@ const DISHES: Record<Mode, Dish[]> = {
 };
 
 const ALL_DISHES = [...DISHES.food, ...DISHES.items];
+
+// Sample stars, the same the Android app shows on its sample menu; only real shops carry real ratings.
+const SAMPLE_STARS: Record<string, [number, number]> = {
+  'Crispy Fried Chicken (4 pcs)': [4.4, 496], 'Chicken Dum Biryani': [4.8, 303], 'Chicken Burger Meal': [4.6, 343],
+  'Cheese Pizza': [4.6, 59], 'Salted French Fries': [4.2, 272], 'Chilled Cola (500 ml)': [4.3, 493],
+  'Masala Dosa': [4.6, 518], 'Ice Cream Cone': [4.8, 498]
+};
+function sampleRating(name: string) {
+  const known = SAMPLE_STARS[name];
+  if (known) return { rating: known[0], count: known[1] };
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return { rating: 4.1 + (h % 8) / 10, count: 40 + (h % 480) };
+}
 const BASKET_KEY = 'localty.sampleCart';
 
 /** The sample picks, kept for this tab so switching Food / Items or reloading does not lose them. */
@@ -116,12 +130,12 @@ function useSampleCart() {
 
 function Stepper({ name, quantity, change }: { name: string; quantity: number; change: (name: string, by: number) => void }) {
   return (
-    <div className="flex h-11 w-full items-center justify-between rounded-full bg-brand-500 text-white">
-      <button type="button" aria-label={`Remove one ${name}`} onClick={() => change(name, -1)} className="grid size-11 place-items-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
+    <div className="flex h-11 shrink-0 items-center rounded-[14px] bg-brand-500 text-white">
+      <button type="button" aria-label={`Remove one ${name}`} onClick={() => change(name, -1)} className="grid h-11 w-8 place-items-center rounded-[14px] text-xl font-bold hover:bg-white/20 active:scale-90">
         −
       </button>
-      <span className="text-sm font-bold tabular-nums" aria-live="polite">{quantity}</span>
-      <button type="button" aria-label={`Add one ${name}`} onClick={() => change(name, 1)} className="grid size-11 place-items-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
+      <span className="min-w-4 text-center text-sm font-bold tabular-nums" aria-live="polite">{quantity}</span>
+      <button type="button" aria-label={`Add one ${name}`} onClick={() => change(name, 1)} className="grid h-11 w-8 place-items-center rounded-[14px] text-xl font-bold hover:bg-white/20 active:scale-90">
         +
       </button>
     </div>
@@ -151,7 +165,7 @@ export function Showcase({ mode }: { mode: Mode }) {
     <div className="flex min-w-0 flex-col gap-5 sm:gap-7">
       <SearchAndMode mode={mode} />
 
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-brand-500/10 px-4 py-3">
+      <div className="hidden flex-wrap items-center gap-3 rounded-2xl bg-brand-500/10 px-4 py-3 md:flex">
         <PinIcon className="size-5 shrink-0 text-brand-600" />
         <p className="min-w-0 flex-1 text-sm font-semibold leading-snug">Sample menu. Turn on location for shops near you.</p>
         <Button size="sm" variant="primary" loading={locating} onClick={() => { setTried(true); void requestLocation(); }}>
@@ -183,25 +197,39 @@ export function Showcase({ mode }: { mode: Mode }) {
           }
         />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {dishes.map((d) => (
-            <li key={d.name} className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--surface)] shadow-sm ring-1 ring-[var(--line)]">
-              <button type="button" onClick={ask} aria-label={`Photo of ${d.name}`} className="relative block aspect-[4/3] w-full bg-[var(--tile)]">
-                <Image src={d.photo} alt="" fill sizes="(max-width: 640px) 46vw, 270px" className="object-cover" />
-              </button>
-              <div className="flex flex-1 flex-col gap-2 p-3">
-                <p className="truncate border-b border-[var(--line)] pb-2 text-xs font-medium text-[var(--text-muted)]">{d.from}</p>
-                <h3 className="line-clamp-2 text-[0.95rem] leading-snug font-semibold">{d.name}</h3>
-                <p className="mt-auto font-display text-lg font-bold tracking-[-0.01em]">{formatRupees(d.price)}</p>
-                {cart.basket[d.name] ? (
-                  <Stepper name={d.name} quantity={cart.basket[d.name]!} change={cart.change} />
-                ) : (
-                  <button type="button" onClick={() => cart.change(d.name, 1)} className="h-11 rounded-full bg-brand-500 text-[0.8rem] font-bold tracking-wide text-white transition-transform hover:bg-brand-600 active:scale-95">
-                    ADD TO CART
+          {dishes.map((d) => {
+            const stars = sampleRating(d.name);
+            return (
+              <li key={d.name} className="flex flex-col rounded-[22px] bg-[var(--surface)] p-2 shadow-sm ring-1 ring-[var(--line)]">
+                <div className="relative">
+                  <button type="button" onClick={ask} aria-label={`Photo of ${d.name}`} className="relative block aspect-square w-full overflow-hidden rounded-[18px] bg-[var(--tile)]">
+                    <Image src={d.photo} alt="" fill sizes="(max-width: 640px) 46vw, 270px" className="object-cover" />
                   </button>
-                )}
-              </div>
-            </li>
-          ))}
+                  <button type="button" onClick={ask} aria-label={`Like ${d.name}`} className="absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-white text-ink-900 shadow-sm active:scale-90">
+                    <HeartIcon className="size-[18px]" />
+                  </button>
+                </div>
+                <div className="flex flex-1 flex-col gap-1 px-1.5 pt-2.5 pb-1">
+                  <h3 className="truncate text-[0.98rem] leading-snug font-semibold">{d.name}</h3>
+                  <p className="flex items-center gap-1 text-[0.8rem] text-[var(--text-muted)]">
+                    <StarIcon className="size-3.5 shrink-0 text-saffron-500" />
+                    <span className="font-semibold text-[var(--text)]">{stars.rating.toFixed(1)}</span>
+                    <span className="truncate">({stars.count} ratings)</span>
+                  </p>
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                    <span className="font-display text-xl font-bold tracking-[-0.015em]">{formatRupees(d.price)}</span>
+                    {cart.basket[d.name] ? (
+                      <Stepper name={d.name} quantity={cart.basket[d.name]!} change={cart.change} />
+                    ) : (
+                      <button type="button" aria-label={`Add ${d.name}`} onClick={() => cart.change(d.name, 1)} className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-brand-500 text-white transition-transform hover:bg-brand-600 active:scale-95">
+                        <PlusIcon className="size-5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -209,7 +237,7 @@ export function Showcase({ mode }: { mode: Mode }) {
       {cart.count > 0 && <div aria-hidden className="h-16" />}
 
       {cart.count > 0 && !sheet && !location && (
-        <div className="fixed inset-x-0 bottom-[5.5rem] z-40 px-4 md:bottom-6">
+        <div className="fixed inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] z-40 px-4 md:bottom-6">
           <button
             type="button"
             onClick={() => setSheet('cart')}

@@ -21,7 +21,7 @@ export function CartBar() {
     <div
       // Named so it holds still while pages slide (see the page transition rules in globals.css).
       style={{ viewTransitionName: 'action-bar' }}
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-30 px-4 md:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] z-30 px-4 md:hidden"
     >
       <Link
         href="/cart"
