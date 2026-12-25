@@ -55,6 +55,8 @@ export async function WorkAccount({
       <SignOutForm action={signOutAction} />
 
       <p className="text-center text-sm text-[var(--text-muted)]">
+        <Link className="font-semibold text-[var(--leaf-ink)] underline" href="/choose-role">Change role</Link>
+        {' · '}
         <Link className="font-semibold text-[var(--leaf-ink)] underline" href="/delete-account">How account closure works</Link>
         {' · '}
         <Link className="font-semibold text-[var(--leaf-ink)] underline" href="/legal/privacy">Privacy</Link>

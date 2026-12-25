@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { serverApi } from '@/lib/api/server';
 import { Eyebrow } from '@/components/ui/card';
-import { BikeIcon, ChevronIcon, HeartIcon, OrdersIcon, ShieldIcon, StoreIcon } from '@/components/shell/icons';
+import { BikeIcon, ChevronIcon, HeartIcon, OrdersIcon, ShieldIcon, StoreIcon, GridIcon } from '@/components/shell/icons';
 import { signOut } from './actions';
 import { SignOutForm } from '@/components/account/sign-out-form';
 import { AddressBook } from '@/components/account/address-book';
@@ -109,7 +109,8 @@ export default async function AccountPage() {
               : []),
             ...(held.includes('admin')
               ? [{ href: '/admin', label: 'Admin console', hint: 'Approvals, shops and orders', Icon: ShieldIcon }]
-              : [])
+              : []),
+            { href: '/choose-role', label: 'Change role', hint: 'Order, run a shop or deliver', Icon: GridIcon }
           ].map(({ href, label, hint, Icon }) => (
             <li key={href}>
               <Link

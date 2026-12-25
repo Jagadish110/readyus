@@ -43,17 +43,33 @@ type Audience = 'customer' | 'rider' | 'admin';
  * Words and links that differ for delivery partners, who have their own door at /delivery/login, and for
  * staff, whose door at /admin/login takes an email and password only: no Google, no codes, no sign-up.
  */
-const COPY: Record<Audience, { eyebrow: string; signUp: string; signIn: string; signUpBody: string; signInBody: string; home: string; signInHref: string; signUpHref: string; next: string }> = {
+const COPY: Record<
+  Audience,
+  {
+    eyebrow: string;
+    signUp: string;
+    signIn: string;
+    signUpBody: string;
+    signInBody: string;
+    home: string;
+    signInHref: string;
+    signUpHref: string;
+    next: string;
+    /** "Not a customer?" before the Change role link. Only the customer (and seller) login offers it. */
+    notThis: string | null;
+  }
+> = {
   customer: {
     eyebrow: 'Localty account',
     signUp: 'Create your account',
     signIn: 'Welcome back',
     signUpBody: 'One account works for shopping, selling and delivering.',
-    signInBody: 'Log in to pick up where you left off.',
+    signInBody: 'Log in to see your cart and orders.',
     home: '/browse',
     signInHref: '/sign-in',
     signUpHref: '/sign-up',
-    next: '/browse'
+    next: '/browse',
+    notThis: 'Not a customer?'
   },
   rider: {
     eyebrow: 'Delivery partner',
@@ -64,7 +80,8 @@ const COPY: Record<Audience, { eyebrow: string; signUp: string; signIn: string; 
     home: '/',
     signInHref: '/delivery/login',
     signUpHref: '/delivery/login?mode=sign-up',
-    next: '/delivery'
+    next: '/delivery',
+    notThis: null
   },
   admin: {
     eyebrow: 'Localty admin',
@@ -75,15 +92,36 @@ const COPY: Record<Audience, { eyebrow: string; signUp: string; signIn: string; 
     home: '/',
     signInHref: '/admin/login',
     signUpHref: '/admin/login',
-    next: '/admin'
+    next: '/admin',
+    notThis: null
   }
 };
 
+/** A seller sent here on the way to their dashboard (/business) is told so, and offered the other roles. */
+const SELLER = { signInBody: 'Log in to run your shop and see its orders.', signUpBody: 'Create your account, then list your shop.', notThis: 'Not a seller?' };
+
+/** The round back button of the phone login, as in the app. Goes back, or home when there is nowhere to go back to. */
+function BackButton({ home }: { home: string }) {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      aria-label="Back"
+      onClick={() => (window.history.length > 1 ? router.back() : router.push(home))}
+      className="mb-8 grid size-12 place-items-center rounded-full bg-[var(--surface)] ring-1 ring-[var(--line)] transition-transform active:scale-95 sm:hidden"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-6" aria-hidden>
+        <path d="m15 6-6 6 6 6" />
+      </svg>
+    </button>
+  );
+}
+
 export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience?: Audience }) {
-  const copy = COPY[audience];
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeNext(params.get('next'), copy.next);
+  const next = safeNext(params.get('next'), COPY[audience].next);
+  const copy = audience === 'customer' && next.startsWith('/business') ? { ...COPY[audience], ...SELLER } : COPY[audience];
 
   // Staff log in with an email and password only.
   const passwordOnly = audience === 'admin';
@@ -188,36 +226,38 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
     });
   }
 
+  const google = (className: string) => (
+    <Button size="lg" variant="outline" fullWidth loading={pending} onClick={() => run(withGoogle)} className={className}>
+      {!pending && <GoogleMark className="size-5" />}
+      {isSignUp ? 'Sign up with Google' : 'Continue with Google'}
+    </Button>
+  );
+
   return (
     <div>
-      <p className="text-eyebrow uppercase text-[var(--leaf-ink)]">{copy.eyebrow}</p>
-      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em]">
+      <BackButton home={copy.home} />
+      <p className="text-eyebrow uppercase text-[var(--leaf-ink)] max-sm:hidden">{copy.eyebrow}</p>
+      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em] max-sm:mt-0 max-sm:text-[2.5rem] max-sm:tracking-[-0.03em]">
         {isSignUp ? copy.signUp : copy.signIn}
       </h1>
-      <p className="mt-2 text-sm text-[var(--text-muted)]">
+      <p className="mt-2 text-sm text-[var(--text-muted)] max-sm:text-base">
         {isSignUp ? copy.signUpBody : copy.signInBody}
       </p>
 
+      {/* Computers: Google first. Phones get it below the email form, as in the app. */}
       {!passwordOnly && (
+        <div className="max-sm:hidden">
+          {google('mt-6')}
+          <div className="mt-5 flex items-center gap-3 text-xs font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
+            <span className="h-px flex-1 bg-[var(--line)]" />
+            or with
+            <span className="h-px flex-1 bg-[var(--line)]" />
+          </div>
+        </div>
+      )}
+
+      {!passwordOnly && METHODS.length > 1 && (
       <>
-      <Button
-        size="lg"
-        variant="outline"
-        fullWidth
-        loading={pending}
-        onClick={() => run(withGoogle)}
-        className="mt-6"
-      >
-        {!pending && <GoogleMark className="size-5" />}
-        {isSignUp ? 'Sign up with Google' : 'Continue with Google'}
-      </Button>
-
-      <div className="mt-5 flex items-center gap-3 text-xs font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-        <span className="h-px flex-1 bg-[var(--line)]" />
-        or with
-        <span className="h-px flex-1 bg-[var(--line)]" />
-      </div>
-
       <div className="mt-5 inline-flex w-full gap-1 rounded-full border border-[var(--line)] bg-[var(--tile)] p-1.5 shadow-[inset_0_1px_3px_rgb(28_22_20/0.05)]">
         {METHODS.map((item) => (
           <button
@@ -338,19 +378,47 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
       </div>
 
       {!passwordOnly && (
-        <p className="mt-6 text-center text-sm text-[var(--text-muted)]">
+        <div className="sm:hidden">
+          <div className="mt-6 flex items-center gap-4 text-sm text-[var(--text-muted)]">
+            <span className="h-px flex-1 bg-[var(--line)]" />
+            or
+            <span className="h-px flex-1 bg-[var(--line)]" />
+          </div>
+          {google('mt-6')}
+        </div>
+      )}
+
+      {!passwordOnly && (
+        <p className="mt-6 text-center text-sm text-[var(--text-muted)] max-sm:mt-8 max-sm:text-base">
           {isSignUp ? 'Already have an account? ' : 'New to Localty? '}
           <Link href={isSignUp ? copy.signInHref : copy.signUpHref} className="font-bold text-[var(--leaf-ink)] hover:underline">
-            {isSignUp ? 'Log in' : 'Create one'}
+            {isSignUp ? 'Log in' : 'Create an account'}
           </Link>
         </p>
       )}
 
-      <p className="mt-3 text-center">
-        <Link href={copy.home} className="text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--leaf-ink)]">
-          {audience === 'customer' ? 'Continue as guest' : 'Back to Localty'}
+      <p className="mt-3 text-center max-sm:mt-6">
+        <Link
+          href={audience === 'customer' ? '/browse' : copy.home}
+          className={cn(
+            'inline-flex h-11 items-center text-sm font-semibold',
+            audience === 'customer'
+              ? 'text-[var(--leaf-ink)] hover:underline max-sm:text-base max-sm:font-bold'
+              : 'text-[var(--text-muted)] hover:text-[var(--leaf-ink)]'
+          )}
+        >
+          {audience === 'customer' ? 'Skip for now, just browse' : 'Back to Localty'}
         </Link>
       </p>
+
+      {copy.notThis && (
+        <p className="mt-2 text-center text-sm text-[var(--text-muted)] max-sm:mt-4 max-sm:text-base">
+          {copy.notThis}{' '}
+          <Link href="/choose-role" className="font-bold text-[var(--text)] hover:underline">
+            Change role
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
