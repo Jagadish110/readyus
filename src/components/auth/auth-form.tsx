@@ -55,6 +55,8 @@ const COPY: Record<
     signInHref: string;
     signUpHref: string;
     next: string;
+    /** "Not a customer?" before the Change role link, which opens /choose-role. Staff do not get one. */
+    notThis: string | null;
   }
 > = {
   customer: {
@@ -66,7 +68,8 @@ const COPY: Record<
     home: '/browse',
     signInHref: '/sign-in',
     signUpHref: '/sign-up',
-    next: '/browse'
+    next: '/browse',
+    notThis: 'Not a customer?'
   },
   rider: {
     eyebrow: 'Delivery partner',
@@ -77,7 +80,8 @@ const COPY: Record<
     home: '/',
     signInHref: '/delivery/login',
     signUpHref: '/delivery/login?mode=sign-up',
-    next: '/delivery'
+    next: '/delivery',
+    notThis: 'Not a driver?'
   },
   admin: {
     eyebrow: 'Localty admin',
@@ -88,43 +92,13 @@ const COPY: Record<
     home: '/',
     signInHref: '/admin/login',
     signUpHref: '/admin/login',
-    next: '/admin'
+    next: '/admin',
+    notThis: null
   }
 };
 
 /** A seller sent here on the way to their dashboard (/business) is told so. */
-const SELLER = { eyebrow: 'Shop owner', signInBody: 'Log in to run your shop and see its orders.', signUpBody: 'Create your account, then list your shop.' };
-
-type Role = 'customer' | 'owner' | 'driver';
-
-const ROLES: Array<{ id: Role; label: string; signIn: string; signUp: string }> = [
-  { id: 'customer', label: 'Customer', signIn: '/sign-in', signUp: '/sign-up' },
-  { id: 'owner', label: 'Shop owner', signIn: '/sign-in?next=/business', signUp: '/sign-up?next=/business' },
-  { id: 'driver', label: 'Driver', signIn: '/delivery/login', signUp: '/delivery/login?mode=sign-up' }
-];
-
-/** Changes who is logging in without leaving the page. Replaces the address, so Back still leaves the login. */
-function RoleSwitch({ role, isSignUp }: { role: Role; isSignUp: boolean }) {
-  return (
-    <nav aria-label="Log in as" className="flex min-w-0 flex-1 rounded-full bg-[var(--surface)] p-1 ring-1 ring-[var(--line)] sm:mb-6 sm:bg-[var(--tile)]">
-      {ROLES.map(({ id, label, signIn, signUp }) => (
-        <Link
-          key={id}
-          href={isSignUp ? signUp : signIn}
-          replace
-          scroll={false}
-          aria-current={id === role ? 'page' : undefined}
-          className={cn(
-            'flex h-10 flex-auto items-center justify-center rounded-full px-1.5 text-[0.82rem] font-bold whitespace-nowrap transition-colors duration-200 sm:text-sm',
-            id === role ? 'bg-leaf-600 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-          )}
-        >
-          {label}
-        </Link>
-      ))}
-    </nav>
-  );
-}
+const SELLER = { eyebrow: 'Shop owner', signInBody: 'Log in to run your shop and see its orders.', signUpBody: 'Create your account, then list your shop.', notThis: 'Not a shop owner?' };
 
 /** The round back button of the phone login, as in the app. Goes back, or home when there is nowhere to go back to. */
 function BackButton({ home }: { home: string }) {
@@ -148,8 +122,6 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
   const params = useSearchParams();
   const next = safeNext(params.get('next'), COPY[audience].next);
   const copy = audience === 'customer' && next.startsWith('/business') ? { ...COPY[audience], ...SELLER } : COPY[audience];
-
-  const role: Role = audience === 'rider' ? 'driver' : next.startsWith('/business') ? 'owner' : 'customer';
 
   // Staff log in with an email and password only.
   const passwordOnly = audience === 'admin';
@@ -263,12 +235,16 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
 
   return (
     <div>
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center justify-between sm:hidden">
         <BackButton home={copy.home} />
-        {!passwordOnly && <RoleSwitch role={role} isSignUp={isSignUp} />}
+        {audience === 'customer' && (
+          <Link href="/browse" className="-mr-2 inline-flex h-11 items-center px-2 text-sm font-semibold text-[var(--leaf-ink)]">
+            Skip for now
+          </Link>
+        )}
       </div>
       <p className="text-eyebrow uppercase text-[var(--leaf-ink)] max-sm:hidden">{copy.eyebrow}</p>
-      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em] max-sm:mt-[clamp(1rem,3.5svh,2.5rem)]">
+      <h1 className="mt-2 font-display text-[1.9rem] leading-tight font-bold tracking-[-0.015em] max-sm:mt-[clamp(0.5rem,calc(24svh-9.1rem),2.5rem)]">
         {isSignUp ? copy.signUp : copy.signIn}
       </h1>
       <p className="mt-2 text-sm text-[var(--text-muted)] max-sm:mt-1">
@@ -330,7 +306,7 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
         </p>
       )}
 
-      <div className="mt-5 grid gap-3.5 max-sm:gap-2.5 max-sm:mt-[clamp(0.75rem,2.5svh,1.5rem)]">
+      <div className="mt-5 grid gap-3.5 max-sm:gap-2.5 max-sm:mt-[clamp(0.75rem,2svh,1.5rem)]">
         {method === 'phone' && (
           <>
             <Field
@@ -413,38 +389,47 @@ export function AuthForm({ mode, audience = 'customer' }: { mode: Mode; audience
 
       {!passwordOnly && (
         <div className="sm:hidden">
-          <div className="mt-3 flex items-center gap-4 text-sm text-[var(--text-muted)]">
+          <div className="mt-2 flex items-center gap-4 text-sm text-[var(--text-muted)]">
             <span className="h-px flex-1 bg-[var(--line)]" />
             or
             <span className="h-px flex-1 bg-[var(--line)]" />
           </div>
-          {google('mt-3 h-12')}
+          {google('mt-2 h-12')}
         </div>
       )}
 
       {!passwordOnly && (
         <p className="mt-6 text-center text-sm text-[var(--text-muted)] max-sm:mt-2">
           {isSignUp ? 'Already have an account? ' : 'New to Localty? '}
-          <Link href={isSignUp ? copy.signInHref : copy.signUpHref} className="inline-flex items-center font-bold text-[var(--leaf-ink)] hover:underline max-sm:h-10">
+          <Link href={isSignUp ? copy.signInHref : copy.signUpHref} className="inline-flex items-center font-bold text-[var(--leaf-ink)] hover:underline max-sm:h-8">
             {isSignUp ? 'Log in' : 'Create an account'}
           </Link>
         </p>
       )}
 
-      {/* Phones have the Back button for this, so only the customer log in keeps the shortcut there. */}
-      <p className={cn('mt-3 text-center max-sm:mt-0', !passwordOnly && (role !== 'customer' || isSignUp) && 'max-sm:hidden')}>
+      {/* Phones have Back and Skip at the top instead. */}
+      <p className="mt-3 text-center max-sm:hidden">
         <Link
           href={audience === 'customer' ? '/browse' : copy.home}
           className={cn(
             'inline-flex h-11 items-center text-sm font-semibold',
             audience === 'customer'
-              ? 'text-[var(--leaf-ink)] hover:underline max-sm:h-10'
+              ? 'text-[var(--leaf-ink)] hover:underline'
               : 'text-[var(--text-muted)] hover:text-[var(--leaf-ink)]'
           )}
         >
           {audience === 'customer' ? 'Skip for now, just browse' : 'Back to Localty'}
         </Link>
       </p>
+
+      {copy.notThis && (
+        <p className="mt-2 text-center text-sm text-[var(--text-muted)] max-sm:mt-0">
+          {copy.notThis}{' '}
+          <Link href="/choose-role" className="inline-flex items-center font-bold text-[var(--text)] underline underline-offset-4 max-sm:h-8">
+            Change role
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
