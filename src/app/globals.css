@@ -499,6 +499,49 @@
   animation-delay: var(--d, 0ms);
 }
 .hero-blob { animation: hero-drift 14s ease-in-out infinite; }
+
+/* The hero's till receipt (zigzag torn edge, prints downwards, then gets stamped) and its hanging shop sign. */
+.bill-paper {
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / 12px 6px repeat-x;
+  animation: bill-print 1.3s steps(14) 0.45s both;
+}
+.bill-stamp { animation: bill-stamp 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) 1.9s both; }
+.hero-sign { transform-origin: top center; animation: hero-sign 2.6s ease-in-out 0.5s both; }
+/* With a cursor: the sign swings on its strings, and the magnifier looks around. */
+@media (hover: hover) {
+  .hero-sign:hover .sign-swing { transform-origin: top center; animation: sign-swing 1.4s ease-in-out; }
+  .search-hover:hover .search-icon { color: var(--color-brand-500); animation: search-look 1s ease-in-out; }
+}
+@keyframes sign-swing {
+  0%, 100% { transform: none; }
+  18% { transform: rotate(10deg); }
+  40% { transform: rotate(-8deg); }
+  62% { transform: rotate(5deg); }
+  82% { transform: rotate(-2deg); }
+}
+@keyframes search-look {
+  0%, 100% { transform: none; }
+  25% { transform: translate(3px, -3px) scale(1.2); }
+  50% { transform: translate(4px, 2px) scale(1.2); }
+  75% { transform: translate(-1px, 3px) scale(1.2); }
+}
+@keyframes bill-print {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes bill-stamp {
+  from { opacity: 0; transform: scale(1.8); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-sign {
+  0% { transform: rotate(9deg); }
+  25% { transform: rotate(-6deg); }
+  50% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-up, .hero-blob { animation: none; }
+  .hero-up, .hero-blob, .bill-paper, .bill-stamp, .hero-sign, .hero-sign:hover .sign-swing, .search-hover:hover .search-icon { animation: none; }
 }

@@ -19,12 +19,6 @@ const CUSTOMER_ONLY = ['/checkout', '/orders', '/account', '/favourites'];
 /** Pages under a guarded prefix that must stay open to someone who is not signed in. */
 const PUBLIC = ['/delivery/login', '/admin/login'];
 
-const PHONE = /Android.+Mobile|iPhone|iPod|Windows Phone|Mobile Safari|Opera Mini/i;
-const BOT = /bot|crawl|spider|slurp|lighthouse|preview/i;
-function isPhone(userAgent: string) {
-  return PHONE.test(userAgent) && !BOT.test(userAgent);
-}
-
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -55,16 +49,6 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   if (PUBLIC.includes(path)) return response;
-
-  // On a phone the site opens like the Android app: the home screen of shops and dishes, at the same address.
-  // Computers keep the landing page. Search engines always get the landing page, so it stays indexed.
-  if (path === '/' && isPhone(request.headers.get('user-agent') ?? '')) {
-    const target = request.nextUrl.clone();
-    target.pathname = '/browse';
-    const rewritten = NextResponse.rewrite(target, { request });
-    response.cookies.getAll().forEach((cookie) => rewritten.cookies.set(cookie));
-    return rewritten;
-  }
 
   const guarded = GUARDED.find((entry) => path.startsWith(entry.prefix));
   // The Orders and Account tabs open for guests too, as in the app: each shows a guest screen with Log in.

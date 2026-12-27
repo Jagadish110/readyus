@@ -65,14 +65,14 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2.5">
           <form action="/search" role="search" className="hidden md:block">
-            <label className="flex h-11 items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] pr-2 pl-3.5 transition-colors focus-within:border-brand-400">
-              <SearchIcon className="size-4 text-[var(--text-muted)]" />
+            <label className="search-hover flex h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] pr-3 pl-4 transition-[border-color,box-shadow] duration-300 hover:border-brand-400 hover:shadow-[0_6px_18px_rgb(255_77_28/0.18)] focus-within:border-brand-400">
+              <SearchIcon className="search-icon size-4 shrink-0 text-[var(--text-muted)]" />
               <span className="sr-only">Search</span>
               <input
                 name="q"
                 type="search"
                 placeholder="Search biryani, dosa, rice…"
-                className="w-44 bg-transparent text-sm outline-none placeholder:text-ink-400 lg:w-40 xl:w-56"
+                className="w-44 bg-transparent text-sm outline-none placeholder:text-ink-400 lg:w-28 xl:w-56"
               />
             </label>
           </form>
@@ -82,7 +82,7 @@ export function SiteHeader() {
           <Link
             href="/cart"
             aria-label="Cart"
-            className="grid size-11 place-items-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-brand-400 hover:text-brand-600"
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-brand-400 hover:text-brand-600"
           >
             <CartIcon className="size-5" />
           </Link>
@@ -92,7 +92,7 @@ export function SiteHeader() {
           ) : (
           <Link
             href="/sign-up"
-            className="hidden h-11 items-center rounded-lg bg-brand-500 px-6 text-[0.94rem] font-semibold text-white transition-colors hover:bg-brand-600 active:scale-[0.98] sm:inline-flex"
+            className="hidden h-11 shrink-0 items-center rounded-full bg-brand-500 px-6 whitespace-nowrap text-[0.94rem] font-semibold text-white transition-colors hover:bg-brand-600 active:scale-[0.98] sm:inline-flex"
           >
             Sign up
           </Link>
@@ -152,7 +152,7 @@ export function SiteHeader() {
             <Link
               href="/sign-up"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded-xl bg-brand-500 px-4 py-3 text-center font-semibold text-white"
+              className="mt-1 rounded-full bg-brand-500 px-4 py-3 text-center font-semibold text-white"
             >
               Sign up
             </Link>

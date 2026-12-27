@@ -1,8 +1,7 @@
-import type * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { GetApp } from '@/components/home/get-app';
-import { PinIcon, SearchIcon, StoreIcon, WalletIcon, ShieldIcon, BikeIcon } from '@/components/shell/icons';
+import { AndroidIcon, APK_URL } from '@/components/home/get-app';
+import { ChevronIcon, PinIcon, SearchIcon } from '@/components/shell/icons';
 
 const sample = (name: string) => `/food/sample/${name}.jpg`;
 
@@ -31,97 +30,78 @@ const ESSENTIALS = [
 // Searches people run most, linked straight to results.
 const POPULAR = ['Biryani', 'Dosa', 'Pizza', 'Milk', 'Rice'];
 
-// What Localty stands for, shown up front. Each holds for every order.
-const PROMISES = [
-  { icon: WalletIcon, title: 'No platform fee', body: 'You pay the shop, nothing extra', tone: 'bg-emerald-600' },
-  { icon: StoreIcon, title: 'Counter prices', body: 'Same price as at the shop', tone: 'bg-sky-600' },
-  { icon: ShieldIcon, title: 'Zero commission', body: 'Shops keep every rupee', tone: 'bg-violet-600' },
-  { icon: BikeIcon, title: 'Shops near you', body: 'Kitchens and kiranas a few km away', tone: 'bg-amber-500' }
+// What Localty solves, printed as lines on a bill: each promise with the number that proves it.
+const BILL = [
+  { promise: 'Counter prices', proof: '₹180' },
+  { promise: 'No platform fee', proof: '₹0' },
+  { promise: 'Zero commission', proof: '₹0' },
+  { promise: 'Shops near you', proof: '1.2 km' }
 ];
 
 export function Hero() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-brand-500 text-white">
-        <div aria-hidden className="hero-blob pointer-events-none absolute -top-32 -left-24 -z-10 size-[28rem] rounded-full bg-[radial-gradient(circle,rgb(255_210_120/0.45),transparent_65%)]" />
-        <div aria-hidden className="hero-blob pointer-events-none absolute -right-24 -bottom-40 -z-10 size-[32rem] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.22),transparent_65%)] [animation-delay:-7s]" />
-        <div className="mx-auto max-w-5xl px-5 pt-10 pb-12 text-center sm:px-8 sm:pt-16 lg:pt-20 lg:pb-16">
-          <h1 className="hero-up [--d:0ms] font-display text-[clamp(1.85rem,5vw,3.4rem)] leading-[1.15] font-semibold">
-            Order food and groceries from shops near you
-          </h1>
-          <p className="hero-up [--d:90ms] mx-auto mt-4 max-w-2xl text-base text-white/90 sm:mt-5 sm:text-lg">
-            Order from the kitchens and kiranas on your street and pay what you would pay at their counter.
-          </p>
+      {/*
+        One screen that holds everything: search, headline, the two ways in, then the app with a printed bill that
+        proves the four promises. A small sign hangs from the top edge for shop owners. The grid areas do the
+        reordering between phones and desktop, so there is one copy of each block.
+      */}
+      <section className="lg:px-4 lg:pt-4">
+        <div className="relative overflow-hidden rounded-b-[28px] bg-brand-500 text-white lg:rounded-t-[36px] lg:rounded-b-[50%_56px]">
+          <div className="relative mx-auto grid max-w-2xl grid-cols-1 px-4 pt-2 pb-5 [--phone:8.25rem] [grid-template-areas:'search'_'text'_'scene'] sm:px-6 sm:pt-18 sm:pb-9 sm:[--phone:13rem] lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-6 lg:px-10 lg:pt-8 lg:pb-9 lg:[--phone:calc(clamp(34rem,100svh-11rem,46rem)/2.21)] lg:[grid-template-areas:'._scene'_'text_scene'_'search_scene'_'._scene'] xl:gap-x-16">
+            <ShopSign />
 
-          <form
-            action="/search"
-            role="search"
-            className="hero-up [--d:180ms] mx-auto mt-8 flex max-w-3xl flex-col gap-3 text-left text-ink-900 transition-shadow sm:mt-9 sm:h-16 sm:flex-row sm:gap-0 sm:overflow-hidden sm:rounded-full sm:bg-white sm:shadow-xl sm:focus-within:shadow-[0_0_0_4px_rgb(255_255_255/0.35),0_20px_40px_rgb(0_0_0/0.18)]"
-          >
-            <Link
-              href="/location"
-              className="flex h-12 w-fit max-w-full items-center gap-2 self-center rounded-full bg-white px-4 shadow-md transition-colors hover:bg-ink-50 sm:h-auto sm:w-60 sm:max-w-none sm:self-auto sm:rounded-none sm:border-r sm:border-ink-100 sm:pr-5 sm:pl-6 sm:shadow-none"
-            >
-              <PinIcon className="size-5 shrink-0 text-brand-500" />
-              <span className="truncate text-sm font-medium">Choose your location</span>
-            </Link>
-            <div className="flex h-14 min-w-0 items-center gap-2 rounded-full sm:flex-1 bg-white py-1.5 pr-1.5 pl-5 shadow-xl sm:h-auto sm:gap-3 sm:rounded-none sm:py-2 sm:pr-2 sm:pl-5 sm:shadow-none">
-              <label className="flex h-full min-w-0 flex-1 items-center gap-3">
-                <SearchIcon className="size-5 shrink-0 text-ink-500" />
-                <span className="sr-only">Search</span>
-                <input
-                  name="q"
-                  type="search"
-                  placeholder="Search dishes &amp; items"
-                  className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-500"
-                />
-              </label>
-              <button
-                type="submit"
-                className="h-full shrink-0 rounded-full bg-ink-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-ink-800 sm:px-8 sm:text-base"
-              >
-                Search
-              </button>
+            <div className="self-center [grid-area:text]">
+              <h1 className="hero-up [--d:0ms] text-balance font-display text-[clamp(1.4rem,7vw,1.8rem)] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-[2.5rem] lg:max-w-[14ch] lg:text-[clamp(2.7rem,3.8vw,3.6rem)] lg:leading-[1.08]">
+                Order food and groceries from shops near you
+              </h1>
+              <p className="hero-up [--d:90ms] mt-2 max-w-lg text-[0.85rem] leading-snug text-white sm:mt-3 sm:text-lg lg:mt-3.5">
+                <span className="sm:hidden">Pay the same price as at the shop counter.</span>
+                <span className="hidden sm:inline">
+                  Order from the kitchens and kiranas on your street and pay what you would pay at their counter.
+                </span>
+              </p>
+              <div className="hero-up [--d:160ms] mt-3.5 grid grid-cols-2 gap-2 sm:mt-5 sm:flex sm:flex-wrap sm:gap-3">
+                <Link
+                  href="/browse"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-2 text-sm whitespace-nowrap font-semibold text-ink-900 transition-colors hover:bg-ink-50 active:scale-[0.98] sm:h-12 sm:px-6 sm:text-base lg:order-last"
+                >
+                  Continue on web <span aria-hidden>→</span>
+                </Link>
+                <a
+                  href={APK_URL}
+                  download="localty.apk"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink-900 px-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800 active:scale-[0.98] sm:h-12 sm:px-6 sm:text-base"
+                >
+                  <AndroidIcon className="size-5 text-[#3DDC84]" /> Download app
+                </a>
+              </div>
             </div>
-          </form>
 
-          <p className="hero-up [--d:260ms] mt-5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-white/85">
-            <span>Popular:</span>
-            {POPULAR.map((word) => (
-              <Link
-                key={word}
-                href={'/search?q=' + encodeURIComponent(word)}
-                className="font-semibold text-white underline-offset-4 hover:underline"
-              >
-                {word}
-              </Link>
-            ))}
-          </p>
+            <HeroSearch className="hero-up [--d:220ms] mb-4 [grid-area:search] sm:mb-7 lg:mt-7 lg:mb-0" />
 
-          <ul className="mt-9 grid grid-cols-2 gap-3 text-left lg:grid-cols-4">
-            {PROMISES.map(({ icon: Icon, title, body, tone }, i) => (
-              <li
-                key={title}
-                style={{ '--d': `${340 + i * 80}ms` } as React.CSSProperties}
-                className="hero-up group flex flex-col items-start gap-2.5 rounded-xl bg-white p-3.5 text-ink-900 shadow-[0_8px_24px_rgb(120_30_0/0.18)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgb(120_30_0/0.26)] sm:flex-row sm:items-center sm:gap-3.5 sm:p-4">
-                <span className={'grid size-10 shrink-0 place-items-center rounded-xl text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 sm:size-11 ' + tone}>
-                  <Icon className="size-5" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-[0.95rem] leading-snug font-semibold sm:text-base">{title}</span>
-                  <span className="mt-0.5 block text-[0.8rem] leading-snug text-ink-600 sm:text-sm">{body}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+            <div className="mt-5 flex items-center justify-center [grid-area:scene] sm:mt-8 lg:mt-0">
+              <Bill />
+              <div className="hero-up shrink-0 [--d:240ms]">
+                <PhoneMockup />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <GetApp tone="onPhoto" className="hero-up [--d:700ms] mt-10 justify-center" />
-          <p className="hero-up [--d:780ms] mt-6 text-sm text-white/85">
-            Own a shop or kitchen?{' '}
-            <Link href="/business/apply" className="font-semibold text-white underline underline-offset-4">
-              List it on Localty
+      <section className="mx-auto max-w-5xl px-4 pt-7 lg:pt-10">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 text-sm sm:gap-2">
+          <span className="w-full text-center text-[var(--text-muted)] sm:mr-1 sm:w-auto">Popular searches</span>
+          {POPULAR.map((word) => (
+            <Link
+              key={word}
+              href={'/search?q=' + encodeURIComponent(word)}
+              className="inline-flex h-11 items-center rounded-full bg-[var(--surface)] px-2.5 font-semibold ring-1 ring-[var(--line)] hover:ring-brand-500 sm:px-4"
+            >
+              {word}
             </Link>
-          </p>
+          ))}
         </div>
       </section>
 
@@ -131,6 +111,139 @@ export function Hero() {
         <PhotoRow title="Daily essentials" href="/browse?mode=items" items={ESSENTIALS} />
       </section>
     </>
+  );
+}
+
+/** A till receipt for one dish. It prints itself on load, then the stamp lands. */
+function Bill() {
+  return (
+    <div className="relative z-10 -mr-5 min-w-0 flex-1 -rotate-3 drop-shadow-[0_14px_22px_rgb(90_24_0/0.35)] sm:-mr-8 sm:max-w-76 lg:w-52 lg:flex-none xl:w-76">
+      <div className="bill-paper bg-[#fffdf6] px-4 pt-4 pb-6 font-mono text-ink-900 sm:px-6 sm:pt-6 sm:pb-8 lg:px-4 xl:px-6">
+        <p className="flex items-baseline justify-between gap-2 border-b-2 border-dashed border-ink-900/25 pb-2.5 text-xs sm:text-sm lg:text-xs xl:text-sm">
+          <span className="font-bold">Localty bill</span>
+          <span>1 biryani</span>
+        </p>
+        <dl className="py-1.5 sm:py-2.5">
+          {BILL.map(({ promise, proof }) => (
+            <div key={promise} className="flex items-baseline justify-between gap-2 py-1.5">
+              <dt className="text-[0.85rem] font-bold tracking-tight whitespace-nowrap sm:text-base lg:text-xs xl:text-base">{promise}</dt>
+              <dd className="text-lg leading-none font-bold whitespace-nowrap text-brand-600 sm:text-2xl lg:text-lg xl:text-2xl">{proof}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex items-center justify-between gap-3 border-t-2 border-dashed border-ink-900/25 pt-2.5">
+          <p className="font-sans text-xs leading-snug text-ink-600">Sample bill. Shops may charge for delivery.</p>
+          <p className="bill-stamp shrink-0 -rotate-8 rounded-md border-2 border-emerald-700 px-1.5 py-1 text-center text-xs leading-tight font-bold text-emerald-700 uppercase">
+            No
+            <br />
+            mark-up
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** A shop-door sign on two strings, hung from the top edge of the hero: a hint for owners, not a section. */
+function ShopSign() {
+  return (
+    <Link
+      href="/business/apply"
+      className="hero-sign group absolute top-0 right-4 z-20 text-white sm:right-6 lg:right-[calc(var(--phone)+4.5rem)] xl:right-[calc(var(--phone)+6rem)]"
+    >
+      <span className="sign-swing block">
+        <span aria-hidden className="mx-auto flex h-2 w-3/5 justify-between sm:h-4 lg:h-9">
+          <span className="w-0.5 bg-ink-900" />
+          <span className="w-0.5 bg-ink-900" />
+        </span>
+        <span className="flex items-center gap-2 rounded-lg bg-ink-900 px-2.5 py-1 text-xs leading-tight font-semibold shadow-[0_8px_16px_rgb(90_24_0/0.3)] transition-colors duration-300 group-hover:bg-white group-hover:text-ink-900 sm:py-1.5 lg:px-4 lg:py-2.5 lg:text-sm">
+          <span>
+            Own a shop
+            <br />
+            or kitchen?
+          </span>
+          <span aria-hidden className="text-base text-brand-300 transition duration-300 group-hover:translate-x-1 group-hover:text-brand-600">
+            →
+          </span>
+          <span className="sr-only">List it on Localty</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/** Location and search: a line of text over a white search box on phones, one white bar from tablet size up. */
+function HeroSearch({ className }: { className: string }) {
+  return (
+    <form
+      action="/search"
+      role="search"
+      className={
+        'search-hover text-ink-900 transition-[translate,box-shadow] duration-300 sm:hover:-translate-y-1 sm:hover:shadow-[0_18px_36px_rgb(110_30_0/0.38)] sm:hover:ring-4 sm:hover:ring-white/40 sm:flex sm:h-14 sm:overflow-hidden sm:rounded-full sm:bg-white sm:shadow-[0_10px_28px_rgb(110_30_0/0.2)] sm:focus-within:ring-4 sm:focus-within:ring-white/40 ' +
+        className
+      }
+    >
+      <Link
+        href="/location"
+        className="flex h-11 w-fit items-center gap-1.5 text-white transition-colors sm:h-auto sm:shrink-0 sm:gap-2 sm:border-r sm:border-ink-100 sm:pr-4 sm:pl-5 sm:text-ink-900 sm:hover:bg-ink-50"
+      >
+        <PinIcon className="size-5 shrink-0 sm:text-brand-500" />
+        <span className="text-[0.95rem] font-semibold sm:text-sm sm:font-medium">
+          <span className="lg:max-xl:sr-only">Choose </span>
+          <span className="lg:max-xl:capitalize">location</span>
+        </span>
+        <ChevronIcon className="size-4 shrink-0 sm:hidden" />
+      </Link>
+      <div className="flex h-13 min-w-0 items-center gap-2 rounded-full bg-white p-1 pl-4 shadow-[0_8px_22px_rgb(110_30_0/0.2)] focus-within:ring-4 focus-within:ring-white/40 sm:h-auto sm:flex-1 sm:p-1.5 sm:pl-4 sm:shadow-none sm:focus-within:ring-0">
+        <label className="flex h-full min-w-0 flex-1 items-center gap-2.5">
+          <SearchIcon className="search-icon size-5 shrink-0 text-ink-500 lg:max-xl:hidden" />
+          <span className="sr-only">Search dishes and items</span>
+          <input
+            name="q"
+            type="search"
+            enterKeyHint="search"
+            placeholder="Search dishes &amp; items"
+            className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-500"
+          />
+        </label>
+        <button type="submit" className="h-full shrink-0 rounded-full bg-ink-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-ink-800 sm:px-6">
+          Search
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/**
+ * The Android app's home screen in a phone frame, always whole. On desktop it is as tall as the first screen allows.
+ * Everything inside is sized from the phone's width (cqw), so it scales as one picture.
+ */
+function PhoneMockup() {
+  return (
+    <div className="w-[var(--phone)]">
+      <div className="@container">
+        <div className="rounded-[14cqw] bg-ink-900 p-[3.2cqw] shadow-[0_18px_40px_rgb(110_30_0/0.35)]">
+          <div className="overflow-hidden rounded-[11cqw] bg-[#fffdf9]">
+            <div aria-hidden className="relative flex h-[12cqw] items-center justify-between px-[8cqw] text-[4cqw] font-semibold text-ink-900">
+              <span>9:41</span>
+              <span className="absolute top-[3cqw] left-1/2 h-[6.4cqw] w-[26cqw] -translate-x-1/2 rounded-full bg-ink-900" />
+              <span className="h-[3.4cqw] w-[6.6cqw] rounded-[1cqw] border border-ink-900 p-px">
+                <span className="block h-full w-3/4 rounded-[0.4cqw] bg-ink-900" />
+              </span>
+            </div>
+            <Image
+              src="/app-screen.webp"
+              alt="The Localty app: search, dish categories, restaurants and the Home, Cart, Orders and Profile tabs"
+              width={720}
+              height={1549}
+              preload
+              sizes="340px"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

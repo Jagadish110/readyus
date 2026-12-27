@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 /**
- * A labelled text box for the sign-in screens: 56px tall and 16px text, so phones do not zoom in on focus.
+ * A labelled text box for the sign-in screens: 56px tall (48px on phones, so a whole login fits one screen) and 16px text, so phones do not zoom in on focus.
  * A password box gets an eye button that shows what was typed.
  */
 export function Field({
@@ -30,7 +30,7 @@ export function Field({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           className={
-            'h-14 w-full rounded-[18px] border-[1.5px] border-[var(--line)] bg-[var(--surface)] px-4 text-base outline-none transition-all placeholder:text-ink-400 focus:border-leaf-500 focus:ring-4 focus:ring-leaf-500/20 disabled:opacity-60 ' +
+            'h-14 max-sm:h-12 w-full rounded-[18px] border-[1.5px] border-[var(--line)] bg-[var(--surface)] px-4 text-base outline-none transition-all placeholder:text-ink-400 focus:border-leaf-500 focus:ring-4 focus:ring-leaf-500/20 disabled:opacity-60 ' +
             (password ? 'pr-14' : '')
           }
         />

@@ -30,8 +30,7 @@ export function BottomNav() {
     >
       <ul className="mx-auto flex max-w-lg items-stretch justify-between px-3 py-1">
         {TABS.map(({ href, label, Icon }) => {
-          // On a phone "/" shows the home screen too, so Home is lit there as well.
-          const active = pathname === href || pathname.startsWith(`${href}/`) || (href === '/browse' && pathname === '/');
+          const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <li key={href} className="flex-1">
               <Link

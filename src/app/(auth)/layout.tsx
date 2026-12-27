@@ -23,7 +23,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </span>
       </div>
 
-      <div className="mx-auto flex w-full max-w-md flex-col px-5 pt-8 pb-14 max-sm:pt-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-md flex-col px-5 pt-8 pb-14 max-sm:min-h-dvh max-sm:pt-3 max-sm:pb-3 sm:px-6">
         <Link href="/" className="animate-rise self-center max-sm:hidden">
           <Wordmark size={48} />
         </Link>
@@ -32,7 +32,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           {children}
         </div>
 
-        <p className="mt-6 text-center text-xs leading-relaxed text-[var(--text-muted)]">
+        <p className="mt-6 text-center text-xs leading-relaxed max-sm:mt-auto max-sm:pt-1 max-sm:tracking-tight text-[var(--text-muted)]">
           By continuing you agree to our{' '}
           <Link href="/legal/terms" className="font-semibold text-[var(--leaf-ink)] hover:underline">
             Terms

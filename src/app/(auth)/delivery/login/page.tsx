@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { AuthForm } from '@/components/auth/auth-form';
 
-export const metadata: Metadata = { title: 'Delivery partner log in' };
+export const metadata: Metadata = { title: 'Driver log in' };
 
 /**
  * The delivery partners' own door. It is public (the proxy lets it through) so a rider can sign in
