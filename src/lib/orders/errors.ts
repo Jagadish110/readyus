@@ -17,7 +17,7 @@ const KNOWN: Record<string, string> = {
   COD_NOT_OFFERED: 'This shop does not take cash on delivery. Choose to pay online.',
   INSUFFICIENT_STOCK: 'There is not enough stock left for an item.',
   ORDER_NOT_FOUND: 'We could not find that order.',
-  ORDER_NOT_CANCELLABLE: 'The shop has already started on this order, so it can no longer be cancelled.',
+  ORDER_NOT_CANCELLABLE: 'The shop has already accepted this order, so it can no longer be cancelled. Please call the shop if you need help.',
   ORDER_NOT_DECIDABLE: 'This order has already been handled.',
   ORDER_TIMED_OUT: 'Too late: the 5-minute window to accept this order has passed, so the customer has been told it was cancelled.',
   NO_CLAIM_TO_VERIFY: 'There is no payment waiting to be checked.',

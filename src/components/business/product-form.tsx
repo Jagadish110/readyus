@@ -258,7 +258,7 @@ export function ProductForm({
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {images.map((url) => (
             <li key={url} className="relative aspect-square overflow-hidden rounded-[18px] bg-[var(--tile)]">
-              <Image src={url} alt="Product photo" fill unoptimized sizes="160px" className="object-cover" />
+              <Image src={url} alt="Product photo" fill unoptimized sizes="160px" className="object-contain" />
               <button
                 type="button"
                 onClick={() => removeImage(url)}
@@ -294,7 +294,7 @@ export function ProductForm({
             </li>
           )}
         </ul>
-        <p className="text-xs text-[var(--text-muted)]">Up to {MAX_IMAGES} photos · JPG, PNG or WebP · 5 MB each</p>
+        <p className="text-xs text-[var(--text-muted)]">Up to {MAX_IMAGES} photos · JPG, PNG or WebP</p>
       </Card>
 
       <Card className="grid gap-4 p-5 sm:p-6">

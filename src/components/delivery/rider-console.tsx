@@ -50,7 +50,7 @@ function ItemList({ items }: { items: OrderItem[] }) {
           <li key={`${item.name}-${i}`} className="flex items-center gap-3">
             <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[var(--tile)] ring-1 ring-[var(--line)]">
               {item.image ? (
-                <Image src={item.image} alt="" fill sizes="44px" className="object-cover" />
+                <Image src={item.image} alt="" fill sizes="44px" className="object-contain" />
               ) : (
                 <span aria-hidden className="text-sm font-bold text-[var(--text-muted)]">{item.name.charAt(0).toUpperCase()}</span>
               )}

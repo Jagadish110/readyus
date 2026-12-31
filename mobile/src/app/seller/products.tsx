@@ -83,7 +83,7 @@ export default function SellerProducts() {
             onPress={() => router.push({ pathname: '/manage-product/[id]', params: { id: item.id } })}
             style={({ pressed }) => [styles.row, pressed && { backgroundColor: color.surfaceSubtle }]}
           >
-            <View style={styles.photo}>{item.images?.[0] ? <Image source={item.images[0]} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={item.name} />}</View>
+            <View style={styles.photo}>{item.images?.[0] ? <Image source={item.images[0]} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={item.name} />}</View>
             <View style={{ flex: 1, gap: 3 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <VegMark type={item.veg_type} size={13} />

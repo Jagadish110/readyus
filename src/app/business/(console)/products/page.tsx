@@ -70,7 +70,7 @@ export default async function ProductsPage() {
                         alt=""
                         fill
                         sizes="64px"
-                        className={cn('object-cover', !inStock && 'grayscale')}
+                        className={cn('object-contain', !inStock && 'grayscale')}
                       />
                     ) : (
                       <span className="grid size-full place-items-center font-display text-xl font-bold text-[var(--leaf-ink)]">

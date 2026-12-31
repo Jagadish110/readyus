@@ -128,7 +128,7 @@ export default function ShopScreen() {
       <View style={styles.info}>
         <View style={styles.logoRow}>
           <View style={styles.logo}>
-            {icon ? <Image source={icon} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={shop.shop_name} />}
+            {icon ? <Image source={icon} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={shop.shop_name} />}
           </View>
           <View style={styles.rating}>
             <Ionicons name="star" size={14} color={color.saffron} />

@@ -303,7 +303,7 @@ function OrderItems({ delivery, showCustomer }: { delivery: Delivery; showCustom
         <View key={`${item.name}-${i}`} style={styles.itemRow}>
           <View style={styles.thumb}>
             {item.image ? (
-              <Image source={item.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+              <Image source={item.image} style={StyleSheet.absoluteFill} contentFit="contain" />
             ) : (
               <Ionicons name="fast-food-outline" size={18} color={color.faint} />
             )}

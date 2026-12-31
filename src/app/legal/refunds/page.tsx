@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Refunds and cancellations' };
 
 export default function RefundsPage() {
   return (
-    <LegalPage title="Refunds and cancellations" updated="27 October 2026">
+    <LegalPage title="Refunds and cancellations" updated="31 December 2026">
       <section>
         <h2>You pay in cash</h2>
         <p>Nothing was paid in advance, so there is nothing to refund. If the order is cancelled, you simply do not pay.</p>
@@ -16,7 +16,7 @@ export default function RefundsPage() {
         <p>Your payment is refunded to the account you paid from, without you asking, when:</p>
         <ul>
           <li>the shop declines your order, or does not answer it in time;</li>
-          <li>you cancel before the shop starts preparing it, or the payment arrived after the order had already been closed;</li>
+          <li>you cancel before the shop accepts it, or the payment arrived after the order had already been closed;</li>
           <li>the shop cancels after accepting (for example an item ran out);</li>
           <li>the order cannot be delivered because of a problem with the shop or the delivery partner.</li>
         </ul>
@@ -44,7 +44,7 @@ export default function RefundsPage() {
       <section>
         <h2>Cancelling</h2>
         <ul>
-          <li>You can cancel on your own until the shop starts preparing the order. The order page shows a Cancel button while you can.</li>
+          <li>You can cancel on your own until the shop accepts the order. The order page shows a Cancel button while you can.</li>
           <li>After that, only the shop can cancel. Contact the shop with the Call button on the order page.</li>
         </ul>
       </section>

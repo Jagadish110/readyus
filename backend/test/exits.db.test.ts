@@ -57,6 +57,54 @@ describe.skipIf(!HAS_DB)('shop cancels after accepting (database)', () => {
   });
 });
 
+describe.skipIf(!HAS_DB)('customer cancels (database)', () => {
+  const cancel = (userId: string, orderId: string) => sql(userId, 'select cancel_order($1, $2)', [orderId, 'Changed my mind']);
+
+  it('works while the shop has not answered, and puts the stock back', async () => {
+    const shop = await makeShop();
+    const customer = await makeCustomer();
+    const orderId = await placeOrder(customer, shop, { quantity: 2 });
+    expect(await stockOf(shop.productId)).toBe(8);
+    await cancel(customer.userId, orderId);
+    expect((await orderRow(orderId))!.status).toBe('cancelled_by_customer');
+    expect(await stockOf(shop.productId)).toBe(10);
+    expect((await notices(shop.userId)).map((n) => n.title)).toContain('Order cancelled');
+  });
+
+  it('is refused from the moment the shop accepts, and changes nothing', async () => {
+    const shop = await makeShop();
+    const customer = await makeCustomer();
+    const orderId = await placeOrder(customer, shop);
+    await sql(shop.userId, 'select seller_decide_order($1, true)', [orderId]);
+    for (const stage of ['accepted', 'preparing', 'packed']) {
+      if (stage !== 'accepted') await sql(shop.userId, 'select seller_set_stage($1, $2)', [orderId, stage]);
+      await expect(cancel(customer.userId, orderId)).rejects.toThrow(/ORDER_NOT_CANCELLABLE/);
+      expect((await orderRow(orderId))!.status).toBe(stage);
+    }
+    expect(await stockOf(shop.productId)).toBe(9);
+    // The shop itself still can.
+    await sql(shop.userId, 'select seller_cancel_order($1, $2)', [orderId, 'Ran out']);
+    expect((await orderRow(orderId))!.status).toBe('cancelled');
+  });
+
+  it('is refused for an accepted order that is waiting for the online payment', async () => {
+    const shop = await makeShop();
+    const customer = await makeCustomer();
+    const orderId = await placeOrder(customer, shop);
+    for (const status of ['payment_required', 'payment_rejected']) {
+      await asService((q) => q.rows('update orders set status = $2::order_status, accepted_at = now() where id = $1', [orderId, status]));
+      await expect(cancel(customer.userId, orderId)).rejects.toThrow(/ORDER_NOT_CANCELLABLE/);
+    }
+  });
+
+  it('is refused for someone else\'s order', async () => {
+    const shop = await makeShop();
+    const orderId = await placeOrder(await makeCustomer(), shop);
+    const other = await makeCustomer();
+    await expect(cancel(other.userId, orderId)).rejects.toThrow(/ORDER_NOT_FOUND/);
+  });
+});
+
 describe.skipIf(!HAS_DB)('a delivery that fails (database)', () => {
   async function outForDelivery(online = false) {
     const ctx = await packedOrder({ online });

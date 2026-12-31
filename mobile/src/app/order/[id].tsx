@@ -9,6 +9,7 @@ import { api } from '@/lib/api';
 import { deliveryMinutes, extrasSummary } from '@/lib/format';
 import {
   canCancel,
+  cancelClosed,
   formatClock,
   formatPaise,
   formatWhen,
@@ -244,7 +245,15 @@ export default function OrderScreen() {
       {order.status === 'delivered' && !reviewed ? <RateOrder orderId={order.id} shopName={shopName} onDone={refresh} /> : null}
       {order.status === 'delivered' && reviewed ? <Notice tone="info">Thanks for rating this order.</Notice> : null}
 
-      {canCancel(order.status) ? <CancelOrder orderId={order.id} onDone={refresh} /> : null}
+      {canCancel(order.status, order.accepted_at) ? (
+        <View style={{ gap: 6 }}>
+          <CancelOrder orderId={order.id} onDone={refresh} />
+          <Text style={[styles.small, { textAlign: 'center' }]}>You can cancel until the shop accepts your order.</Text>
+        </View>
+      ) : null}
+      {cancelClosed(order.status, order.accepted_at) ? (
+        <Notice tone="info">This order can’t be cancelled now, because {shopName} has already accepted it. If something is wrong, please call the shop.</Notice>
+      ) : null}
       {/* The shop must have accepted before a problem can be reported (ORDER_NOT_STARTED). */}
       {order.status !== 'pending' && !isEnded(order.status) ? <ReportProblem orderId={order.id} /> : null}
     </ScrollView>

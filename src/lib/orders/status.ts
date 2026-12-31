@@ -56,9 +56,13 @@ const ENDED = new Set<OrderStatus>(['rejected', 'cancelled_by_customer', 'cancel
 export const isEnded = (status: OrderStatus) => ENDED.has(status);
 export const isActive = (status: OrderStatus) => !ENDED.has(status) && status !== 'delivered';
 
-/** Customers can back out until the shop starts working. */
-export const canCancel = (status: OrderStatus) =>
-  ['pending', 'payment_required', 'payment_rejected', 'accepted'].includes(status);
+/** Customers can back out only until the shop accepts. cancel_order() in the database enforces the same rule. */
+export const canCancel = (status: OrderStatus, acceptedAt: string | null) =>
+  !acceptedAt && ['pending', 'payment_required', 'payment_rejected'].includes(status);
+
+/** The shop has accepted and the order is still on its way: the order page says why Cancel is gone. */
+export const cancelClosed = (status: OrderStatus, acceptedAt: string | null) =>
+  isActive(status) && (Boolean(acceptedAt) || ['accepted', 'preparing', 'packed', 'assigned', 'out_for_delivery'].includes(status));
 
 export const STATUS_LABEL: Record<OrderStatus, string> = {
   pending: 'Waiting for the shop',

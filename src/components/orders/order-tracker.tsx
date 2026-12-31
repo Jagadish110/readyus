@@ -8,6 +8,7 @@ import { friendlyError } from '@/lib/orders/errors';
 import type { OrderView } from '@/lib/orders/load';
 import {
   canCancel,
+  cancelClosed,
   etaFor,
   formatClock,
   isActive,
@@ -501,15 +502,21 @@ export function OrderTracker({ orderId, initial }: { orderId: string; initial: O
           paidOnline={paidOnline}
         />
 
-        {canCancel(status) && (
+        {canCancel(status, order.accepted_at) && (
           <div className="animate-rise text-center">
             <Button variant="ghost" size="sm" className="text-danger" onClick={cancel} loading={busy}>
               Cancel order
             </Button>
             <p className="mt-1 text-xs text-[var(--text-muted)]">
-              You can cancel until the shop starts preparing.
+              You can cancel until the shop accepts your order.
             </p>
           </div>
+        )}
+        {cancelClosed(status, order.accepted_at) && (
+          <p className="rounded-[18px] bg-[var(--tile)] p-4 text-center text-sm text-[var(--text-muted)]">
+            <strong className="block text-[var(--text)]">This order can&rsquo;t be cancelled now</strong>
+            {shopName} has already accepted it. If something is wrong, please call the shop.
+          </p>
         )}
       </aside>
     </div>

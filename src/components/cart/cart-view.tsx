@@ -143,7 +143,7 @@ export function CartView() {
                     className="relative block size-[84px] shrink-0 overflow-hidden rounded-[16px] bg-[var(--tile)]"
                   >
                     {line.image ? (
-                      <Image src={line.image} alt="" fill sizes="84px" className="object-cover" />
+                      <Image src={line.image} alt="" fill sizes="84px" className="object-contain" />
                     ) : (
                       <NoPhoto name={line.name} />
                     )}

@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Terms of use' };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="27 October 2026">
+    <LegalPage title="Terms of use" updated="31 December 2026">
       <section>
         <h2>What Localty is</h2>
         <p>
@@ -23,7 +23,7 @@ export default function TermsPage() {
           <li>The price you see is the shop&rsquo;s price. You pay the order total shown at checkout.</li>
           <li>Every order is paid online when you place it.</li>
           <li>You get a 6-digit code on your order page. Tell it to the delivery partner only when you have received your order.</li>
-          <li>You can cancel on the order page until the shop starts preparing it; a Cancel button shows while you can. After that, ask the shop, or report a problem on the order page.</li>
+          <li>You can cancel on the order page until the shop accepts it; a Cancel button shows while you can. After that, ask the shop, or report a problem on the order page.</li>
           <li>Do not misuse the service: no false orders, no abuse of shops or delivery partners, no attempts to get around payments.</li>
         </ul>
       </section>

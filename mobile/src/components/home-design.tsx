@@ -394,7 +394,7 @@ export function MenuTile({
     <View style={[styles.menu, { width }, dimmed && { opacity: 0.55 }]}>
       <Pressable accessibilityRole="imagebutton" accessibilityLabel={`${name}. Open`} onPress={onOpen} style={[styles.menuArt, { width: photo, height: photo }]}>
         {image ? (
-          <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+          <Image source={image} style={StyleSheet.absoluteFill} contentFit="contain" transition={150} />
         ) : (
           <View style={[StyleSheet.absoluteFill, styles.noPhoto]}>
             <Text style={styles.noPhotoText}>{name.slice(0, 1).toUpperCase()}</Text>

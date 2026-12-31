@@ -213,7 +213,7 @@ function PastCard({ order }: { order: ListedOrder }) {
           <li key={`${item.name}-${item.variant_label ?? ''}-${index}`} className="flex gap-3 rounded-[18px] bg-[var(--tile)] p-2.5 ring-1 ring-[var(--line)]">
             <span aria-hidden className="relative block size-14 shrink-0 overflow-hidden rounded-[14px] bg-[var(--surface)]">
               {item.image_url ? (
-                <Image src={item.image_url} alt="" fill sizes="56px" className="object-cover" />
+                <Image src={item.image_url} alt="" fill sizes="56px" className="object-contain" />
               ) : (
                 <NoPhoto name={item.name} />
               )}

@@ -11,9 +11,6 @@ import { Button } from '@/components/ui/button';
 import { PinIcon } from '@/components/shell/icons';
 import { cn } from '@/lib/utils';
 
-const PHOTO_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
-
 type Mode = 'food' | 'items';
 type Pin = { lat: number; lng: number } | null;
 
@@ -102,8 +99,6 @@ export function ApplyForm() {
 
   function choosePhoto(file: File | undefined) {
     if (!file) return;
-    if (!PHOTO_TYPES[file.type]) return setError('The photo must be a JPG, PNG or WebP.');
-    if (file.size > PHOTO_MAX_BYTES) return setError('The photo must be under 5 MB.');
     setError('');
     setPhoto(file);
   }
@@ -347,7 +342,7 @@ export function ApplyForm() {
                 <span className="grid gap-1 px-6">
                   <span className="text-2xl leading-none">+</span>
                   Add a photo of your shop or best dish
-                  <span className="text-xs font-medium text-[var(--text-muted)]">Optional · JPG, PNG or WebP · 5 MB</span>
+                  <span className="text-xs font-medium text-[var(--text-muted)]">Optional · JPG, PNG or WebP</span>
                 </span>
               )}
               <input

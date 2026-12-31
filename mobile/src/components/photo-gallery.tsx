@@ -6,7 +6,7 @@ import { color, font } from '@/lib/theme';
 
 /**
  * A dish's photos as the seller added them: one photo is shown on its own; two or more swipe sideways, with dots and
- * a "2 / 4" counter so the customer knows there are more. No photo at all shows the dish's initial.
+ * a "2 / 4" counter so the customer knows there are more. The whole photo always shows, whatever its shape. No photo at all shows the dish's initial.
  */
 export function PhotoGallery({ images, name, height = 300 }: { images: string[]; name: string; height?: number }) {
   const { width } = useWindowDimensions();
@@ -23,7 +23,7 @@ export function PhotoGallery({ images, name, height = 300 }: { images: string[];
   if (photos.length === 1) {
     return (
       <View style={[styles.frame, { height }]}>
-        <Image source={photos[0]} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityLabel={name} />
+        <Image source={photos[0]} style={StyleSheet.absoluteFill} contentFit="contain" transition={150} accessibilityLabel={name} />
       </View>
     );
   }
@@ -41,7 +41,7 @@ export function PhotoGallery({ images, name, height = 300 }: { images: string[];
             key={`${url}-${i}`}
             source={url}
             style={{ width, height }}
-            contentFit="cover"
+            contentFit="contain"
             transition={150}
             accessibilityLabel={`${name}, photo ${i + 1} of ${photos.length}`}
           />

@@ -155,7 +155,7 @@ function Line({ line, onSet }: { line: CartLine; onSet: (quantity: number) => vo
   return (
     <View style={styles.line}>
       <View style={styles.photo}>
-        {line.image ? <Image source={line.image} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={line.name} />}
+        {line.image ? <Image source={line.image} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={line.name} />}
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>

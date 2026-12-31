@@ -65,7 +65,7 @@ export function ShopPhotos({ shop }: { shop: ShopRow }) {
       <div>
         <h2 className="font-display text-lg font-bold tracking-[-0.015em]">Shop photos</h2>
         <p className="text-sm text-[var(--text-muted)]">
-          What customers see on your shop card and shop page. JPG, PNG or WebP, under 5 MB.
+          What customers see on your shop card and shop page. JPG, PNG or WebP.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export function ShopPhotos({ shop }: { shop: ShopRow }) {
       <div className="flex flex-wrap items-center gap-4">
         <span className="tile relative block size-24 shrink-0 overflow-hidden rounded-[22px] bg-[var(--tile)] ring-1 ring-[var(--line)]">
           {photo ? (
-            <Image src={photo} alt="Your shop profile photo" fill sizes="96px" className="object-cover" />
+            <Image src={photo} alt="Your shop profile photo" fill sizes="96px" className="object-contain" />
           ) : (
             <NoPhoto name={shop.shop_name} />
           )}

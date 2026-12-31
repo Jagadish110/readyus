@@ -85,7 +85,7 @@ export default function ShopSettings() {
   async function changePhoto(slot: Slot) {
     setMessage(null);
     setBusy(slot);
-    const result = await pickAndUploadPhoto('shop', 'gallery', slot === 'banner' ? [16, 7] : slot === 'photo' ? [1, 1] : [4, 3]);
+    const result = await pickAndUploadPhoto('shop');
     if (result.ok) {
       try {
         await api('/v1/seller/shop/photo', { body: { url: result.url, slot } });
@@ -165,7 +165,7 @@ export default function ShopSettings() {
             </>
           ) : null}
           <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
-            <View style={styles.logo}>{photo || banner ? <Image source={photo || banner} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={row?.shop_name ?? 'S'} />}</View>
+            <View style={styles.logo}>{photo || banner ? <Image source={photo || banner} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={row?.shop_name ?? 'S'} />}</View>
             <Button
               label={photo ? 'Change photo' : 'Add a photo'}
               tone="outline"

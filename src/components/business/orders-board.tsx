@@ -622,7 +622,7 @@ function OrderCard({
           >
             <span aria-hidden className="relative block size-16 shrink-0 overflow-hidden rounded-[14px] bg-[var(--surface)]">
               {item.image_url ? (
-                <Image src={item.image_url} alt="" fill sizes="64px" className="object-cover" />
+                <Image src={item.image_url} alt="" fill sizes="64px" className="object-contain" />
               ) : (
                 <NoPhoto name={item.name} />
               )}

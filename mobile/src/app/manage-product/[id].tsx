@@ -235,7 +235,7 @@ export default function ManageProduct() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
             {images.map((url, index) => (
               <View key={url} style={styles.photo}>
-                <Image source={url} style={StyleSheet.absoluteFill} contentFit="cover" />
+                <Image source={url} style={StyleSheet.absoluteFill} contentFit="contain" />
                 <Pressable accessibilityRole="button" accessibilityLabel="Remove photo" onPress={() => setImages((c) => c.filter((_, i) => i !== index))} style={styles.photoX} hitSlop={6}>
                   <Ionicons name="close" size={14} color={color.white} />
                 </Pressable>

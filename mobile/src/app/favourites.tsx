@@ -47,7 +47,7 @@ export default function Favourites() {
                 onPress={() => router.push({ pathname: '/product/[id]', params: { id: dish.id } })}
                 style={({ pressed }) => [styles.row, pressed && { opacity: 0.8 }]}
               >
-                <View style={[styles.photo, { borderRadius: 30 }]}>{dish.images?.[0] ? <Image source={dish.images[0]} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={dish.name} />}</View>
+                <View style={styles.photo}>{dish.images?.[0] ? <Image source={dish.images[0]} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={dish.name} />}</View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={styles.name} numberOfLines={1}>{dish.name}</Text>
                   <Text style={styles.muted} numberOfLines={1}>{dish.seller_name}</Text>
@@ -72,7 +72,7 @@ export default function Favourites() {
           onPress={() => router.push({ pathname: '/shop/[id]', params: { id: item.id } })}
           style={({ pressed }) => [styles.row, pressed && { opacity: 0.8 }]}
         >
-          <View style={styles.photo}>{item.photo_url ? <Image source={item.photo_url} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={item.shop_name} />}</View>
+          <View style={styles.photo}>{item.photo_url ? <Image source={item.photo_url} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={item.shop_name} />}</View>
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.name} numberOfLines={1}>{item.shop_name}</Text>
             <Text style={styles.muted} numberOfLines={1}>{item.category} · {item.city}</Text>

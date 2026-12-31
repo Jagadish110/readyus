@@ -65,7 +65,7 @@ export function ProductRow({ product, showShop = true }: { product: NearbyProduc
       <View style={styles.photoCol}>
         <Pressable accessibilityRole="imagebutton" accessibilityLabel={`Photo of ${product.name}`} onPress={open} style={styles.photo}>
           {product.images?.[0] ? (
-            <Image source={product.images[0]} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityLabel={product.name} />
+            <Image source={product.images[0]} style={StyleSheet.absoluteFill} contentFit="contain" transition={150} accessibilityLabel={product.name} />
           ) : (
             <NoPhoto name={product.name} />
           )}
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   },
   photoCol: { width: 112, alignItems: 'center' },
   photo: { width: 112, height: 104, borderRadius: radius.md, overflow: 'hidden', backgroundColor: color.tile },
-  action: { marginTop: -20 },
+  action: { marginTop: -8 },
   soldOut: { height: 34, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: color.text, justifyContent: 'center' },
   soldOutText: { fontFamily: font.bold, fontSize: 12.5, color: color.white },
   inCart: { height: 38, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: color.brand, justifyContent: 'center' },

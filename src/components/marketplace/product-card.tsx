@@ -47,7 +47,7 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
 
   const photo = (sizes: string) =>
     product.images?.[0] ? (
-      <Image src={product.images[0]} alt={product.name} fill sizes={sizes} className="object-cover" />
+      <Image src={product.images[0]} alt={product.name} fill sizes={sizes} className="object-contain" />
     ) : (
       <NoPhoto name={product.name} />
     );
@@ -158,7 +158,7 @@ export function ProductCard({ product, showShop = true, layout = 'card' }: Props
         </div>
 
         {/* The Add button overlaps the photo's lower edge: one thumb target, always in the same place. */}
-        <div className="relative w-[7.5rem] shrink-0 self-start pb-5">
+        <div className="relative w-[7.5rem] shrink-0 self-start pb-9">
           <Link
             href={`/product/${product.id}`} transitionTypes={FORWARD}
             className="tile relative block aspect-square overflow-hidden rounded-[18px] bg-[var(--tile)]"

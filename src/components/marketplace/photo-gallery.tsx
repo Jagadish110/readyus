@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 /**
  * A dish's photos as the seller added them. One photo is shown on its own; two or more swipe sideways (or use the
  * arrows on a computer), with dots and a "2 / 4" counter so the customer knows there are more.
+ * The whole photo always shows, whatever its shape.
  */
 export function PhotoGallery({ images, name }: { images: string[]; name: string }) {
   const photos = images.filter(Boolean);
@@ -16,7 +17,7 @@ export function PhotoGallery({ images, name }: { images: string[]; name: string 
 
   if (photos.length === 0) return <NoPhoto name={name} />;
   if (photos.length === 1) {
-    return <Image src={photos[0]!} alt={name} fill preload sizes="(max-width: 768px) 100vw, 480px" className="object-cover" />;
+    return <Image src={photos[0]!} alt={name} fill preload sizes="(max-width: 768px) 100vw, 480px" className="object-contain" />;
   }
 
   function onScroll() {
@@ -44,7 +45,7 @@ export function PhotoGallery({ images, name }: { images: string[]; name: string 
       >
         {photos.map((url, i) => (
           <div key={`${url}-${i}`} className="relative h-full w-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`Photo ${i + 1} of ${photos.length}`}>
-            <Image src={url} alt={`${name}, photo ${i + 1} of ${photos.length}`} fill preload={i === 0} sizes="(max-width: 768px) 100vw, 480px" className="object-cover" />
+            <Image src={url} alt={`${name}, photo ${i + 1} of ${photos.length}`} fill preload={i === 0} sizes="(max-width: 768px) 100vw, 480px" className="object-contain" />
           </div>
         ))}
       </div>

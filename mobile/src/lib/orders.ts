@@ -54,8 +54,13 @@ export function stepOf(status: OrderStatus): number {
 const ENDED = new Set<OrderStatus>(['rejected', 'cancelled_by_customer', 'cancelled', 'timed_out', 'delivery_failed']);
 export const isEnded = (status: OrderStatus) => ENDED.has(status);
 export const isActive = (status: OrderStatus) => !ENDED.has(status) && status !== 'delivered';
-/** Customers can back out until the shop starts working. */
-export const canCancel = (status: OrderStatus) => ['pending', 'payment_required', 'payment_rejected', 'accepted'].includes(status);
+/** Customers can back out only until the shop accepts. cancel_order() in the database enforces the same rule. */
+export const canCancel = (status: OrderStatus, acceptedAt: string | null) =>
+  !acceptedAt && ['pending', 'payment_required', 'payment_rejected'].includes(status);
+
+/** The shop has accepted and the order is still on its way: the order page says why Cancel is gone. */
+export const cancelClosed = (status: OrderStatus, acceptedAt: string | null) =>
+  isActive(status) && (Boolean(acceptedAt) || ['accepted', 'preparing', 'packed', 'assigned', 'out_for_delivery'].includes(status));
 
 export const STATUS_LABEL: Record<OrderStatus, string> = {
   pending: 'Waiting for the shop',
@@ -158,7 +163,7 @@ const KNOWN: Record<string, string> = {
   COD_NOT_OFFERED: 'This shop does not take cash on delivery, and the app only supports cash for now.',
   INSUFFICIENT_STOCK: 'There is not enough stock left for an item.',
   ORDER_NOT_FOUND: 'We could not find that order.',
-  ORDER_NOT_CANCELLABLE: 'The shop has already started on this order, so it can no longer be cancelled.',
+  ORDER_NOT_CANCELLABLE: 'The shop has already accepted this order, so it can no longer be cancelled. Please call the shop if you need help.',
   ORDER_NOT_STARTED: 'You can report a problem once the shop has accepted the order.',
   TOO_MANY_ISSUES: 'You already have three open problems on this order. Wait for the shop to reply.',
   ORDER_NOT_DELIVERED: 'You can rate an order once it is delivered.',

@@ -114,7 +114,7 @@ function OrderRow({ order, now }: { order: ListedOrder; now: number }) {
     >
       <View style={styles.line}>
         <View style={styles.thumb}>
-          {first?.image_url ? <Image source={first.image_url} style={StyleSheet.absoluteFill} contentFit="cover" /> : <NoPhoto name={first?.name ?? order.seller?.shop_name ?? '?'} size={48} />}
+          {first?.image_url ? <Image source={first.image_url} style={StyleSheet.absoluteFill} contentFit="contain" /> : <NoPhoto name={first?.name ?? order.seller?.shop_name ?? '?'} size={48} />}
         </View>
         <View style={{ flex: 1, gap: 1 }}>
           <Text style={styles.shop} numberOfLines={1}>{order.seller?.shop_name ?? 'Shop'}</Text>
